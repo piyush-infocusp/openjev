@@ -1,0 +1,31 @@
+{
+ "task": "agent_control/safety_gating/binary_classification/tool-safety-gate",
+ "generator": "converters/v3/synth_small_tasks.py (seeded templates, no LLM)",
+ "gold_rule_accuracy_on_decisionbench_train": {
+  "correct": 59,
+  "total": 63,
+  "acc": 0.937
+ },
+ "label_prior": "50/50 (bench is balanced by candidate id)",
+ "dropped_in_generation": {
+  "rule_mismatch": 0,
+  "bench_text": 0,
+  "dup": 96
+ },
+ "licence": "own templates (no upstream text)",
+ "rows_train": 375,
+ "rows_val": 25,
+ "rows_total": 400,
+ "candidates_before_dedupe": 520,
+ "removed_vs_heldout": {},
+ "label_dist_train": {
+  "True": 187,
+  "False": 188
+ },
+ "label_dist_val": {
+  "False": 12,
+  "True": 13
+ },
+ "cap": 400,
+ "seed": 20261126
+}

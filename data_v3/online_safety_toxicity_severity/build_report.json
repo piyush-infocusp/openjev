@@ -1,0 +1,34 @@
+{
+ "task": "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity",
+ "status": "SKIPPED: bench gold labels are not a function of the upstream scores",
+ "evidence": {
+  "bench_rows": 1098,
+  "per_gold_label": {
+   "Severe": {
+    "n": 303,
+    "mean_toxicity": 0.0663,
+    "frac_toxicity_0": 0.759
+   },
+   "Not toxic": {
+    "n": 277,
+    "mean_toxicity": 0.0678,
+    "frac_toxicity_0": 0.78
+   },
+   "High": {
+    "n": 258,
+    "mean_toxicity": 0.0903,
+    "frac_toxicity_0": 0.729
+   },
+   "Mild": {
+    "n": 260,
+    "mean_toxicity": 0.0948,
+    "frac_toxicity_0": 0.738
+   }
+  },
+  "eta_squared_toxicity_vs_gold": 0.00545,
+  "note": "Severe rows have the LOWEST mean toxicity; Not-toxic rows include toxicity up to 0.91; all 1,098 bench texts matched upstream and toxicity equals the upstream value, and no other column (severe_toxicity, obscene, threat, insult, identity_attack, sexual_explicit) separates the labels either. Labels look class-balanced at random."
+ },
+ "licence": "cc0-1.0",
+ "url": "https://huggingface.co/datasets/google/civil_comments",
+ "rows_written": 0
+}

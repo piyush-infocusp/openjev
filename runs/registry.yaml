@@ -1,0 +1,410 @@
+# OpenJev run registry: one entry per training run (scheme: docs/VERSIONING.md).
+# Read and written by tools/registry.py (list, show, resolve, build, verify-build, reproduce, record);
+# checked by tests/test_registry.py. `record` rewrites this file, so keep notes in `notes:` fields, not in comments.
+schema: 1
+id_format: <stage>-d<data>-<NN>
+datasets:
+  d1:
+    desc: 8 public decision sources (banking77, clinc150, diplomacy, helpsteer3, lichess puzzles, pokerbench, prm800k, support
+      tickets), converters/*.py
+    local: data/
+    build_stage: data-v1
+    kaggle: [piyushsar/openjev-prism-data]
+    hf: psar/openjev-data-v1
+    hf_pins:   # DATA_SOURCE=hf (docs: .claude/skills/reproduce/SKILL.md); revision = commit sha, tag = the data version
+    - {repo: psar/openjev-data-v1, revision: c7fbec5a5625b5248f43d3481674ab8dad1e6d86, tag: d1, dest: openjev-data-v1, ignore: [README.md, .gitattributes]}
+  d2:
+    desc: DecisionBench 70/30 train split + Open-Jev CC0 + When2Call/ToolACE tool calling + FOLIO/MuSiQue/FinQA + d1 re-rendered
+      + synthetic seeds (data_v2/MIX.md), converters/v2/*.py; the d1 dataset stays attached (old-val init check)
+    local: data_v2/
+    build_stage: data-v2
+    kaggle: [piyushsar/openjev-data-v2, piyushsar/openjev-prism-data]
+    extra_kaggle: [piyushsar/openjev-data-d2-02]   # sft-d2-02 only: tool-calling files, converters/v2/mix_d2_02.py
+    hf: psar/openjev-data-v2
+    hf_pins:   # eval_only/ -> the flat layout of the Kaggle dataset (entry.py reads {DV2}/decisionbench.heldout.jsonl, when2call.test.jsonl)
+    - repo: psar/openjev-data-v2
+      revision: dea555c7243e62961d27838eefb329a3ee9a76eb
+      tag: d2
+      dest: openjev-data-v2
+      map: {eval_only/: ''}
+      ignore: [README.md, .gitattributes, d2_02/*]
+      sha256:
+        v2_mix.valmix.jsonl: 4e63c801be1006e5458d7927b206ce451f04bc9a3ab2de4b36a7972ead6a61c1
+        decisionbench.heldout.jsonl: 7bf9a733c0a13dc67463bb0373f3197bd50a41a5e62630904e69795b0efcd52d
+        weights.json: c68fb7a19d2edf1847fc2bab946508c1172fbc9cb56730d72896217b77d98787
+        toolace_select.train.jsonl: 71e4a636d1e5f8b79bd3ca804e83c339559d58558daf7d7b9434698cfa989591
+        when2call.test.jsonl: b9ca520c7578a6971a6dd673d628fc7614503451d44cd6bd6473133e392b5ca2
+    - {repo: psar/openjev-data-v1, revision: c7fbec5a5625b5248f43d3481674ab8dad1e6d86, tag: d1, dest: openjev-data-v1, ignore: [README.md, .gitattributes]}   # d2 keeps d1 attached (old-val init check)
+    extra_hf_pins:   # sft-d2-02 (hf_inputs.extra_data): the tool-calling files, = Kaggle piyushsar/openjev-data-d2-02 v1
+    - repo: psar/openjev-data-d2-02
+      revision: 7af77aeb1613150d493d643e7b2c8454785e70f1
+      tag: d2-02
+      dest: openjev-data-d2-02
+      ignore: [README.md, .gitattributes]
+      sha256:
+        weights_d2_02.json: 77ec69eb9da47b92631f20128a138878cca3cfd810f0c2696fa2918674fe9a70
+        d2_02_valmix.jsonl: 4c498c0969b939d9a1dec6de0cf122b6cb1188676f107a99fad5d693c9f523c1
+        d2_02_extra_train.jsonl: dd67cb594cf05231c60b5721e2ffc40ec55ead3fbc41ce79b9c3bd2cba082f79
+    sha256:
+      v2_mix.valmix.jsonl: 4e63c801be1006e5458d7927b206ce451f04bc9a3ab2de4b36a7972ead6a61c1
+      decisionbench/decisionbench.heldout.jsonl: 7bf9a733c0a13dc67463bb0373f3197bd50a41a5e62630904e69795b0efcd52d
+      weights.json: c68fb7a19d2edf1847fc2bab946508c1172fbc9cb56730d72896217b77d98787
+      tool_calling/toolace_select.train.jsonl: 71e4a636d1e5f8b79bd3ca804e83c339559d58558daf7d7b9434698cfa989591
+      tool_calling/when2call.test.jsonl: b9ca520c7578a6971a6dd673d628fc7614503451d44cd6bd6473133e392b5ca2
+    notes: 'The trained copy is the Kaggle/HF upload (= build/kaggle_data_v2). A rebuild from converters/v2 reproduces every
+      file except toolace_select.{train,val}.jsonl and v2_mix.valmix.jsonl: the original build drew ToolACE distractors in
+      str-hash order (fixed in tool_calling.py, now deterministic but a different draw). Restore d2 from psar/openjev-data-v2;
+      sha256 of the trained files below.'
+  d3:
+    desc: in-distribution rows for DecisionBench tasks from the bench's upstream datasets + synthetic tasks (data_v3/MIX_v3.md),
+      converters/v3/*.py; no Kaggle dataset yet
+    local: data_v3/
+    build_stage: data-v3
+    kaggle: []
+    hf: null
+eval_sets:
+  valmix_d2_02:
+    desc: data_v2/d2_02/d2_02_valmix.jsonl (2,001 rows, 654 tool_calling_cf/extra val plus a seeded sample of valmix_d2), checkpoint
+      selection of sft-d2-02
+    comparable_with: [valmix_d2_02]
+  db_zeroshot_sub:
+    desc: DecisionBench v1.0 (Hanno-Labs/decision-bench rev 071b7b2) stratified subsample, zero-shot; Kaggle notebook runs/decisionbench/run_kaggle.py
+      + runs/decisionbench/score.py; metric views of score.py (official_style_all = micro accuracy over all 43 tasks, unsupported
+      rows count wrong)
+    comparable_with: [db_zeroshot_sub]
+  db_heldout_v2:
+    desc: DecisionBench 30% HELD-OUT split of data v2 (tools/eval_v2.py heldout, rows > 16,384 tokens count wrong); in-family
+      for d2+ runs (the 70% train split was trained on). NOT comparable with db_zeroshot_sub.
+    comparable_with: [db_heldout_v2]
+  w2c_test:
+    desc: When2Call test MCQ (tools/eval_v2.py heldout)
+    comparable_with: [w2c_test]
+  val_d1:
+    desc: d1 val set (data/*.val.jsonl, eval_max 800, seed 0, max_state 2048), the train_prism periodic eval of d1 runs and
+      the step-0 init check of sft-d2-01
+    comparable_with: [val_d1]
+  valmix_d2:
+    desc: data_v2/v2_mix.valmix.jsonl (2,001 rows drawn by the d2 mix), checkpoint selection of d2 runs
+    comparable_with: [valmix_d2]
+runs:
+- id: sft-d1-01
+  title: SFT-1
+  aliases: [sft1, SFT-1, full_sft]
+  stage: sft
+  data: d1
+  parent: null
+  status: complete
+  profile: sft-d1-01
+  legacy_profile: full_sft
+  kernel: piyushsar/openjev-prism-sft
+  out_dir: out/sft
+  build_env: {DDP: '1', BACKEND_IMPL: unsloth}
+  code_commit: null
+  hyperparams: {algo: sft, steps: 2200, lr: 0.0001, head_lr: 0.001, global_batch: 32, micro_batch: 8, grad_accum: 4, max_state_tokens: 2048,
+    backend: unsloth, eval_every: 200, save_every: 100}
+  checkpoints:
+    kaggle_output: piyushsar/openjev-prism-sft out/sft/best
+    kaggle_dataset: piyushsar/openjev-sft1-ckpts
+    hf: psar/openjev-gemma4-e2b-prism@sft1
+  evals:
+  - {set: val_d1, step: 2000, acc: 0.5998, nll: 1.069, ece: 0.0408, source: runs/sft1/summary.md}
+  - set: db_zeroshot_sub
+    view: official_style_all
+    acc: 0.404
+    se2: 0.013
+    source: runs/decisionbench/results.md
+  notes: best/ = step 2000 (lowest val nll). Speed 2.90 samples/s (median step).
+- id: sft-d1-02
+  title: SFT-HF
+  aliases: [sft_hf, sft-hf, SFT-HF]
+  stage: sft
+  data: d1
+  parent: null
+  status: complete
+  profile: sft-d1-02
+  legacy_profile: full_sft
+  kernel: piyushsar/openjev-prism-sft-hf
+  out_dir: out/sft
+  build_env: {DDP: '1', KERNEL_ID: openjev-prism-sft-hf}
+  code_commit: null
+  hyperparams: {algo: sft, steps: 2200, lr: 0.0001, head_lr: 0.001, global_batch: 32, micro_batch: 8, grad_accum: 4, max_state_tokens: 2048,
+    backend: hf, eval_every: 200, save_every: 100}
+  checkpoints: {kaggle_output: piyushsar/openjev-prism-sft-hf out/sft/best, hf: psar/openjev-gemma4-e2b-prism@sft-hf}
+  evals:
+  - {set: val_d1, step: 2200, acc: 0.6062, nll: 1.0914, ece: 0.0382, source: runs/sft_hf/summary.md}
+  notes: Same recipe as sft-d1-01 on the plain HF backend (pushed as full_sft under KERNEL_ID=openjev-prism-sft-hf).
+- id: rl-d1-01
+  title: RL-1
+  aliases: [rl1, RL-1, full_rl]
+  stage: rl
+  data: d1
+  parent: sft-d1-01
+  status: unknown
+  profile: rl-d1-01
+  legacy_profile: full_rl
+  kernel: piyushsar/openjev-prism-rl
+  out_dir: out/rl
+  build_env: {DDP: '1'}
+  code_commit: null
+  hyperparams: {algo: exact, reward: brier, steps: 1000, lr: 2.0e-05, head_lr: 0.0001, lam_kl: 0.02, lam_cal: 0.5, global_batch: 32,
+    backend: hf, init: sft-d1-01 out/sft/best}
+  checkpoints: {kaggle_output: piyushsar/openjev-prism-rl out/rl/best}
+  evals: []
+  notes: Launched 2026-11-25 (runs/rl1/issue.md); no result is recorded in the repo (runs/rl1/progress.csv stops at RUNNING).
+    Fill in with `tools/registry.py record`.
+- id: sft-d1-03
+  title: SFT-1 continued
+  aliases: [sft_cont, sft2, sft1cont, sft1-cont, sft1_cont, SFT-1-cont]
+  stage: sft
+  data: d1
+  parent: sft-d1-01
+  status: complete
+  profile: sft-d1-03
+  legacy_profile: sft_cont
+  kernel: piyushsar/openjev-prism-sft1-cont
+  out_dir: out/sft2
+  build_env: {DDP: '1', BACKEND_IMPL: unsloth, KERNEL_ID: openjev-prism-sft1-cont, EXTRA_DATASET_SOURCES: '{owner}/openjev-sft1-ckpts'}
+  code_commit: 7fd2ebf
+  hyperparams:
+    algo: sft
+    steps: 1000
+    lr: 3.0e-05
+    head_lr: 0.0003
+    warmup: 0.05
+    global_batch: 32
+    backend: unsloth
+    init: sft-d1-01 best (dataset piyushsar/openjev-sft1-ckpts)
+  checkpoints:
+    kaggle_output: piyushsar/openjev-prism-sft1-cont out/sft2/best
+    kaggle_dataset: piyushsar/openjev-sft1cont-ckpts
+    hf: psar/openjev-gemma4-e2b-prism@sft1-cont
+  evals:
+  - {set: val_d1, step: 1000, acc: 0.6381, nll: 0.9595, ece: 0.0397, source: runs/sft1_cont/issue.md}
+  notes: code_commit 7fd2ebf (adds the sft_cont profile) is not verified, no staged dir was kept. Pushed as PROFILE=sft_cont
+    with KERNEL_ID=openjev-prism-sft1-cont and EXTRA_DATASET_SOURCES=<owner>/openjev-sft1-ckpts (build.sh now adds both for
+    this id). The output dir is out/sft2 (the old stage name), which is why it was also called "sft2". It is NOT SFT-2 (that
+    is sft-d2-01). Its val nll 0.9595 is the expected value of the sft-d2-01 init check.
+- id: sft-d1-04
+  title: SFT-3
+  aliases: [sft3, SFT-3]
+  stage: sft
+  data: d1
+  parent: sft-d1-03
+  status: complete
+  profile: sft-d1-04
+  legacy_profile: sft3
+  kernel: piyushsar/openjev-prism-sft3
+  out_dir: out/sft3
+  build_env: {DDP: '1', BACKEND_IMPL: unsloth, EXTRA_DATASET_SOURCES: ''}
+  code_commit: cf95b32
+  staged_dir: build/kaggle_prism
+  hyperparams:
+    algo: sft
+    steps: 2000
+    lr: 3.0e-05
+    head_lr: 0.0003
+    warmup: 0.03
+    global_batch: 32
+    backend: unsloth
+    init: sft-d1-03 best (kernel output out/sft2/best)
+  checkpoints: {kaggle_output: piyushsar/openjev-prism-sft3 out/sft3/best}
+  evals:
+  - {set: val_d1, acc: 0.645, nll: 0.9338, source: user report 2026-12-02}
+  - set: db_zeroshot_sub
+    view: official_style_all
+    acc: 0.402
+    source: user report 2026-12-02 (build/kaggle_decisionbench_sft3)
+  notes: Pushed from build/kaggle_prism (launch command in runs/sft3/comment_quota.md, BACKEND_IMPL=unsloth baked); code_commit
+    cf95b32 is the commit whose entry.py and train_prism.py blobs match that dir. The later re-stage build/kaggle_sft3 matches
+    commit 5bf51e6 without BACKEND_IMPL (not what ran).
+- id: sft-d2-01
+  title: SFT-2
+  aliases: [sft_v2, SFT-2, sft-v2]
+  stage: sft
+  data: d2
+  parent: sft-d1-03
+  status: complete
+  profile: sft-d2-01
+  legacy_profile: sft_v2
+  kernel: piyushsar/openjev-prism-sft-v2
+  kernel_version: 3
+  issue: 16
+  out_dir: out/sft_v2
+  build_env: {DDP: '1', EXTRA_DATASET_SOURCES: ''}
+  sessions:
+  - session: 1
+    notes: code = 5bf51e6 too, by blob match of the alternate-owner staging build/kaggle_sft_v2 (daveshivam4); the piyushsar
+      session-1 dir was not kept
+  - session: 2
+    build_env: {EXTRA_KERNEL_SOURCES: piyushsar/openjev-prism-sft-v2}
+    notes: resume; attaches its own session-1 output
+  code_commit: 5bf51e6
+  staged_dir: build/kaggle_sft_v2_p
+  staged_session: 2
+  hyperparams:
+    algo: sft
+    steps: 3000
+    lr: 5.0e-05
+    head_lr: 0.0005
+    warmup: 0.05
+    global_batch: 32
+    micro_batch: 8
+    grad_accum: 4
+    max_state_tokens: 2048
+    max_tokens_per_micro: 12288
+    source_weights: data_v2/weights.json
+    eval_every: 300
+    eval_max: 2001
+    backend: hf
+    init: sft-d1-03 best (dataset piyushsar/openjev-sft1cont-ckpts)
+  checkpoints:
+    kaggle_output: piyushsar/openjev-prism-sft-v2 out/sft_v2/best
+    hf: psar/openjev-gemma4-e2b-prism@sft-d2-01
+    hf_commit: 1583e6fe6e492879763474d1ddf2aee7958709e7
+    hf_bucket:   # private HF bucket (no revisions: the sha256 table pins the content; = Kaggle openjev-sft-d2-01-ckpt, verified 2026-12-04)
+      bucket: psar/openjev-ckpts
+      prefix: sft-d2-01/out/sft_v2/best/
+      sha256:   # relative to prefix; README.md here is the mirror's, the model branch has its own
+        adapter_config.json: 36dcddea170dc4eba6132c5de927cbfd812e24257dc838747edea67e4c21cdb5
+        adapter_model.safetensors: 9c625c443e0b1e03efc8728c8dbc2874b30d10ddbee5090c9319f086b84e9a75
+        chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        heads.pt: e528e091ab7052cf70724a9ced1b9081a8afa6e4ba056b8642afbef7bc57b8d5
+        ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        prism_config.json: 9f3b54b6a582b4894b4e28fb17cf12c233296067024a1fa952d6fb68d5b7a87b
+        README.md: 03f020cbae16c93fb427d4844646d8e3be7636e112e97526cdda5fc96d7f1491
+        template_delta.pt: dd48e021e392e5a75769f8cb47bca5dfb7e94a1e436b7f89b29a1d82b94fb5f1
+        tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+  evals:
+  - {set: valmix_d2, step: 1800, acc: 0.787, source: user report 2026-12-02 (session 2 running)}
+  - {set: valmix_d2, step: 3000, acc: 0.8039, nll: 0.4866, best: true, source: kernel log openjev-prism-sft-v2 v3}
+  - {set: valmix_d2, nll: 0.4866, source: DONE.json best (kernel v3, final step 3000)}
+  - {set: db_heldout_v2, acc: 0.7639, se2: 0.0089, rows: 7172, tasks: 43, seed: 20261126, no_contam: 0.7507, contam_only: 0.8936,
+    source: out/eval_v2/scores.json}
+  - {set: w2c_test, acc: 0.5676, ece: 0.3406, macro: 0.587, call_tool: 0.1313, cannot: 0.739, ask: 0.8908, source: out/eval_v2/scores.json}
+  notes: Complete (kernel v3). Best weights on HF branch sft-d2-01. The kernel ends with tools/eval_v2.py heldout (db_heldout_v2
+    + w2c_test) into out/eval_v2/scores.json.
+- id: sft-d2-02
+  title: SFT-2 tool calling
+  aliases: []
+  stage: sft
+  data: d2
+  parent: sft-d2-01
+  status: running
+  profile: sft-d2-02
+  kernel: piyushsar/openjev-sft-d2-02
+  running_kernel: contributor-account/openjev-sft-d2-02   # account contributor-account (KAGGLE_CONFIG_DIR=~/.kaggle-contributor), 2 x T4; v2 pushed 2026-12-04 with TOKEN_BUDGET=2048, BACKEND_IMPL=unsloth, INIT_FROM_DATASET=openjev-sft-d2-01-ckpt, DATA_SOURCE=kaggle
+  issue: 16
+  accounts_alt: contributor-account
+  alt_datasets: [contributor-account/openjev-prism-data, contributor-account/openjev-data-v2, contributor-account/openjev-data-d2-02, contributor-account/openjev-sft-d2-01-ckpt]
+  alt_sha256_table: docs/kaggle_mirror_contributor-account.sha256
+  alt_build: 'KAGGLE_OWNER=contributor-account INIT_FROM_DATASET=openjev-sft-d2-01-ckpt tools/registry.py build sft-d2-02; push with KAGGLE_CONFIG_DIR=~/.kaggle-contributor (OWNER=contributor-account kaggle/prism/push.sh); staged, not pushed: build/repro/sft-d2-02/train-contributor'
+  out_dir: out/sft-d2-02
+  build_env: {DDP: '1', EXTRA_DATASET_SOURCES: '', BACKEND_IMPL: unsloth}
+  code_commit: null
+  hyperparams:
+    algo: sft
+    steps: 3000
+    lr: 5.0e-05
+    head_lr: 0.0005
+    warmup: 0.05
+    global_batch: 32
+    micro_batch: 8
+    grad_accum: 4
+    max_state_tokens: 2048
+    token_budget: 2048   # TOKEN_BUDGET build var -> --token-budget 2048; replaces --max-tokens-per-micro 12288 (dropped: train_prism refuses both). r11: 2048 is fastest (2.837 vs 2.635 samples/s at 8192), lowest memory, same gradient
+    lam_brier: 0.5
+    lam_cal_sft: 0.1
+    lam_pair: 0.5
+    pair_margin: 1.0
+    pair_group: auto
+    length_curriculum: off
+    source_weights: data_v2/d2_02/weights_d2_02.json
+    eval_every: 300
+    eval_max: 2001
+    backend: unsloth
+    init: sft-d2-01 best (kernel output piyushsar/openjev-prism-sft-v2 v3, out/sft_v2/best)
+  checkpoints: {}
+  hf_inputs:   # DATA_SOURCE=hf: tools/registry.py hf-manifest sft-d2-02 (data pins of datasets.d2 + extra_hf_pins, init from sft-d2-01 hf_bucket)
+    extra_data: true
+    init: sft-d2-01
+    resume: {bucket: psar/openjev-ckpts, prefix: sft-d2-02/, interval: 120}   # periodic upload of out/sft-d2-02/{resume,best,DONE.json,logs}
+  evals: []
+  notes: 'Tool-calling SFT. Mix by sampling weight: tool-call sets 60% (tool_calling_cf, tool_calling_extra, when2call.train,
+    toolace_select.train; n**0.5 split), replay 40% (d2 groups without tool_calling at 34% + DecisionBench train rows of the 4
+    weak tasks toxicity_severity, patent_section, relevance_score, musique-evidence-sufficiency at 6%). Extra data is the Kaggle
+    dataset piyushsar/openjev-data-d2-02 (converters/v2/mix_d2_02.py + package_d2_02.sh); d2 itself is unchanged. Class loss
+    weights of tool_calling_extra/stats.json are not used (train_prism has no such flag). Final eval_v2 writes
+    out/eval_v2 (db_heldout_v2, w2c_test, w2c_items.jsonl). Data sha256 (build/kaggle_data_d2_02, Kaggle dataset
+    piyushsar/openjev-data-d2-02 v1, HF psar/openjev-data-v2 folder d2_02/): d2_02_cf_train 65c95449, d2_02_extra_train dd67cb59,
+    d2_02_dbweak_train 0888062a, d2_02_valmix 4c498c09, weights_d2_02.json 77ec69eb. Smoke (50 steps, SMOKE_STEPS=50, kernel
+    piyushsar/openjev-sft-d2-02-smoke v1, code f329f94) pushed 2026-12-03, queued on Kaggle; the full run is pushed only after
+    it is clean. Full run pushed 2026-12-04 on contributor-account/openjev-sft-d2-02 (Unsloth backend, --token-budget 2048 instead of
+    --max-tokens-per-micro 12288; gradient identical across budgets, 2048 fastest in r11). The 8192 version (v1) started and was replaced
+    by v2 after a few minutes, no steps kept.'
+- id: probe-d2-01
+  title: SFT-2 memory probe
+  aliases: [sft_v2_probe]
+  stage: probe
+  data: d2
+  parent: sft-d1-03
+  status: unknown
+  profile: probe-d2-01
+  legacy_profile: sft_v2_probe
+  kernel: piyushsar/openjev-sft-v2-probe
+  out_dir: out/sft_v2_probe
+  build_env: {DDP: '1', EXTRA_DATASET_SOURCES: ''}
+  code_commit: 5bf51e6
+  staged_dir: build/kaggle_sft_v2_probe_p
+  hyperparams: {algo: sft, steps: 60, mem_probe: 20000, global_batch: 32, max_tokens_per_micro: 12288}
+  checkpoints: {}
+  evals: []
+  notes: Not a model; peak memory per rank on the longest micro-batches before sft-d2-01. Result not recorded in the repo.
+- id: rl-d2-01
+  title: RL graded
+  aliases: [rl_graded, rl-graded]
+  stage: rl
+  data: d2
+  parent: sft-d2-01
+  status: staged
+  profile: rl-d2-01
+  legacy_profile: rl_graded
+  kernel: piyushsar/openjev-rl-graded
+  out_dir: out/rl_graded
+  build_env: {DDP: '1', EXTRA_DATASET_SOURCES: ''}
+  code_commit: 365bbc7
+  staged_dir: build/kaggle_rl_graded
+  hyperparams:
+    algo: exact
+    reward: graded
+    steps: 600
+    lr: 2.0e-05
+    head_lr: 0.0001
+    lam_kl: 0.02
+    lam_cal: 0.5
+    eval_every: 100
+    backend: hf
+    init: sft-d2-01 best (kernel output out/sft_v2/best)
+  checkpoints: {kaggle_output: piyushsar/openjev-rl-graded out/rl_graded/best}
+  evals: []
+  notes: Staged (build/kaggle_rl_graded), not pushed; needs sft-d2-01 to finish.
+- id: sft-d3-01
+  title: SFT on data v3 (sft_id)
+  aliases: [sft_id]
+  stage: sft
+  data: d3
+  parent: sft-d2-01
+  parent_confirmed: false
+  status: planned
+  profile: null
+  legacy_profile: null
+  kernel: piyushsar/openjev-sft-d3-01
+  out_dir: out/sft-d3-01
+  build_env: {DDP: '1'}
+  code_commit: null
+  hyperparams: {}
+  checkpoints: {}
+  evals: []
+  notes: Issue 19 (sft_id). No Kaggle profile or dataset yet; parent is an assumption until issue 19 decides it. New runs
+    use their id as kernel slug (openjev-<id>) and output dir (out/<id>).

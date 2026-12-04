@@ -1,0 +1,41 @@
+{
+ "task": "online_safety/guardrails_moderation/binary_classification/contains_threat",
+ "upstream": "google/civil_comments",
+ "split": "train (2 shards)",
+ "licence": "cc0-1.0",
+ "url": "https://huggingface.co/datasets/google/civil_comments",
+ "label_rule": "Yes iff threat >= 0.5 (consistent with all 1,124 bench rows)",
+ "bench_prior": {
+  "yes": 2,
+  "no": 1122
+ },
+ "pool_after_exclusion": {
+  "yes": 4278,
+  "no": 1795353
+ },
+ "excluded": {
+  "rows": 1804874,
+  "excluded_bench": 5027,
+  "too_short": 216,
+  "pool_pos": 4278,
+  "pool_neg": 1795353
+ },
+ "removed_vs_heldout": {},
+ "rows_train": 7200,
+ "rows_val": 400,
+ "rows_val_balanced": 400,
+ "label_dist_train": {
+  "False": 5040,
+  "True": 2160
+ },
+ "label_dist_val": {
+  "False": 399,
+  "True": 1
+ },
+ "label_dist_val_balanced": {
+  "True": 120,
+  "False": 280
+ },
+ "choice": "train ~30% Yes (bench 0.18%); val at the bench prior; val_balanced ~30% Yes",
+ "state": "raw comment (bench: Qwen paraphrase)"
+}

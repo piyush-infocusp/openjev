@@ -1,0 +1,31 @@
+{
+ "upstream": "dgslibisey/MuSiQue",
+ "split": "train (musique_ans_v1.0_train.jsonl)",
+ "licence": "CC-BY-4.0 (https://github.com/stonybrooknlp/musique#data)",
+ "url": "https://huggingface.co/datasets/dgslibisey/MuSiQue",
+ "pool_questions_after_exclusion": 9938,
+ "excluded": {
+  "total": 19938,
+  "excluded_already_in_data_v2": 10000,
+  "pool": 9938,
+  "skip_few_candidates": 8
+ },
+ "state": "raw paragraphs, all kept, dataset order (bench rows: same structure)",
+ "task": "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency",
+ "recipe": "50% one supporting paragraph removed",
+ "rows_train": 7583,
+ "rows_val": 417,
+ "rows_total": 8000,
+ "candidates_before_dedupe": 9938,
+ "removed_vs_heldout": {},
+ "label_dist_train": {
+  "True": 3788,
+  "False": 3795
+ },
+ "label_dist_val": {
+  "True": 212,
+  "False": 205
+ },
+ "cap": 8000,
+ "seed": 20261126
+}

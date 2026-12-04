@@ -1,0 +1,38 @@
+{
+ "task": "financial/routing_triage/candidate_selection/route",
+ "upstream": "PolyAI/banking77",
+ "split": "train",
+ "licence": "cc-by-4.0",
+ "rows_train": 6000,
+ "rows_val": 300,
+ "pool_after_exclusion": 8835,
+ "classes": 77,
+ "per_class_min_max": [
+  25,
+  92
+ ],
+ "candidates": 77,
+ "stats": {
+  "upstream_rows": 10003,
+  "excluded_bench_text": 1146,
+  "duplicate_text": 22,
+  "removed_vs_heldout": 1
+ },
+ "label_dist_train": {
+  "n_distinct_answers": 77,
+  "top": {
+   "Card Linking": 88,
+   "Refund Not Showing Up": 87,
+   "Transfer Fee Charged": 87,
+   "Country Support": 87,
+   "Transfer Into Account": 87,
+   "Activate My Card": 87,
+   "Reverted Card Payment?": 86,
+   "Transfer Not Received By Recipient": 86,
+   "Verify My Identity": 86,
+   "Card Payment Not Recognised": 85
+  }
+ },
+ "seed": 20261126,
+ "state": "raw upstream utterance (bench: Qwen paraphrase)"
+}

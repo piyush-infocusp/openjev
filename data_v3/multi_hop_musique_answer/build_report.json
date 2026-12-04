@@ -1,0 +1,53 @@
+{
+ "upstream": "dgslibisey/MuSiQue",
+ "split": "train (musique_ans_v1.0_train.jsonl)",
+ "licence": "CC-BY-4.0 (https://github.com/stonybrooknlp/musique#data)",
+ "url": "https://huggingface.co/datasets/dgslibisey/MuSiQue",
+ "pool_questions_after_exclusion": 9938,
+ "excluded": {
+  "total": 19938,
+  "excluded_already_in_data_v2": 10000,
+  "pool": 9938,
+  "skip_few_candidates": 8
+ },
+ "state": "raw paragraphs, all kept, dataset order (bench rows: same structure)",
+ "task": "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer",
+ "candidates": "gold + intermediate answers + non-supporting titles; aliases dropped",
+ "rows_train": 7582,
+ "rows_val": 418,
+ "rows_total": 8000,
+ "candidates_before_dedupe": 9930,
+ "removed_vs_heldout": {},
+ "label_dist_train": {
+  "n_distinct_answers": 1616,
+  "top": {
+   "U.S.": 47,
+   "America": 43,
+   "1999": 29,
+   "1898": 29,
+   "1991": 26,
+   "2001": 24,
+   "1953": 23,
+   "Halifax Regional Municipality": 22,
+   "5 million": 21,
+   "Estêvão da Gama": 21
+  }
+ },
+ "label_dist_val": {
+  "n_distinct_answers": 342,
+  "top": {
+   "U.S.": 6,
+   "San Andreas": 3,
+   "Gage County": 3,
+   "1625": 3,
+   "Fulbert Youlou": 3,
+   "American Broadcasting Company": 3,
+   "1991": 3,
+   "October 18, 1985": 3,
+   "Warren County": 3,
+   "Essex County": 2
+  }
+ },
+ "cap": 8000,
+ "seed": 20261126
+}

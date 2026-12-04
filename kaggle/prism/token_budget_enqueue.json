@@ -1,0 +1,42 @@
+[
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "token_budget": 0,
+  "_idea": "token-budget control: off on the r7/r8 best real config (DDP 2xT4, gradient all-reduce; r8 trial 4, 2.628 samples/s)",
+  "_hypothesis": "repeats r8 trial 4 within noise; the paired reference for the four budgets",
+  "_reference": "Li et al. 2020, PyTorch Distributed, arXiv:2006.15704"
+ },
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "token_budget": 2048,
+  "_idea": "train_prism --token-budget 2048 on the fixed multi-length bench set (DDP 2xT4): rows x padded_len <= 2048 per forward pass, same 32 samples and gradient per step",
+  "_hypothesis": "splits every bucket >= 512 into more passes (8x256 whole, 4x512, 2x1024, 1x2048): more launches on the long buckets, expect slower overall; the lower bound; per-bucket samples/s and passes_per_rank_step in the result",
+  "_reference": "fairseq --max-tokens (https://fairseq.readthedocs.io/en/latest/command_line_tools.html); HF gradient accumulation fix (https://huggingface.co/blog/gradient_accumulation)"
+ },
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "token_budget": 4096,
+  "_idea": "train_prism --token-budget 4096 on the fixed multi-length bench set (DDP 2xT4): rows x padded_len <= 4096 per forward pass, same 32 samples and gradient per step",
+  "_hypothesis": "DDP: each rank has 2 segments (16 records) per step, so <=128 and <=256 merge into one 16-row pass, 512 stays 8x512, 1024 splits to 4+4, 2048 to 2x4: short buckets fewer launches, long buckets extra passes; per-bucket samples/s and passes_per_rank_step in the result",
+  "_reference": "fairseq --max-tokens (https://fairseq.readthedocs.io/en/latest/command_line_tools.html); HF gradient accumulation fix (https://huggingface.co/blog/gradient_accumulation)"
+ },
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "token_budget": 6144,
+  "_idea": "train_prism --token-budget 6144 on the fixed multi-length bench set (DDP 2xT4): rows x padded_len <= 6144 per forward pass, same 32 samples and gradient per step",
+  "_hypothesis": "merges like 4096 (16 rows per rank on <=256), 1024 -> 4+4, 2048 -> 3+3+2: fewer extra passes on the long buckets than 4096; per-bucket samples/s and passes_per_rank_step in the result",
+  "_reference": "fairseq --max-tokens (https://fairseq.readthedocs.io/en/latest/command_line_tools.html); HF gradient accumulation fix (https://huggingface.co/blog/gradient_accumulation)"
+ },
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "token_budget": 8192,
+  "_idea": "train_prism --token-budget 8192 on the fixed multi-length bench set (DDP 2xT4): rows x padded_len <= 8192 per forward pass, same 32 samples and gradient per step",
+  "_hypothesis": "merges <=512 into one 16-row pass per rank, never splits <=1024, 2048 -> 4+4: largest passes; watch peak memory on <=512/<=2048; per-bucket samples/s and passes_per_rank_step in the result",
+  "_reference": "fairseq --max-tokens (https://fairseq.readthedocs.io/en/latest/command_line_tools.html); HF gradient accumulation fix (https://huggingface.co/blog/gradient_accumulation)"
+ }
+]

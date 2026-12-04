@@ -1,0 +1,92 @@
+{
+ "task": "technical/document_record_classification/candidate_selection/patent_section",
+ "upstream": "NortheasternUniversity/big_patent",
+ "split": "train (one shard per CPC letter, abstract column only)",
+ "licence": "cc-by-4.0",
+ "url": "https://huggingface.co/datasets/NortheasternUniversity/big_patent",
+ "pool_full_train_split": 2414444,
+ "shards_used": {
+  "a": {
+   "shard": "train-00001-of-00012.parquet",
+   "shard_rows": 14512
+  },
+  "b": {
+   "shard": "train-00001-of-00009.parquet",
+   "shard_rows": 17947
+  },
+  "c": {
+   "shard": "train-00001-of-00010.parquet",
+   "shard_rows": 10105
+  },
+  "d": {
+   "shard": "train-00000-of-00001.parquet",
+   "shard_rows": 10164
+  },
+  "e": {
+   "shard": "train-00001-of-00002.parquet",
+   "shard_rows": 17221
+  },
+  "f": {
+   "shard": "train-00001-of-00005.parquet",
+   "shard_rows": 17114
+  },
+  "g": {
+   "shard": "train-00001-of-00018.parquet",
+   "shard_rows": 14386
+  },
+  "h": {
+   "shard": "train-00001-of-00017.parquet",
+   "shard_rows": 15119
+  },
+  "y": {
+   "shard": "train-00001-of-00008.parquet",
+   "shard_rows": 15550
+  }
+ },
+ "letter_to_label": {
+  "a": "a",
+  "b": "b",
+  "c": "c",
+  "d": "d",
+  "e": "e",
+  "f": "f",
+  "g": "g",
+  "h": "h",
+  "y": "y"
+ },
+ "excluded": {
+  "excluded_bench": 585
+ },
+ "state": "raw abstract, <=3000 chars (bench: Qwen paraphrase)",
+ "rows_train": 7606,
+ "rows_val": 395,
+ "rows_total": 8001,
+ "candidates_before_dedupe": 9909,
+ "removed_vs_heldout": {
+  "near": 1
+ },
+ "label_dist_train": {
+  "Electricity": 852,
+  "Chemistry and metallurgy": 844,
+  "Performing operations and transporting": 839,
+  "Fixed constructions": 843,
+  "Mechanical engineering": 844,
+  "Textiles and paper": 839,
+  "Human necessities": 843,
+  "Physics": 857,
+  "Cross-sectional technologies": 845
+ },
+ "label_dist_val": {
+  "Mechanical engineering": 45,
+  "Chemistry and metallurgy": 45,
+  "Fixed constructions": 46,
+  "Textiles and paper": 50,
+  "Performing operations and transporting": 50,
+  "Physics": 32,
+  "Cross-sectional technologies": 44,
+  "Electricity": 37,
+  "Human necessities": 46
+ },
+ "cap": 8000,
+ "seed": 20261126
+}

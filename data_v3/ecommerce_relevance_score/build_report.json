@@ -1,0 +1,48 @@
+{
+ "task": "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score",
+ "upstream": "tasksource/esci",
+ "split": "train shard train-00003-of-00011-986bc53b83688d99.parquet",
+ "licence": "apache-2.0",
+ "url": "https://huggingface.co/datasets/tasksource/esci",
+ "pool_rows_in_shard_after_exclusion": 84521,
+ "pool_full_train_split": 2027874,
+ "locale_counts_in_shard": {
+  "us": 144544,
+  "es": 34806,
+  "jp": 5002
+ },
+ "bench_instruction_language_share": {
+  "jp": 0.0027002700270027003,
+  "es": 0.041854185418541856,
+  "us": 0.9554455445544554
+ },
+ "excluded": {
+  "shard_rows": 184352,
+  "excluded_bench_example_id": 342,
+  "excluded_bench_query_text": 1945,
+  "duplicate_example_id": 3698,
+  "skipped_query_cap": 93846
+ },
+ "state": "raw ESCI fields (bench: Qwen paraphrase)",
+ "rows_train": 7573,
+ "rows_val": 427,
+ "rows_total": 8000,
+ "candidates_before_dedupe": 9932,
+ "removed_vs_heldout": {
+  "near": 1
+ },
+ "label_dist_train": {
+  "Exact": 1903,
+  "Substitute": 1893,
+  "Complement": 1877,
+  "Irrelevant": 1900
+ },
+ "label_dist_val": {
+  "Complement": 123,
+  "Exact": 97,
+  "Substitute": 107,
+  "Irrelevant": 100
+ },
+ "cap": 8000,
+ "seed": 20261126
+}

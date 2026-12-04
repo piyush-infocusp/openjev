@@ -1,0 +1,103 @@
+{
+ "task": "legal/document_workflows/binary_classification/workflow_decision",
+ "upstream": "nguha/legalbench",
+ "split": "test+train of the bench's permissive binary configs",
+ "licence": "CC BY 4.0 per config README (consumer_contracts_qa, canada_tax_court_outcomes are CC BY-NC: skipped)",
+ "url": "https://huggingface.co/datasets/nguha/legalbench",
+ "configs_used": [
+  "citation_prediction_classification",
+  "contract_nli_confidentiality_of_agreement",
+  "contract_nli_explicit_identification",
+  "contract_nli_inclusion_of_verbally_conveyed_information",
+  "contract_nli_limited_use",
+  "contract_nli_no_licensing",
+  "contract_nli_notice_on_compelled_disclosure",
+  "contract_nli_permissible_acquirement_of_similar_information",
+  "contract_nli_permissible_copy",
+  "contract_nli_permissible_development_of_similar_information",
+  "contract_nli_permissible_post-agreement_possession",
+  "contract_nli_return_of_confidential_information",
+  "contract_nli_sharing_with_employees",
+  "contract_nli_sharing_with_third-parties",
+  "contract_nli_survival_of_obligations",
+  "contract_qa",
+  "corporate_lobbying",
+  "cuad_affiliate_license-licensee",
+  "cuad_affiliate_license-licensor",
+  "cuad_anti-assignment",
+  "cuad_audit_rights",
+  "cuad_cap_on_liability",
+  "cuad_change_of_control",
+  "cuad_competitive_restriction_exception",
+  "cuad_covenant_not_to_sue",
+  "cuad_effective_date",
+  "cuad_exclusivity",
+  "cuad_expiration_date",
+  "cuad_governing_law",
+  "cuad_insurance"
+ ],
+ "configs_skipped_nc": [
+  "consumer_contracts_qa"
+ ],
+ "pool_yes_no_after_exclusion": {
+  "Yes": 4457,
+  "No": 4886
+ },
+ "rows_per_config": {
+  "citation_prediction_classification": 85,
+  "contract_nli_confidentiality_of_agreement": 68,
+  "contract_nli_explicit_identification": 92,
+  "contract_nli_inclusion_of_verbally_conveyed_information": 124,
+  "contract_nli_limited_use": 167,
+  "contract_nli_no_licensing": 141,
+  "contract_nli_notice_on_compelled_disclosure": 115,
+  "contract_nli_permissible_acquirement_of_similar_information": 152,
+  "contract_nli_permissible_copy": 80,
+  "contract_nli_permissible_development_of_similar_information": 112,
+  "contract_nli_permissible_post-agreement_possession": 100,
+  "contract_nli_return_of_confidential_information": 59,
+  "contract_nli_sharing_with_employees": 147,
+  "contract_nli_sharing_with_third-parties": 155,
+  "contract_nli_survival_of_obligations": 129,
+  "contract_qa": 74,
+  "corporate_lobbying": 387,
+  "cuad_affiliate_license-licensee": 157,
+  "cuad_affiliate_license-licensor": 77,
+  "cuad_anti-assignment": 963,
+  "cuad_audit_rights": 975,
+  "cuad_cap_on_liability": 1007,
+  "cuad_change_of_control": 332,
+  "cuad_competitive_restriction_exception": 176,
+  "cuad_covenant_not_to_sue": 241,
+  "cuad_effective_date": 201,
+  "cuad_exclusivity": 595,
+  "cuad_expiration_date": 710,
+  "cuad_governing_law": 709,
+  "cuad_insurance": 1013
+ },
+ "excluded": {
+  "skipped_nc_configs": 1,
+  "rows": 11459,
+  "excluded_bench_config_index": 2104,
+  "too_long": 12
+ },
+ "choice_configs": "skipped (abercrombie licence unverifiable, canada_tax_court NC, citation_prediction_open tiny)",
+ "state": "raw legalbench row minus answer",
+ "rows_train": 7598,
+ "rows_val": 402,
+ "rows_total": 8000,
+ "candidates_before_dedupe": 8600,
+ "removed_vs_heldout": {
+  "near": 88
+ },
+ "label_dist_train": {
+  "True": 3795,
+  "False": 3803
+ },
+ "label_dist_val": {
+  "False": 197,
+  "True": 205
+ },
+ "cap": 8000,
+ "seed": 20261126
+}

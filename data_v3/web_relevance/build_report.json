@@ -1,0 +1,30 @@
+{
+ "task": "web/retrieval_verification/binary_classification/relevance",
+ "upstream": "miracl/miracl",
+ "licence": "apache-2.0 (HF cards of miracl/miracl and miracl/miracl-corpus); passages are Wikipedia text (CC BY-SA 3.0)",
+ "url": "https://huggingface.co/datasets/miracl/miracl",
+ "bench_prior_true": 0.49054905490549056,
+ "per_query_cap": 2,
+ "max_passage_chars": 900,
+ "pool": {
+  "judged_pairs": 37766,
+  "found": 33689,
+  "avail_neg": 20134,
+  "avail_pos": 7831
+ },
+ "rows_train": 7961,
+ "rows_val": 439,
+ "rows_total": 8400,
+ "candidates_before_dedupe": 8904,
+ "removed_vs_heldout": {},
+ "label_dist_train": {
+  "True": 3893,
+  "False": 4068
+ },
+ "label_dist_val": {
+  "False": 211,
+  "True": 228
+ },
+ "cap": 8400,
+ "seed": 20261126
+}

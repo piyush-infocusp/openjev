@@ -1,0 +1,56 @@
+{
+ "task": "privacy/bounded_extraction/candidate_selection/bounded_value",
+ "upstream": "nvidia/Nemotron-PII",
+ "split": "train",
+ "licence": "cc-by-4.0",
+ "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII",
+ "pool_rows_eligible_doc_x_stratum": 559770,
+ "pool_docs": 100000,
+ "excluded": {
+  "docs": 100000,
+  "excluded_bench_uid_or_text": 4446,
+  "ambiguous_gold_skipped": 24168,
+  "bad_candidate_count": 133,
+  "too_long": 4
+ },
+ "state": "raw document text (bench used Qwen paraphrase)",
+ "strata_in_bench": 53,
+ "n_instruction_templates": 214,
+ "rows_train": 7591,
+ "rows_val": 409,
+ "rows_total": 8000,
+ "candidates_before_dedupe": 9991,
+ "removed_vs_heldout": {},
+ "label_dist_train": {
+  "n_distinct_answers": 6012,
+  "top": {
+   "USA": 104,
+   "2023-09-15": 47,
+   "07/15/2024": 46,
+   "2024-07-15": 45,
+   "female": 29,
+   "male": 29,
+   "2030-07-15": 24,
+   "2023-11-15": 24,
+   "15/07/2024": 23,
+   "high school": 22
+  }
+ },
+ "label_dist_val": {
+  "n_distinct_answers": 396,
+  "top": {
+   "09/15/2024": 5,
+   "07/15/2026": 3,
+   "Russian": 2,
+   "USA": 2,
+   "female": 2,
+   "high school": 2,
+   "2030-11-15": 2,
+   "15.07.2028": 2,
+   "2024-07-15": 2,
+   "VitalSpark Pharmaceuticals": 1
+  }
+ },
+ "cap": 8000,
+ "seed": 20261126
+}
