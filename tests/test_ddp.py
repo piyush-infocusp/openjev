@@ -246,7 +246,8 @@ def test_ddp_rl_equals_one_process(base, tmp_path, algo):
 
 # ---------------------------------------------------------------- bench_trials ddp=on
 
-def test_bench_ddp_trials_split_to_torchrun(tmp_path, tok):
+def test_bench_ddp_trials_split_to_torchrun(tmp_path, tok, monkeypatch):
+    monkeypatch.setenv("KAGGLE_OWNER", "someone")   # kernel_id() needs an owner; no author default
     """A plain bench_trials launch runs ddp=off trials itself and hands ddp=on trials to one
     torchrun launch (OJ_DDP_NPROC=2 gloo ranks), merged into --out. Same global batch ->
     same records (data_ids_sha) and the same guard loss for ddp; local_sgd K=1 runs."""

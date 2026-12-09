@@ -247,7 +247,8 @@ def test_bench_trials_bench_lengths(tmp_path, tok):
     assert bad.returncode != 0 and "bench set" in bad.stderr + bad.stdout
 
 
-def test_propose_with_bench_set(tmp_path):
+def test_propose_with_bench_set(tmp_path, monkeypatch):
+    monkeypatch.setenv("KAGGLE_OWNER", "someone")   # kernel_id() needs an owner; no author default
     """yaml `bench_set`: the study records bench_set_sha, fixed conditions name it instead of
     packing / pack_len / the trial stream, every trials.json entry carries it."""
     import optuna_loop as ol

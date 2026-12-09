@@ -74,12 +74,13 @@ Kaggle inputs. The token is never printed or exported. The kernel syncs `out/<st
 `psar/openjev-ckpts/<run id>/` every 120 s.
 
 `push.sh` refuses to push an hf-source kernel unless every pinned revision resolves on HF and the bucket checkpoint files exist
-(`tools/hf_preflight.py`; token only via `HF_TOKEN=$(cat ~/.hf-buddha/token)` and `python -I`).
+(`tools/hf_preflight.py`; token only via `HF_TOKEN=<your HF token>` and `python -I`).
 
 After a run: download the kernel output, then
-`HF_TOKEN=$(cat ~/.hf-buddha/token) .venv/bin/python -I tools/registry.py upload-artifacts <run> --from <output dir>` (add `--dry-run`
-first). It uploads best/, the newest resume/ step, logs and metrics to `psar/openjev-ckpts/<run id>/`, the best checkpoint to the
-model repo `psar/openjev-gemma4-e2b-prism` branch `<run id>`, and writes locations plus sha256 tables to the registry
+`HF_TOKEN=<your HF token> .venv/bin/python -I tools/registry.py upload-artifacts <run> --from <output dir>` (add `--dry-run`
+first). It uploads best/, last/, evals/, the newest resume/ step, logs and metrics to the private bucket `<HF_OWNER>/openjev-ckpts/<run id>/`
+and writes locations plus sha256 tables to the run's `checkpoints:` block (comments stay). `--scrub-env ALT_KAGGLE_OWNER` replaces a
+second account's name in an upload copy; `--model-repo` (public model repo branch `<run id>`) only with the owner's approval
 (`checkpoints.hf`, `hf_commit`, `hf_bucket`, `hf_artifacts`). Only on an explicit request, when the run is finished.
 To add a data version or checkpoint: upload privately, `create_tag`, put the commit sha in the registry (never a tag).
 

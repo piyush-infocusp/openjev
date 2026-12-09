@@ -340,7 +340,7 @@ def art_model() -> str:
 def collect_artifacts(src: Path, stage: str | None = None) -> dict:
     """What `upload-artifacts` sends, from a downloaded kernel output dir (`out/<stage>/...` inside or below it):
     {"stage", "files": {path relative to <run>/: local Path}, "best": {path relative to best/: local Path}}.
-    best/ whole, resume/ only the newest complete step_NNNNNNN, logs (*.jsonl, *.log, DONE.json, kernel *.log) and
+    best/, last/ and evals/ whole, resume/ only the newest complete step_NNNNNNN, logs (*.jsonl, *.log, DONE.json, kernel *.log) and
     metrics (out/eval_v2/**, other stage-level *.json)."""
     base = src / "out" if (src / "out").is_dir() else src
     stages = sorted(d.name for d in base.iterdir() if d.is_dir() and ((d / "best").is_dir() or (d / "resume").is_dir()))
@@ -359,6 +359,9 @@ def collect_artifacts(src: Path, stage: str | None = None) -> dict:
         if (sd / "resume").is_dir() else []
     for p in tree(sd / "resume" / steps[-1]) if steps else []:
         files[f"out/{st}/resume/{steps[-1]}/{p.relative_to(sd / 'resume' / steps[-1]).as_posix()}"] = p
+    for sub in ("last", "evals"):                               # last = final step, evals/step_N = eval-time checkpoints
+        for p in tree(sd / sub) if (sd / sub).is_dir() else []:
+            files[f"out/{st}/{sub}/{p.relative_to(sd / sub).as_posix()}"] = p
     for p in sorted(sd.iterdir()):
         if p.is_file() and p.suffix in (".jsonl", ".log", ".json"):
             files[f"out/{st}/{p.name}"] = p
@@ -369,9 +372,53 @@ def collect_artifacts(src: Path, stage: str | None = None) -> dict:
     return {"stage": st, "files": files, "best": best, "best_dir": sd / "best"}
 
 
-def upload_artifacts(reg: dict, run: dict, src: Path, api, stage: str | None = None, dry: bool = False) -> dict:
-    """Upload to bucket <HF_OWNER>/openjev-ckpts/<run id>/ and best/ to the model repo branch <run id>; record locations and a
-    sha256 table in the run's `checkpoints` (hf_bucket = best/, hf_artifacts = every uploaded file)."""
+SCRUB_SUFFIXES = (".json", ".jsonl", ".log", ".txt", ".md", ".yaml", ".csv")
+
+
+def scrub_copy(src: Path, dst: Path, names: dict) -> list:
+    """Hard-link copy of `src` at `dst`; text files that contain a value of `names` ({value: placeholder}) are written as NEW
+    files with the placeholder, so the raw download keeps its bytes. Returns the scrubbed paths (relative to dst)."""
+    import shutil
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst, copy_function=os.link)
+    done = []
+    for p in sorted(dst.rglob("*")):
+        if p.is_file() and p.suffix in SCRUB_SUFFIXES and p.stat().st_size < 100_000_000:
+            b = p.read_bytes()
+            if any(v.encode() in b for v in names):
+                for v, ph in names.items():
+                    b = b.replace(v.encode(), ph.encode())
+                p.unlink()                                  # break the hard link before writing
+                p.write_bytes(b)
+                done.append(p.relative_to(dst).as_posix())
+    return done
+
+
+def save_run_key(rid: str, key: str, value, path: Path | None = None) -> None:
+    """Rewrite only `key:` of run `rid` in the registry text (save() re-dumps the whole file and drops every comment)."""
+    path = path or REG
+    lines = path.read_text().splitlines(True)
+    start = next(i for i, l in enumerate(lines) if re.fullmatch(rf"- id: {re.escape(rid)}\s*(#.*)?", l.rstrip("\n")))
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"(- id: |\S)", lines[i])), len(lines))
+    block = "".join("  " + l for l in yaml.dump({key: value}, Dumper=_Dumper, sort_keys=False, width=120,
+                                                 allow_unicode=True).splitlines(True))
+    k = next((i for i in range(start, end) if re.match(rf"  {re.escape(key)}:", lines[i])), None)
+    if k is None:
+        lines[end:end] = [block]
+    else:
+        j = k + 1
+        while j < end and (lines[j].startswith("   ") or lines[j].startswith("  - ") or not lines[j].strip()):
+            j += 1
+        lines[k:j] = [block]
+    path.write_text("".join(lines))
+
+
+def upload_artifacts(reg: dict, run: dict, src: Path, api, stage: str | None = None, dry: bool = False,
+                     model_repo: bool = False) -> dict:
+    """Upload to bucket <HF_OWNER>/openjev-ckpts/<run id>/ (and, with model_repo, best/ to the model repo branch <run id>:
+    that repo is public); record locations and a sha256 table in the run's `checkpoints` (hf_bucket = best/,
+    hf_artifacts = every uploaded file)."""
     rid = run["id"]
     col = collect_artifacts(src, stage)
     if not col["best"]:
@@ -381,12 +428,15 @@ def upload_artifacts(reg: dict, run: dict, src: Path, api, stage: str | None = N
     print(f"{rid}: stage {col['stage']}, {len(table)} files ({sum(p.stat().st_size for p in col['files'].values()) / 1e6:.1f} MB) "
           f"-> bucket {art_bucket()}/{rid}/ ; best ({len(best_table)} files) -> {art_model()}@{rid}")
     ck = run.setdefault("checkpoints", {})
-    ck["hf"] = f"{art_model()}@{rid}"
+    if model_repo:
+        ck["hf"] = f"{art_model()}@{rid}"
     ck["hf_bucket"] = {"bucket": art_bucket(), "prefix": f"{rid}/out/{col['stage']}/best/", "sha256": best_table}
     ck["hf_artifacts"] = {"bucket": art_bucket(), "prefix": f"{rid}/", "files_sha256": table}
     if dry:
         return ck
     api.batch_bucket_files(art_bucket(), add=[(str(p), f"{rid}/{rel}") for rel, p in col["files"].items()])
+    if not model_repo:
+        return ck
     api.create_branch(art_model(), branch=rid, exist_ok=True)
     info = api.upload_folder(repo_id=art_model(), folder_path=str(col["best_dir"]), revision=rid,
                              commit_message=f"{rid}: best checkpoint")
@@ -403,11 +453,24 @@ def cmd_upload_artifacts(reg, a):
     if not a.dry_run:
         import huggingface_hub as hub
         api = hub.HfApi(token=tok)
-    upload_artifacts(reg, r, Path(a.src), api, a.stage, a.dry_run)
+    src = Path(a.src)
+    if a.scrub_env:                                             # names live only in the env, never in files or output
+        names = {}
+        for var in a.scrub_env:
+            if not os.environ.get(var):
+                raise SystemExit(f"--scrub-env {var}: the variable is not set")
+            names[os.environ[var]] = "<contributor-account>"
+        stage_dir = src.parent / (src.name + ".upload")
+        n = scrub_copy(src, stage_dir, names)
+        print(f"scrubbed {len(n)} files in the upload copy {stage_dir} (the raw download is unchanged)")
+        src = stage_dir
+    if a.model_repo and not a.dry_run:
+        print(f"NOTE: best/ also goes to the model repo {art_model()} (public), branch {r['id']}")
+    upload_artifacts(reg, r, src, api, a.stage, a.dry_run, model_repo=a.model_repo)
     if a.dry_run:
         print("dry-run: nothing uploaded, registry unchanged")
         return
-    save(reg)
+    save_run_key(r["id"], "checkpoints", r["checkpoints"])
     print(f"uploaded {r['id']}: locations and sha256 tables written to runs/registry.yaml")
 
 
@@ -515,11 +578,15 @@ def main(argv=None):
     p.add_argument("run")
     p.add_argument("--data", action="store_true", help="really (re)build the data stages (default: dry-run)")
     p.add_argument("--push", action="store_true", help="really push the Kaggle kernel (default: dry-run)")
-    p = sub.add_parser("upload-artifacts", help="upload a finished kernel's output to the HF bucket + model branch")
+    p = sub.add_parser("upload-artifacts", help="upload a finished kernel's output to the private HF bucket (+ model branch)")
     p.add_argument("run")
     p.add_argument("--from", dest="src", required=True, help="downloaded kernel output dir (holds out/<stage>/best, ...)")
     p.add_argument("--stage", help="stage dir name when the output has more than one")
     p.add_argument("--dry-run", action="store_true", help="list and hash the files; upload nothing, write nothing")
+    p.add_argument("--scrub-env", action="append", metavar="VAR",
+                   help="replace the value of env VAR (e.g. ALT_KAGGLE_OWNER) with <contributor-account> in text files of an "
+                        "upload copy (hard links; the download is unchanged); repeatable")
+    p.add_argument("--model-repo", action="store_true", help="also push best/ to the PUBLIC model repo branch <run id>")
     p = sub.add_parser("record")
     p.add_argument("run")
     p.add_argument("--status", choices=["planned", "staged", "running", "complete", "failed", "unknown"])

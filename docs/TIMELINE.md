@@ -179,7 +179,7 @@ All speed numbers are samples/s. Baseline v7/v8 = ~0.22 samples/s (4.5 s/sample)
 
 | rank | gap | affects | missing piece | fix |
 |---|---|---|---|---|
-| 1 | Best checkpoint (step 1800) not on HF, not hashed | sft-d2-02 | registry says "NOT YET UPLOADED/HASHED"; only on contributor Kaggle outputs | `tools/registry.py upload-artifacts sft-d2-02` then record sha256 |
+| 1 | ~~Best checkpoint (step 1800) not on HF, not hashed~~ CLOSED 2026-12-09 | sft-d2-02 | kernel v3 output in private bucket psar/openjev-ckpts/sft-d2-02/ (129 files), sha256 in the registry; code e3e935f, base google/gemma-4-E2B-it@4adf157, seed 0 pinned | public model branch waits for owner approval |
 | 2 | `code_commit` null; e3e935f is not on `main` (only `lam-emd`, `repro-framework`, `stockfish-ctx`); no git remote | sft-d2-02 | exact code sha + off-machine copy of that commit (HF code snapshot for it: ?) | record e3e935f, push a code snapshot to HF |
 | 3 | Session outputs only on the contributor Kaggle account (kernel v2, v3); resume state not in bucket | sft-d2-02 | HF bucket `psar/openjev-ckpts/sft-d2-02/` empty (registry: periodic upload only in hf mode) | upload both session outputs + logs |
 | 4 | Val-set size inconsistent: registry 2,001 rows, issue 2,992, per_source_val 3,213 | sft-d2-02 | which file picked step 1800 | pin `d2_02_valmix.jsonl` sha256 (4c498c09 in registry) and re-count |

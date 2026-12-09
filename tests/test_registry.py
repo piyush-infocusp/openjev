@@ -15,6 +15,7 @@ import types
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("oj_registry", ROOT / "tools" / "registry.py")
@@ -215,6 +216,10 @@ def test_collect_and_upload_artifacts(tmp_path):
     (sd / "resume" / "step_0000300.tmp").mkdir()
     (sd / "best").mkdir()
     (sd / "best" / "heads.pt").write_bytes(b"h")
+    (sd / "last").mkdir()
+    (sd / "last" / "heads.pt").write_bytes(b"l")
+    (sd / "evals" / "step_0000100").mkdir(parents=True)
+    (sd / "evals" / "step_0000100" / "heads.pt").write_bytes(b"e")
     (sd / "DONE.json").write_text("{}")
     (sd / "train_log.jsonl").write_text("{}\n")
     (out / "out" / "eval_v2").mkdir()
@@ -223,6 +228,7 @@ def test_collect_and_upload_artifacts(tmp_path):
     col = R.collect_artifacts(out)
     assert sorted(col["files"]) == sorted([
         "out/sft-x/best/heads.pt", "out/sft-x/resume/step_0000200/state.pt", "out/sft-x/DONE.json",
+        "out/sft-x/last/heads.pt", "out/sft-x/evals/step_0000100/heads.pt",
         "out/sft-x/train_log.jsonl", "out/eval_v2/scores.json", "logs/k.log"])
 
     class Api:
@@ -244,13 +250,41 @@ def test_collect_and_upload_artifacts(tmp_path):
     R.upload_artifacts(reg, run, out, None, dry=True)
     assert "hf_commit" not in run["checkpoints"]
     api = Api()
-    R.upload_artifacts(reg, run, out, api, dry=False)
+    R.upload_artifacts(reg, run, out, api, dry=False)            # default: private bucket only, no public model branch
+    assert api.added and api.branches == [] and api.folders == [] and "hf" not in run["checkpoints"]
+    api = Api()
+    R.upload_artifacts(reg, run, out, api, dry=False, model_repo=True)
     assert (f"{HFO}/openjev-ckpts", "sft-x/out/sft-x/best/heads.pt") in api.added
     assert api.branches == [(f"{HFO}/openjev-gemma4-e2b-prism", "sft-x")] and api.folders[0][2] == "sft-x"
     ck = run["checkpoints"]
     assert ck["hf_commit"] == "a" * 40 and ck["hf_bucket"]["prefix"] == "sft-x/out/sft-x/best/"
     assert ck["hf_bucket"]["sha256"]["heads.pt"] == R.sha(sd / "best" / "heads.pt")
-    assert len(ck["hf_artifacts"]["files_sha256"]) == 6
+    assert len(ck["hf_artifacts"]["files_sha256"]) == 8
+
+
+def test_scrub_copy_keeps_the_download(tmp_path):
+    src = tmp_path / "dl"
+    (src / "out" / "s" / "best").mkdir(parents=True)
+    cfg = src / "out" / "s" / "best" / "prism_config.json"
+    cfg.write_text('{"val": "/kaggle/input/datasets/acct-x/d.jsonl"}')
+    (src / "out" / "s" / "best" / "w.safetensors").write_bytes(b"acct-x")      # binary files are never edited
+    done = R.scrub_copy(src, tmp_path / "up", {"acct-x": "<contributor-account>"})
+    assert done == ["out/s/best/prism_config.json"]
+    assert "acct-x" in cfg.read_text()                                           # raw download unchanged
+    assert (tmp_path / "up/out/s/best/prism_config.json").read_text() == '{"val": "/kaggle/input/datasets/<contributor-account>/d.jsonl"}'
+
+
+def test_save_run_key_keeps_comments(tmp_path):
+    f = tmp_path / "reg.yaml"
+    f.write_text("# head\nruns:\n- id: a\n  status: complete   # keep me\n  checkpoints: {best: x}\n  notes: n   # and me\n"
+                 "- id: b\n  checkpoints:\n    old: 1\n    deep:\n      k: v\n  evals: []\n")
+    R.save_run_key("b", "checkpoints", {"new": 2}, f)
+    R.save_run_key("a", "checkpoints", {"hf_bucket": {"sha256": {"x.pt": "ab"}}}, f)
+    txt = f.read_text()
+    assert "# keep me" in txt and "# and me" in txt and "old: 1" not in txt
+    d = yaml.safe_load(txt)["runs"]
+    assert d[0]["checkpoints"] == {"hf_bucket": {"sha256": {"x.pt": "ab"}}} and d[0]["notes"] == "n"
+    assert d[1] == {"id": "b", "checkpoints": {"new": 2}, "evals": []}
 
 
 def test_push_sh_checks_hf_pins_before_pushing():

@@ -78,6 +78,8 @@ eval_sets:
     desc: DecisionBench v1.0 (Hanno-Labs/decision-bench rev 071b7b2) stratified subsample, zero-shot; Kaggle notebook runs/decisionbench/run_kaggle.py
       + runs/decisionbench/score.py; metric views of score.py (official_style_all = micro accuracy over all 43 tasks, unsupported
       rows count wrong)
+    kaggle: piyushsar/openjev-decisionbench-data   # sha256 of the download on 2026-12-09
+    sha256: {decisionbench.sub.jsonl: d2683390429c2bdd, decisionbench.sub.meta.jsonl: 44eceb10f4c31ec1}   # first 16 hex
     comparable_with: [db_zeroshot_sub]
   db_heldout_v2:
     desc: DecisionBench 30% HELD-OUT split of data v2 (tools/eval_v2.py heldout, rows > 16,384 tokens count wrong); in-family
@@ -309,7 +311,16 @@ runs:
   alt_build: 'KAGGLE_OWNER={alt_kaggle_owner} INIT_FROM_DATASET=openjev-sft-d2-01-ckpt tools/registry.py build sft-d2-02; push with KAGGLE_CONFIG_DIR=$ALT_KAGGLE_CONFIG_DIR (OWNER={alt_kaggle_owner} kaggle/prism/push.sh); staged, not pushed: build/repro/sft-d2-02/train-alt'
   out_dir: out/sft-d2-02
   build_env: {DDP: '1', EXTRA_DATASET_SOURCES: '', BACKEND_IMPL: unsloth}
-  code_commit: null
+  code_commit: e3e935f   # local; verified 2026-12-09 by sha256: kernel-embedded train_prism.py + tools/eval_v2.py, and all 17 openjev/*.py of the openjev_src dataset folder
+  code_github: 18cc5a8   # GitHub repro-framework snapshot of local f4e1768; train_prism.py, tools/eval_v2.py, openjev/ identical to e3e935f (only kaggle/prism helper scripts differ)
+  kernel_code:   # the pushed kernel (session 2 = v3; session-1 v2 is no longer served by Kaggle, 403)
+    entry_sha256: 5a8f45c3309c354130248097d2bf522ba4ab88b9b9f3ed21201a87a6ae5675eb   # = build/repro/sft-d2-02/train/entry.py, byte-identical
+    train_prism_sha256: ece99e1fb5cb04cf5952dbb17c8bb5287939e6d311df5c8b3a7002fe3b4e30c9
+    eval_v2_sha256: 5543de7b15d26ed3824fba3240b830fec57ea2557e807e111e2a7c6e7dc25f32
+  base_model: google/gemma-4-E2B-it@4adf15748de9e1a0097b6274cee9c15836c41c37   # tokenizer vocab of best/ identical to this revision (not to 3e22461); newest commit on the run date
+  seed: 0   # not passed; train_prism --seed default 0
+  software: {unsloth: 2026.11.9, torch: 2.11.0+cu130, transformers: 5.17.0, peft: 0.22.0, gpu: 2 x T4}   # session-1 kernel log
+  val_rows: '2001 rows = 2992 questions (--eval-max 2001 = the whole d2_02_valmix.jsonl; logs report questions)'
   hyperparams:
     algo: sft
     steps: 3000
@@ -333,7 +344,157 @@ runs:
     backend: unsloth
     init: sft-d2-01 best (kernel output piyushsar/openjev-prism-sft-v2 v3, out/sft_v2/best)
   best_step: 1800   # selected by val NLL
-  checkpoints: {best: 'psar/openjev-ckpts sft-d2-02/best (step 1800) - NOT YET UPLOADED/HASHED'}
+  checkpoints:
+    kaggle_output: '{alt_kaggle_owner}/openjev-sft-d2-02 v3 out/sft-d2-02 (best = step 1800)'
+    hf_bucket:
+      bucket: psar/openjev-ckpts
+      prefix: sft-d2-02/out/sft-d2-02/best/
+      sha256:
+        adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        adapter_model.safetensors: 8eeb19634686058a3e98f42ae790d6490d24e19674f2c05bce5389d84ba3df7c
+        chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        heads.pt: b8fcc74b66d9df985fb77bb8c8876ef63fa09b0f8c35d5972414e2e39de84341
+        ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        template_delta.pt: d9bc1ef9fc2c2c5e8fbf10c759a084604e7b3baf5b0becab142e37020c6ee825
+        tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+    hf_artifacts:
+      bucket: psar/openjev-ckpts
+      prefix: sft-d2-02/
+      files_sha256:
+        out/sft-d2-02/best/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/best/adapter_model.safetensors: 8eeb19634686058a3e98f42ae790d6490d24e19674f2c05bce5389d84ba3df7c
+        out/sft-d2-02/best/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/best/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/best/heads.pt: b8fcc74b66d9df985fb77bb8c8876ef63fa09b0f8c35d5972414e2e39de84341
+        out/sft-d2-02/best/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/best/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/best/template_delta.pt: d9bc1ef9fc2c2c5e8fbf10c759a084604e7b3baf5b0becab142e37020c6ee825
+        out/sft-d2-02/best/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/best/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/resume/step_0003000/meta.json: 6ca2f47627d30f4104a2565386e206c2140cbc6f9f1d9cd4b46ae1d3eb1b76bd
+        out/sft-d2-02/resume/step_0003000/state.pt: 774c82e53ed51af08d996fcb3831148af70d7d39423249c22c832820b7dbad36
+        out/sft-d2-02/DONE.json: 1b2ae866476310e13d78ff5d58afb8f294083a3d171feb1bd44dc32812175e3e
+        out/sft-d2-02/log.jsonl: 8cf158c7d09fd87b70b03139b33703f15f6dccfff1b874e6412bb2481eab57e1
+        out/sft-d2-02/train_log.jsonl: 3bf09f3ed69b754dde108b61a25f0ee9a6d4a5eb8736769175c9ada5e99221cb
+        out/eval_v2/db_items.jsonl: 54d33768cb9fe21f9406ff560ba4ce19e73e4fe4704529a919769fc77348027c
+        out/eval_v2/scores.json: 32f49cd1280fe31403ffe1d5ce08ce25050e3e0207b712fcaeea9ce8999e10b6
+        out/eval_v2/w2c_items.jsonl: 13093e1cfaeadbfc1faac214475feb5ba56c5b4d6553dc32332c89990258aee4
+        logs/openjev-sft-d2-02.log: 9bbbab37e93be9b3b2b26269140b0d487f5ca2a91f8ce132ab67f71dde874eed
+        out/sft-d2-02/evals/step_0300/adapter_config.json: 73df0c72a2697819f3df4edd8539b0083fd839987602affa2183907013af56e1
+        out/sft-d2-02/evals/step_0300/adapter_model.safetensors: c3cfaa07cc4df43fb451539a8491d6ef9a3c96bf63dbd1cd51651d4d60f3affe
+        out/sft-d2-02/evals/step_0300/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_0300/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_0300/heads.pt: 06e1138e6bf1a74eb559c52a05c60f7fd93694fc4f280bb47519fda1f124487f
+        out/sft-d2-02/evals/step_0300/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_0300/prism_config.json: aa9c0362803ad39246126e42279445e28c346f93f7d1ace86152fe73e39eafc3
+        out/sft-d2-02/evals/step_0300/template_delta.pt: ea9b6670dd55b7050b4f10751eb20ddc00c67b291faaedd8c95e98410ceb2b4a
+        out/sft-d2-02/evals/step_0300/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_0300/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_0600/adapter_config.json: 73df0c72a2697819f3df4edd8539b0083fd839987602affa2183907013af56e1
+        out/sft-d2-02/evals/step_0600/adapter_model.safetensors: 2ced0b88d0dcff60ecbe1a6f1c3b69f93642ea9387c3495e811db83ee28ff011
+        out/sft-d2-02/evals/step_0600/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_0600/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_0600/heads.pt: a6ae23a1a28ee5e84d3c14c7a68424912ae25cd7a1f18f8bb0f5cfb3aa4ae48b
+        out/sft-d2-02/evals/step_0600/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_0600/prism_config.json: aa9c0362803ad39246126e42279445e28c346f93f7d1ace86152fe73e39eafc3
+        out/sft-d2-02/evals/step_0600/template_delta.pt: c898905e61f51e4e83a1899906e1c7332bde94fc6de5fb3a99e83f65b7160c8d
+        out/sft-d2-02/evals/step_0600/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_0600/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_0900/adapter_config.json: 73df0c72a2697819f3df4edd8539b0083fd839987602affa2183907013af56e1
+        out/sft-d2-02/evals/step_0900/adapter_model.safetensors: 7a4d0765945dc6cbbfa1d46c6ff7950097636547536ad3fca374e3196cbe2df6
+        out/sft-d2-02/evals/step_0900/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_0900/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_0900/heads.pt: c08a2ec5cf56c74b887d8ad56f8b6422cf800707bf09bfff6be7d869374f15be
+        out/sft-d2-02/evals/step_0900/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_0900/prism_config.json: aa9c0362803ad39246126e42279445e28c346f93f7d1ace86152fe73e39eafc3
+        out/sft-d2-02/evals/step_0900/template_delta.pt: dee5c8df58704399946d5c5dece48012c752c46e0bfff3d2d85c3bbcb63ff0e6
+        out/sft-d2-02/evals/step_0900/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_0900/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_1200/adapter_config.json: 73df0c72a2697819f3df4edd8539b0083fd839987602affa2183907013af56e1
+        out/sft-d2-02/evals/step_1200/adapter_model.safetensors: 7dfb76d9e981bf1d7cca55329ef408b3843a9280f9b18ec8e622940196e77a71
+        out/sft-d2-02/evals/step_1200/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_1200/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_1200/heads.pt: 6fdb77737648bb255e3821a1e54ca4d706e2b1b4dbe12995bbe226b1caa40518
+        out/sft-d2-02/evals/step_1200/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_1200/prism_config.json: aa9c0362803ad39246126e42279445e28c346f93f7d1ace86152fe73e39eafc3
+        out/sft-d2-02/evals/step_1200/template_delta.pt: 96598b3216a24755a0de9e85b1e0e4cd2c3fc3e207d772f8208752708b97ed1e
+        out/sft-d2-02/evals/step_1200/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_1200/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_1500/adapter_config.json: 73df0c72a2697819f3df4edd8539b0083fd839987602affa2183907013af56e1
+        out/sft-d2-02/evals/step_1500/adapter_model.safetensors: 0133cecbdd646bc76cfb5dd7f29f1f260fdfbc6481ccc799c5ca51388988126e
+        out/sft-d2-02/evals/step_1500/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_1500/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_1500/heads.pt: 13f1b81bb24803a1c13935f90d7495531137be684dadc9a1d0398c80ec949cde
+        out/sft-d2-02/evals/step_1500/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_1500/prism_config.json: aa9c0362803ad39246126e42279445e28c346f93f7d1ace86152fe73e39eafc3
+        out/sft-d2-02/evals/step_1500/template_delta.pt: 466e725fd91738d56caa598a4dfa9bf1118943b8350760651f08f008224db421
+        out/sft-d2-02/evals/step_1500/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_1500/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_1800/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/evals/step_1800/adapter_model.safetensors: 8eeb19634686058a3e98f42ae790d6490d24e19674f2c05bce5389d84ba3df7c
+        out/sft-d2-02/evals/step_1800/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_1800/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_1800/heads.pt: b8fcc74b66d9df985fb77bb8c8876ef63fa09b0f8c35d5972414e2e39de84341
+        out/sft-d2-02/evals/step_1800/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_1800/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/evals/step_1800/template_delta.pt: d9bc1ef9fc2c2c5e8fbf10c759a084604e7b3baf5b0becab142e37020c6ee825
+        out/sft-d2-02/evals/step_1800/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_1800/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_2100/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/evals/step_2100/adapter_model.safetensors: 4da05872de8b3e97e0da133c283c3663ace61170a0ac9cf884068600ba22eac0
+        out/sft-d2-02/evals/step_2100/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_2100/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_2100/heads.pt: d4b4b91d8a9afc335770611c3607fb863e60c6d85858d90b9ffa003b1166c6a7
+        out/sft-d2-02/evals/step_2100/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_2100/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/evals/step_2100/template_delta.pt: 45dc54b85cf4b7bbdcfb72e7bcef11f2bb728d4002778945fee5fbd2d80365ed
+        out/sft-d2-02/evals/step_2100/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_2100/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_2400/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/evals/step_2400/adapter_model.safetensors: 6287840eb5a24b69d92ed2759bdcdcb74f2c87004e738d5a0496aaa064b9868c
+        out/sft-d2-02/evals/step_2400/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_2400/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_2400/heads.pt: 35df1896f88c2059ebf40d636ebdc95c664c0acb99b09e0f07f1a856d31f589d
+        out/sft-d2-02/evals/step_2400/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_2400/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/evals/step_2400/template_delta.pt: 307e9332cdbe9dbf72688562adbf4ff209db79268460835b562543360c60abd4
+        out/sft-d2-02/evals/step_2400/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_2400/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_2700/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/evals/step_2700/adapter_model.safetensors: 3c84154d99c7b0790c8d14cafe333a06b1f96a7bc1d13fb535dddaafb8da8696
+        out/sft-d2-02/evals/step_2700/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_2700/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_2700/heads.pt: 05e4577ebb6aa115db8ab08f845b4835a96d5b5d353f78a5811fc59b24e00ada
+        out/sft-d2-02/evals/step_2700/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_2700/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/evals/step_2700/template_delta.pt: cd6d376293cf715b396d2a798957dec74d81186b64cf4e81adb7ab8d63813234
+        out/sft-d2-02/evals/step_2700/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_2700/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/evals/step_3000/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/evals/step_3000/adapter_model.safetensors: b928590de89eee6555ab459fb08fef83440e8c6369c6eb4c182947bdf6486082
+        out/sft-d2-02/evals/step_3000/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/evals/step_3000/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/evals/step_3000/heads.pt: 11876fd1b48e18ba6d38be4886794be2e3979c0f87f017a086b7a8df1fa57754
+        out/sft-d2-02/evals/step_3000/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/evals/step_3000/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/evals/step_3000/template_delta.pt: 9c1810df1d8221edf3666cdfdd4cb4223f0691aafdbd0f107d05f0454163eeaf
+        out/sft-d2-02/evals/step_3000/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/evals/step_3000/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+        out/sft-d2-02/last/adapter_config.json: 43b4a9374a2f6f44c3d4db218507d711dddb407d536e1e49273b7392958a8924
+        out/sft-d2-02/last/adapter_model.safetensors: b928590de89eee6555ab459fb08fef83440e8c6369c6eb4c182947bdf6486082
+        out/sft-d2-02/last/chat_template.jinja: 0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5
+        out/sft-d2-02/last/embeddings.pt: c894dd499b50d72955aca6128adb33462244b84f9165f8f254ce0090a68afc88
+        out/sft-d2-02/last/heads.pt: 11876fd1b48e18ba6d38be4886794be2e3979c0f87f017a086b7a8df1fa57754
+        out/sft-d2-02/last/ple_rows.pt: 7745875aaf3e5158b4ef75873c1b0de0bdc9c4818ba84d06cd0e61a2d8571717
+        out/sft-d2-02/last/prism_config.json: 8d2631bd2f75e099296252c9b694ec0ff830645d0a5221c72639dc38a7056ee1
+        out/sft-d2-02/last/template_delta.pt: 9c1810df1d8221edf3666cdfdd4cb4223f0691aafdbd0f107d05f0454163eeaf
+        out/sft-d2-02/last/tokenizer.json: be64a1448871a00912558d6ff22d0ffd5acc019773e63397c0769418e4bf7e3f
+        out/sft-d2-02/last/tokenizer_config.json: 5a25c67cacec85b57fe683358728b10865a24334c18598781554949a98bfabec
+    note: uploaded 2026-12-09 from the kernel v3 output; dataset paths in prism_config.json and the kernel log name the contributor account and were replaced with <contributor-account> before upload (raw
+      copy kept locally). Not on the public model repo yet (needs owner approval).
   hf_inputs:   # DATA_SOURCE=hf: tools/registry.py hf-manifest sft-d2-02 (data pins of datasets.d2 + extra_hf_pins, init from sft-d2-01 hf_bucket)
     extra_data: true
     init: sft-d2-01
@@ -343,8 +504,9 @@ runs:
     - {set: valmix_d2_02, step: 3000, acc: 0.8646, nll: 0.370, ece: 0.020}
     - {set: db_heldout_v2, step: 1800, acc: 0.7705, se: 0.0088, no_contam: 0.7573}
     - {set: w2c_test, step: 1800, acc: 0.5901, macro: 0.608, ece: 0.30, recall: {call_tool: 0.171, ask: 0.894, cannot: 0.761}}
-  logs: docs/runs/sft-d2-02/   # session1_steps0-1500.log, session2_steps1800-3000.log, per_source_val.md
-  repro_gaps: 'code_commit unknown (doc cites e3e935f); seed not passed (train_prism default 0); base model revision unpinned; best ckpt not hashed'
+  logs: docs/runs/sft-d2-02/   # session1_steps0-1500.log, session2_steps1608-3000.log (resume at 1608), per_source_val.md
+  repro_gaps: 'GPU kernels are not bitwise repeatable (DecisionBench tolerance about +-0.018). Session 1 (v2) outputs are gone from Kaggle;
+    session 2 (v3) output holds best/, last/, resume/ and logs.'
   notes: 'Tool-calling SFT. Mix by sampling weight: tool-call sets 60% (tool_calling_cf, tool_calling_extra, when2call.train,
     toolace_select.train; n**0.5 split), replay 40% (d2 groups without tool_calling at 34% + DecisionBench train rows of the 4
     weak tasks toxicity_severity, patent_section, relevance_score, musique-evidence-sufficiency at 6%). Extra data is the Kaggle

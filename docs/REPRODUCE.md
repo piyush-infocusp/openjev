@@ -50,9 +50,11 @@ recorded (Kaggle) way, so `verify-build` of `sft-d2-01` is unaffected.
   at start with a clear message; there is no fallback to Kaggle inputs.
 - `push.sh` checks before pushing that every pinned revision resolves on HF (`HfApi().dataset_info(repo, revision=sha)`) and that
   the bucket checkpoint files exist (`tools/hf_preflight.py`, token from the environment only, `python -I`).
-- After a finished run: `HF_TOKEN=... tools/registry.py upload-artifacts <run> --from <kernel output dir>` uploads best/, the newest
-  resume/ step, logs and metrics to the bucket `psar/openjev-ckpts/<run id>/` and the best checkpoint to the model repo
-  `psar/openjev-gemma4-e2b-prism` branch `<run id>`, and records locations and sha256 tables in `runs/registry.yaml`
+- After a finished run: `HF_TOKEN=... tools/registry.py upload-artifacts <run> --from <kernel output dir>` uploads best/, last/, evals/,
+  the newest resume/ step, logs and metrics to the private bucket `<HF_OWNER>/openjev-ckpts/<run id>/` and records locations and
+  sha256 tables in the run's `checkpoints:` block of `runs/registry.yaml` (only that block is rewritten; comments stay). Add
+  `--scrub-env ALT_KAGGLE_OWNER` when the run used a second Kaggle account (its name is replaced in an upload copy), and
+  `--model-repo` only when the owner approves pushing best/ to the public model repo branch `<run id>`
   (`--dry-run` lists and hashes only).
 
 ## Credentials
