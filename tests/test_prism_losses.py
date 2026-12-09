@@ -329,3 +329,62 @@ def test_train_stream_wires_pair_group(tmp_path):
     assert whole > 0
     off = tp.train_stream(None, paths, tp.parse(["--bs", "6", "--length-grouping", "off"]))
     assert not isinstance(off, tp.PairGroupStream)
+
+
+# ---------------------------------------------------------------- --lam-emd / --lr-floor
+
+LEVELS = ["-3", "-2", "-1", "0", "1", "2", "3"]
+
+
+def _score_batch(peak, label=0):
+    r = record_from_dict({"id": "sc", "source": "s", "state": "x", "answers": {"s": label},
+                          "questions": {"s": {"type": "score", "instructions": "i", "criteria": LEVELS}}})
+    l = torch.full((7,), -10.0)
+    l[peak] = 10.0
+    b = SimpleNamespace(groups=[[{"start": 0, "end": 7, "type": "score"}]], labels=[r.answers],
+                        schemas=[r.schema])
+    return [r], b, l.requires_grad_(True)
+
+
+def _emd(peak):
+    _, b, l = _score_batch(peak)
+    return torch.stack(tp.emd_terms(list(tp.question_views(l, b)))).mean()
+
+
+def test_emd_near_miss_cheaper_than_far_miss():
+    assert _emd(1) < _emd(6)          # peaked at -2 vs +3, label -3
+
+
+def test_emd_term_zero_when_lam_zero():
+    recs, b, l = _score_batch(6)
+    args = tp.parse(["--lam-emd", "0"])
+    assert torch.equal(tp.sft_loss(l, b, recs, args), tp.sft_loss(l, b))
+    args = tp.parse(["--lam-emd", "0.5"])
+    assert tp.sft_loss(l, b, recs, args) > tp.sft_loss(l, b)
+
+
+def test_emd_ignores_choice_and_noul():
+    records, vals = _setup(5)
+    recs = records(shuffle=False)
+    b, logits = _batch(recs, vals)
+    assert not tp.emd_terms(list(tp.question_views(logits, b)))
+    on = tp.sft_loss(logits, b, recs, tp.parse(["--lam-emd", "2.0"]))
+    off = tp.sft_loss(logits, b, recs, tp.parse([]))
+    assert torch.equal(on, off)
+
+
+def _old_lr(warm, steps):
+    import math
+    return lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))
+
+
+def test_lr_floor_last_step_equals_floor():
+    f = tp.lr_lambda(5, 100, 0.1)
+    assert f(100) == pytest.approx(0.1)
+    assert f(1000) == pytest.approx(0.1)
+
+
+def test_lr_floor_zero_equals_old_schedule():
+    f, old = tp.lr_lambda(5, 100, 0.0), _old_lr(5, 100)
+    assert all(f(s) == old(s) for s in (0, 1, 4, 5, 30, 50, 99, 100))
+    assert tp.parse([]).lr_floor == 0.0 and tp.parse([]).lam_emd == 0.0

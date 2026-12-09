@@ -1,0 +1,21 @@
+[
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "backend_impl": "unsloth",
+  "token_budget": 2048,
+  "unsloth_cast_fp16": "off",
+  "_idea": "r12 baseline: Unsloth 16-bit backend + token budget 2048 on the fixed multi-length bench set (DDP 2xT4); the dtype census names the bf16 tensors Unsloth warns about",
+  "_hypothesis": "the paired reference for the fp16 cast trial; same as the r11 unsloth + token-budget config"
+ },
+ {
+  "ddp": "on",
+  "sync_mode": "ddp",
+  "backend_impl": "unsloth",
+  "token_budget": 2048,
+  "unsloth_cast_fp16": "on",
+  "_idea": "same as the baseline plus --unsloth-cast-fp16: every frozen non-LoRA bf16 tensor cast to fp16 (fp32 norms kept)",
+  "_hypothesis": "sm75 has no native bf16: bf16 layers run emulated or promoted; casting removes that cost, so equal or faster samples/s and equal or lower memory, with step-0 loss within 1e-2 of the baseline",
+  "_reference": "Unsloth warning: the model has bfloat16 layers on GPU (Tesla T4)"
+ }
+]

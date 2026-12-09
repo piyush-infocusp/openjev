@@ -60,6 +60,7 @@ import argparse
 import contextlib
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -79,7 +80,22 @@ STUDY_NAME = "openjev-speed-v3"       # default; the yaml `study_name` wins (v2:
 LEGACY_STUDY = "LEGACY-r1-r2 (old mask, variable bs; not comparable)"
 LEGACY_STUDIES = ("openjev-speed", LEGACY_STUDY)
 MANUAL_MARKER = "<!-- manual: kept by report -->"
-KERNEL = "piyushsar/openjev-prism-optuna"
+
+
+def kernel_id() -> str:
+    """Kaggle kernel of the Optuna benches: <KAGGLE_OWNER>/openjev-prism-optuna (no default owner)."""
+    owner = os.environ.get("KAGGLE_OWNER") or os.environ.get("OWNER") or os.environ.get("KAGGLE_USERNAME")
+    if not owner:
+        raise SystemExit("set KAGGLE_OWNER=<your Kaggle user>")
+    return f"{owner}/openjev-prism-optuna"
+
+
+def __getattr__(name):   # module attribute KERNEL stays available, read from the environment at access time
+    if name == "KERNEL":
+        return kernel_id()
+    raise AttributeError(name)
+
+
 EXPERIMENTS = ROOT / "docs/speed/EXPERIMENTS.md"
 OBJECTIVE = ("maximize training samples/s of Gemma 4 E2B + Prism mask on Kaggle 2xT4 without quality "
              "loss; quality guard = loss drop vs round baseline")
@@ -465,7 +481,7 @@ def study_note(rnd: int, st=None, conditions=None, name: str = STUDY_NAME) -> st
 - **Reading the speedup:** speedup = samples/s x {BASELINE_S_PER_SAMPLE} (above 1.0x is faster than
   v7/v8). `vs base` in EXPERIMENTS.md is against the measured baseline trial of the same round.
 {cond}
-Kernel: `{KERNEL}`. Current round: {rnd}.{legacy}
+Kernel: `{kernel_id()}`. Current round: {rnd}.{legacy}
 
 ### How to read the trials
 
@@ -496,7 +512,7 @@ def set_study_meta(study, impl, rnd: int, st=None, conditions=None):
     study.set_metric_names([METRIC_NAME])
     study.set_user_attr("objective", OBJECTIVE)
     study.set_user_attr("baseline_s_per_sample", BASELINE_S_PER_SAMPLE)
-    study.set_user_attr("kernel", KERNEL)
+    study.set_user_attr("kernel", kernel_id())
     study.set_user_attr(f"search_space_round_{rnd}", space_snapshot(impl))
     if st.get("global_batch"):
         study.set_user_attr(f"micro_batch_round_{rnd}", st["micro_batch"])

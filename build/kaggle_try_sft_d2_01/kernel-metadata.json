@@ -1,0 +1,16 @@
+{
+ "id": "piyushsar/openjev-try-sft-d2-01",
+ "title": "openjev-try-sft-d2-01",
+ "code_file": "try_sft_d2_01.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [
+  "piyushsar/openjev-prism-sft-v2"
+ ],
+ "model_sources": []
+}

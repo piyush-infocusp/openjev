@@ -160,7 +160,8 @@ TRIAL_PARAMS = {"bs", "grad_ckpt", "max_state_tokens", "torch_threads", "sdpa_ba
                 "token_budget"}                      # train_prism --token-budget (--bench-lengths only)
 # quant: OJ-075 bitsandbytes base weights. ddp: OJ-062, needs a torchrun launch
 # (run_ddp_split), so it groups like a reload param.
-RELOAD_PARAMS = {"ple_cpu", "dtype", "quant", "ddp", "backend_impl"}   # backend_impl: issue #6
+RELOAD_PARAMS = {"ple_cpu", "dtype", "quant", "ddp", "backend_impl",   # backend_impl: issue #6
+                 "unsloth_cast_fp16"}                                  # Optuna r12: off | on (unsloth only)
 # yaml dtype choice -> train_prism --dtype. "bf16_emulated" is what --dtype auto picked on
 # T4 before OJ-081 (bf16 without native support on sm75).
 DTYPES = {"fp16": "fp16", "bf16_emulated": "bf16", "fp32": "fp32"}
@@ -496,6 +497,10 @@ def build_args(targs, reload_params: dict):
                 raise ValueError("backend_impl=unsloth needs its own launch (run_impl_split sets "
                                  "OJ_BACKEND_IMPL=unsloth)")
             a.backend_impl = v
+        elif k == "unsloth_cast_fp16":
+            if v not in ("off", "on"):
+                raise ValueError(f"unsloth_cast_fp16 {v!r} not in ['off', 'on']")
+            a.unsloth_cast_fp16 = v == "on"
         else:
             raise ValueError(f"reload param {k!r} has no handler in bench_trials.py")
     return a

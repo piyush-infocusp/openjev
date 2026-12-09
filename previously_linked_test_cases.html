@@ -1,0 +1,213 @@
+<title>Previously Linked Test Cases</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ground: #f6f7f7;
+    --surface: #ffffff;
+    --ink: #1c2426;
+    --muted: #5b6a6e;
+    --rule: #dde3e4;
+    --accent: #0f6f74;
+    --accent-soft: #e2f0f0;
+    --ok: #2f7a3c;   --ok-bg: #e6f2e8;
+    --warn: #8a5a00; --warn-bg: #fbefd6;
+    --err: #a3302a;  --err-bg: #f8e2e0;
+    --code-bg: #eef1f1;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #111718; --surface: #182022; --ink: #e3eaeb; --muted: #97a6a9;
+      --rule: #2a3538; --accent: #5cc1c6; --accent-soft: #173336;
+      --ok: #7cc98a; --ok-bg: #16301c; --warn: #e8b85a; --warn-bg: #33280f;
+      --err: #ef8a83; --err-bg: #3a1a18; --code-bg: #1f292b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #111718; --surface: #182022; --ink: #e3eaeb; --muted: #97a6a9;
+    --rule: #2a3538; --accent: #5cc1c6; --accent-soft: #173336;
+    --ok: #7cc98a; --ok-bg: #16301c; --warn: #e8b85a; --warn-bg: #33280f;
+    --err: #ef8a83; --err-bg: #3a1a18; --code-bg: #1f292b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 15px/1.55 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 32px 56px; }
+  header { display: grid; gap: 8px; margin-bottom: 24px; }
+  .eyebrow { font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; text-wrap: balance; }
+  .lede { margin: 0; max-width: 68ch; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 13px "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 500; }
+  code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+  .rule-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; margin-bottom: 28px; }
+  .rule-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .rule-box ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--ground); padding-block: 10px; z-index: 2; }
+  .toolbar input {
+    flex: 1 1 260px; min-width: 0; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px;
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .toolbar input:focus-visible, .chipbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chipbtn {
+    border: 1px solid var(--rule); background: var(--surface); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font: 500 13px "IBM Plex Sans", sans-serif; cursor: pointer;
+  }
+  .chipbtn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .count { font: 13px "IBM Plex Mono", monospace; color: var(--muted); margin-left: auto; }
+
+  section.group { margin-bottom: 32px; }
+  section.group h2 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+  section.group .sub { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+  .table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 500 11.5px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+  td.name { width: 26%; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; word-break: break-word; }
+  td.io { width: 37%; }
+  .kv { display: grid; gap: 2px; }
+  .kv span { display: block; }
+  .kv .k { color: var(--muted); font-size: 12.5px; }
+  .pill { display: inline-block; font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+  .pill.value { background: var(--ok-bg); color: var(--ok); }
+  .pill.skip  { background: var(--warn-bg); color: var(--warn); }
+  .pill.error { background: var(--err-bg); color: var(--err); }
+  .empty { padding: 16px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  @media (max-width: 520px) { h1 { font-size: 23px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CM-3300 · investment-advisory-services PR #177</div>
+    <h1>Previously linked buckets — test cases</h1>
+    <p class="lede">Every test that this PR adds or changes for <code>GetSuggestedAssetsToLinkForGoal</code>, with its input and the result it asserts. Amounts are in Rs.</p>
+    <div class="meta">
+      <span>Tests in PR <b>24</b></span>
+      <span>Suite <b>1285 passed · 1 skipped · 0 failed</b></span>
+      <span>Branch <b>task/CM-3300-suggested-asset-previously-linked-buckets</b></span>
+      <span>Head <b>68b4fd0</b></span>
+    </div>
+  </header>
+
+  <div class="rule-box">
+    <h2>Rules under test</h2>
+    <ul>
+      <li><code>previously_linked.buckets</code> has exactly the buckets the goal's risk band allows (<code>_in_band_buckets</code>, the same set Validate uses), with 0 where nothing was linked.</li>
+      <li><code>previously_linked.dropped_buckets</code> has previously linked buckets the band no longer allows, amount &gt; 0 only.</li>
+      <li>MF <code>unit_level</code> amount = linked units × NAV, not capped. Other link specs = share × present value.</li>
+      <li>Unknown link spec → <code>NotImplementedError</code>. Link spec not set → <code>ValueError</code>. Unknown asset type, no holding, or present value ≤ 0 → skipped with a warning that has no id.</li>
+      <li>Handler maps <code>ValueError</code> → <code>INVALID_ARGUMENT</code>, <code>NotImplementedError</code> → <code>UNIMPLEMENTED</code>. The test fake <code>Ctx.abort</code> records the code and raises <code>RuntimeError</code>, like real <code>grpc.aio</code>.</li>
+    </ul>
+  </div>
+
+  <div class="toolbar" role="search">
+    <label for="q" class="mono" style="position:absolute;left:-9999px">Search tests</label>
+    <input id="q" type="search" placeholder="Search test name, input or result…" autocomplete="off">
+    <button class="chipbtn" type="button" data-kind="all" aria-pressed="true">All</button>
+    <button class="chipbtn" type="button" data-kind="value" aria-pressed="false">Value</button>
+    <button class="chipbtn" type="button" data-kind="skip" aria-pressed="false">Skip + warning</button>
+    <button class="chipbtn" type="button" data-kind="error" aria-pressed="false">Error</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="groups"></div>
+
+  <footer>Test files: <code>goal_planner/goal_investment/app/tests/test_goal_investment_service.py</code> and <code>…/test_goal_investment_handler.py</code>. Warnings are checked with <code>caplog</code>, and each skip test also checks that the asset id is not in the log.</footer>
+</div>
+
+<script>
+const GROUPS = [
+  { id: "helper", title: "previously_linked helper — the four cases",
+    sub: "Pure function: allowed buckets + previously linked amounts → buckets and dropped_buckets.",
+    rows: [
+      ["test_previously_linked_allowed_bucket_not_linked_before", {allowed:"Debt, Large & Mid, Mid", linked:"Debt 30000"}, "value", {buckets:"Debt 30000, Large & Mid 0, Mid 0", dropped:"none"}],
+      ["test_previously_linked_linked_bucket_no_longer_allowed", {allowed:"Debt", linked:"Debt 30000, Small 20000"}, "value", {buckets:"Debt 30000", dropped:"Small 20000"}],
+      ["test_previously_linked_both_kept_and_dropped", {allowed:"Debt, Mid", linked:"Debt 30000, Small 20000"}, "value", {buckets:"Debt 30000, Mid 0", dropped:"Small 20000"}],
+      ["test_previously_linked_no_previous_links_on_new_goal", {allowed:"Debt, Mid", linked:"none"}, "value", {buckets:"Debt 0, Mid 0", dropped:"none"}],
+    ]},
+  { id: "amounts", title: "previously_linked_bucket_amounts",
+    sub: "Values this goal's own linked assets against the latest holdings.",
+    rows: [
+      ["test_previously_linked_skips_missing_asset_id_and_warns", {link:"no asset_id · Debt · savings whole account"}, "skip", {result:"{}", warning:"previously linked asset skipped: missing asset_id"}],
+      ["test_previously_linked_skips_unspecified_bucket_and_warns", {link:"bucket UNSPECIFIED", holding:"savings 50000"}, "skip", {result:"{}", warning:"previously linked asset skipped: bucket unspecified"}],
+      ["test_previously_linked_skips_asset_not_in_holdings_and_warns", {link:"Debt", holding:"none for this asset"}, "skip", {result:"{}", warning:"previously linked asset skipped: asset not in current holdings"}],
+      ["test_previously_linked_skips_when_commitment_share_not_derivable", {link:"MF unit_level 100 units", holding:"value 100000, no NAV"}, "skip", {result:"{}", warning:"previously linked asset skipped: commitment share could not be derived"}],
+      ["test_previously_linked_skips_zero_present_value_mf_and_warns", {link:"MF unit_level 10 units · Large & Mid", holding:"units 0, value 0, NAV 50"}, "skip", {result:"{}", warning:"previously linked asset skipped: present value not positive"}],
+      ["test_previously_linked_skips_whole_account_asset_with_negative_value", {link:"FD 100% · Debt", holding:"value −1000"}, "skip", {result:"{}", warning:"previously linked asset skipped: present value not positive"}],
+      ["test_previously_linked_mf_unit_level_amount_is_uncapped_units_times_nav", {link:"MF unit_level 10 units · Large & Mid", holding:"value 100, NAV 50"}, "value", {result:"Large & Mid = 500 (units × NAV, above the holding value)"}],
+    ]},
+  { id: "linkspec", title: "Link-spec rules",
+    sub: "Through reconcile_existing_commitments (other goals) or the per-type helpers.",
+    rows: [
+      ["test_unknown_asset_type_is_skipped_and_logs_warning", {link:"linked_asset oneof not set"}, "skip", {result:"{}", warning:"unknown linked_asset type; id not in log"}],
+      ["test_mutual_fund_link_spec_unset_raises_value_error", {link:"MF, link spec not set"}, "error", {raises:"ValueError"}],
+      ["test_fixed_deposit_link_spec_unset_raises_value_error", {link:"FD, link spec not set"}, "error", {raises:"ValueError"}],
+      ["test_epf_link_spec_unset_raises_value_error", {link:"EPF, no link_spec"}, "error", {raises:"ValueError"}],
+      ["test_nps_link_spec_unset_raises_value_error", {link:"NPS, no link_spec"}, "error", {raises:"ValueError"}],
+      ["test_mutual_fund_unknown_link_spec_raises_not_implemented_error", {link:"MF link spec 'new_spec'"}, "error", {raises:"NotImplementedError: mutual_fund link spec 'new_spec' not supported"}],
+      ["test_fixed_deposit_unknown_link_spec_raises_not_implemented_error", {link:"FD link spec 'new_spec'"}, "error", {raises:"NotImplementedError: fixed_deposit link spec 'new_spec' not supported"}],
+      ["test_reconcile_skips_zero_present_value_mf_and_warns", {link:"MF unit_level 10 units on another goal", holding:"value 0, NAV 50"}, "skip", {result:"asset not counted", warning:"linked asset commitment skipped: present value not positive"}],
+    ]},
+  { id: "handler", title: "Handler — full RPC",
+    sub: "R3 Wedding goal; allowed buckets = Debt, Large & Mid, Mid, Small. Fund rankings are mocked.",
+    rows: [
+      ["test_no_linked_assets_reports_every_band_allowed_bucket_at_zero", {links:"none", holdings:"nothing attachable"}, "value", {buckets:"all 4 at 0", constraints:"[]", dropped:"none"}],
+      ["test_previously_linked_buckets_sums_own_goal_links_per_bucket", {links:"mf1 whole · Large & Mid; fd1 50% · Debt", holdings:"mf1 20000, fd1 10000"}, "value", {buckets:"Large & Mid 20000, Debt 5000, Mid 0, Small 0", dropped:"none"}],
+      ["test_previously_linked_buckets_skips_missing_holding_and_zero_amount", {links:"mf1 whole · Large & Mid (not held); fd1 0% · Debt"}, "value", {buckets:"all 4 at 0", dropped:"none"}],
+      ["test_handler_zero_value_mf_linked_on_own_goal_does_not_crash", {links:"mf1 unit_level 10 units · Large & Mid", holdings:"units 0, value 0, NAV 50"}, "value", {result:"no crash", buckets:"all 4 at 0", constraints:"[]"}],
+      ["test_handler_unset_mf_link_spec_on_own_goal_is_invalid_argument", {links:"mf1 · Large & Mid, link spec not set", holdings:"10 units, 1000"}, "error", {raises:"RuntimeError from Ctx.abort", "ctx.code":"INVALID_ARGUMENT"}],
+    ]},
+];
+const LABEL = { value: "VALUE", skip: "SKIP + WARNING", error: "ERROR" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kv = o => '<div class="kv">' + Object.entries(o).map(([k,v]) => `<span><span class="k">${esc(k)}</span> ${esc(v)}</span>`).join("") + "</div>";
+
+let kind = "all";
+try { kind = localStorage.getItem("plt-kind") || "all"; } catch (e) {}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let shown = 0, total = 0;
+  const html = GROUPS.map(g => {
+    const rows = g.rows.filter(r => {
+      total++;
+      const text = (r[0] + " " + JSON.stringify(r[1]) + " " + JSON.stringify(r[3])).toLowerCase();
+      return (kind === "all" || r[2] === kind) && (!q || text.includes(q));
+    });
+    shown += rows.length;
+    const body = rows.length ? rows.map(r => `<tr>
+        <td class="name">${esc(r[0])}</td>
+        <td class="io">${kv(r[1])}</td>
+        <td class="io"><span class="pill ${r[2]}">${LABEL[r[2]]}</span>${kv(r[3])}</td>
+      </tr>`).join("") : `<tr><td colspan="3" class="empty">No test in this group matches.</td></tr>`;
+    return `<section class="group" id="${g.id}">
+      <h2>${esc(g.title)} <span class="mono" style="color:var(--muted);font-weight:400">· ${g.rows.length}</span></h2>
+      <p class="sub">${esc(g.sub)}</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Test</th><th>Input</th><th>Expected output</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>
+    </section>`;
+  }).join("");
+  document.getElementById("groups").innerHTML = html;
+  document.getElementById("count").textContent = `${shown} of ${total} tests`;
+  document.querySelectorAll(".chipbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+}
+document.getElementById("q").addEventListener("input", render);
+document.querySelectorAll(".chipbtn").forEach(b => b.addEventListener("click", () => {
+  kind = b.dataset.kind;
+  try { localStorage.setItem("plt-kind", kind); } catch (e) {}
+  render();
+}));
+render();
+</script>

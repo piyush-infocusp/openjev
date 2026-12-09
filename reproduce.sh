@@ -4,6 +4,9 @@
 #   ./reproduce.sh all --dry-run        print every command, run nothing
 # Credentials: Kaggle comes only from the caller's KAGGLE_API_TOKEN / KAGGLE_CONFIG_DIR, the Hugging Face
 # token only from HF_TOKEN. This script never reads, prints or writes a token and never touches ~/.kaggle.
+# Owners: your Kaggle account is KAGGLE_OWNER, your Hugging Face user is HF_OWNER (no defaults; a stage that needs
+# one stops and says so). HF_DATA_OWNER (default psar) is the upstream owner of the public data you only read.
+# Try it first, with no credentials: ./reproduce.sh smoke
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -21,8 +24,9 @@ STAGE=${1:-help}; [ $# -gt 0 ] && shift
 PY=.venv/bin/python
 HF=.venv/bin/hf
 KG=.venv/bin/kaggle
-: "${KAGGLE_OWNER:=piyushsar}"                  # Kaggle account that owns kernels + datasets (same default as build.sh)
-HF_NS=psar                                      # Hugging Face namespace (private repos)
+: "${KAGGLE_OWNER:=}"                            # Kaggle account that owns kernels + datasets; no default (need_kaggle_owner)
+: "${HF_OWNER:=}"                               # Hugging Face user / org that receives uploads; no default (need_hf_owner)
+: "${HF_DATA_OWNER:=psar}"                      # upstream owner of the public data repos (read only); a fork keeps psar
 BUILD_ROOT=build/repro                          # build.sh output per run id: $BUILD_ROOT/<run id>/{dataset,eda,train,eval}
 REG="tools/registry.py"                         # run registry CLI over runs/registry.yaml (docs/VERSIONING.md)
 RAW=data_v2/raw
@@ -40,6 +44,11 @@ need_kaggle() { [ "$DRY" = 1 ] && return 0
   [ -n "${KAGGLE_API_TOKEN:-}${KAGGLE_CONFIG_DIR:-}" ] || die "set KAGGLE_API_TOKEN or KAGGLE_CONFIG_DIR in your environment (this script never reads either value)"; }
 need_hf() { [ "$DRY" = 1 ] && return 0
   [ -n "${HF_TOKEN:-}" ] || die "set HF_TOKEN in your environment (the hf CLI reads it itself; this script never prints it)"; }
+# need_kaggle_owner / need_hf_owner: stop with a clear message when the owner is unset (a dry run uses a placeholder).
+need_kaggle_owner() { [ -n "$KAGGLE_OWNER" ] && return 0
+  [ "$DRY" = 1 ] && { KAGGLE_OWNER='<KAGGLE_OWNER>'; return 0; }; die "set KAGGLE_OWNER=<your Kaggle user>"; }
+need_hf_owner() { [ -n "$HF_OWNER" ] && return 0
+  [ "$DRY" = 1 ] && { HF_OWNER='<HF_OWNER>'; return 0; }; die "set HF_OWNER=<your HF user>"; }
 need_venv() { [ -x "$PY" ] || [ "$DRY" = 1 ] || die ".venv missing: run ./reproduce.sh env"; }
 # registry ARGS...: tools/registry.py with the venv python (system python3 in a dry run without .venv; needs PyYAML)
 registry() { if [ -x "$PY" ]; then "$PY" "$REG" "$@"; else python3 "$REG" "$@"; fi; }
@@ -59,8 +68,12 @@ Stages (run in this order by "all"):
   train <run>         kaggle kernels push -p build/repro/<run id>/train   (all: $TRAIN_RUN, default sft-d2-01)
   eval                DecisionBench + When2Call for EVAL_RUN=<run id>: runs/decisionbench/convert.py, score.py --out,
                       tools/eval_v2.py; results go to build/repro/<run id>/eval/, then tools/registry.py record
-  upload              hf upload to psar/openjev-data-v1, -data-v2 (private), and the model repo when CKPT_DIR is set
+  upload              hf upload to $HF_OWNER/openjev-data-v1, -data-v2 (private), and the model repo when CKPT_DIR is set
   all                 every stage above in order
+  smoke               CPU only, no credentials, ~2 min: tiny random Gemma 4 + tools/smoke.py (train_prism.py 10 steps on 32 rows
+                      of data/*.jsonl or tests/fixtures, eval.py on 16 rows, prints acc). Needs .venv and the tiny public
+                      tokenizer trl-internal-testing/tiny-Qwen3ForCausalLM from the HF hub (the only network use)
+  optuna <cmd> [args] tools/optuna_loop.py <propose|ingest|report> [args] (the Optuna speed study); needs KAGGLE_OWNER
   runs                list the run registry (ids, legacy aliases, parents, status)
   run <run>           tools/registry.py reproduce <run>: data -> build -> train -> eval for one run, dry-run
                       (really push with: .venv/bin/python tools/registry.py reproduce <run> --push)
@@ -71,7 +84,9 @@ Stages (run in this order by "all"):
 Flags: --dry-run prints commands and runs nothing; --force redoes a stage whose output exists.
 
 Environment:
-  KAGGLE_OWNER     Kaggle account owning kernels and datasets (default piyushsar)
+  KAGGLE_OWNER     your Kaggle account, owner of kernels and datasets (required by build/train/optuna, no default)
+  HF_OWNER         your Hugging Face user, owner of the uploads (required by upload, no default)
+  HF_DATA_OWNER    owner of the public upstream data repos, read only (default psar)
   KAGGLE_API_TOKEN / KAGGLE_CONFIG_DIR   your Kaggle credentials; only the kaggle CLI reads them
   HF_TOKEN         Hugging Face token, only the hf CLI reads it
   PUSH_DATA=1      data-v2: also create/version the Kaggle dataset openjev-data-v2;
@@ -79,7 +94,7 @@ Environment:
   TRAIN_RUN        run that "all" pushes (default sft-d2-01; TRAIN_PROFILE is the old name)
   EVAL_RUN         run id the eval stage scores (default adhoc); ITEMS = items.jsonl of the DecisionBench kernel
   CKPT             checkpoint dir (best/) for eval's tools/eval_v2.py heldout; DEVICE (default cuda)
-  CKPT_DIR, HF_BRANCH   upload the checkpoint tree to psar/openjev-gemma4-e2b-prism, branch HF_BRANCH
+  CKPT_DIR, HF_BRANCH   upload the checkpoint tree to $HF_OWNER/openjev-gemma4-e2b-prism, branch HF_BRANCH
   EXTRA_DATASET_SOURCES, EXTRA_KERNEL_SOURCES   passed through to build.sh
 USAGE
 }
@@ -135,11 +150,11 @@ stage_data_v2() {
       data/eval-00000-of-00001.parquet --revision "$DBREV"
     run "$PY" runs/decisionbench/convert.py --parquet "$RAW/decisionbench/data/eval-00000-of-00001.parquet" --out runs/decisionbench
   fi
-  # Hand-written inputs that are not in git (data_v2/ is gitignored). Restore them from psar/openjev-data-v2 on HF
+  # Hand-written inputs that are not in git (data_v2/ is gitignored). Restore them from $HF_DATA_OWNER/openjev-data-v2 on HF
   # (synthetic_seeds.zip, label_descriptions.json) if this checkout lacks them.
-  need_file data_v2/synthetic/seeds "unzip synthetic_seeds.zip from psar/openjev-data-v2 into data_v2/synthetic/"
+  need_file data_v2/synthetic/seeds "unzip synthetic_seeds.zip from $HF_DATA_OWNER/openjev-data-v2 into data_v2/synthetic/"
   need_file data_v2/synthetic_pilot.jsonl "restore the 200 pilot records (not in git; see docs/REPRODUCE.md gaps)"
-  need_file data_v2/ours_rerendered/label_descriptions.json "download label_descriptions.json from psar/openjev-data-v2 into data_v2/ours_rerendered/"
+  need_file data_v2/ours_rerendered/label_descriptions.json "download label_descriptions.json from $HF_DATA_OWNER/openjev-data-v2 into data_v2/ours_rerendered/"
   # Order from data_v2/MIX.md, each with -I so the script dir is not on sys.path.
   local v2=converters/v2
   have data_v2/decisionbench/decisionbench.train.jsonl || run "$PY" -I $v2/decisionbench_split.py
@@ -151,7 +166,7 @@ stage_data_v2() {
   have data_v2/weights.json                            || run "$PY" -I $v2/manifest.py --cap 2048 --max-len 3072
   have data_v2/v2_mix.valmix.jsonl                     || run "$PY" -I $v2/mixval.py
   # package.sh does rm -rf build/kaggle_data_v2, so it only runs when that dir is absent (or --force).
-  have build/kaggle_data_v2 || run env KAGGLE_OWNER="$KAGGLE_OWNER" PUSH="${PUSH_DATA:-0}" $v2/package.sh
+  have build/kaggle_data_v2 || { need_kaggle_owner; run env KAGGLE_OWNER="$KAGGLE_OWNER" PUSH="${PUSH_DATA:-0}" $v2/package.sh; }
 }
 
 # ---------------------------------------------------------------- data v3
@@ -181,7 +196,7 @@ stage_test() { say test; need_venv; run "$PY" -m pytest -q tests; }   # no outpu
 
 # ---------------------------------------------------------------- build
 stage_build() {
-  say build
+  say build; need_kaggle_owner
   local p id; local -a ps=("$@"); [ ${#ps[@]} -gt 0 ] || read -ra ps <<< "$(registry ids)"
   for p in "${ps[@]}"; do
     id=$(run_id "$p")
@@ -193,7 +208,7 @@ stage_build() {
 
 # ---------------------------------------------------------------- train
 stage_train() {
-  say train
+  say train; need_kaggle_owner
   local p=${1:-}; [ -n "$p" ] || die "usage: reproduce.sh train <run id or alias> (./reproduce.sh runs)"
   p=$(run_id "$p")
   local b=$BUILD_ROOT/$p
@@ -235,16 +250,16 @@ stage_eval() {
 
 # ---------------------------------------------------------------- upload
 stage_upload() {
-  say upload; need_venv; need_hf
+  say upload; need_venv; need_hf; need_hf_owner
   local mark=$BUILD_ROOT/.uploaded
   # data v1: jsonl splits + STATS.md (README is written by hand on HF; see docs/REPRODUCE.md gaps)
   have "$mark-data-v1" || {
-    run "$HF" repos create "$HF_NS/openjev-data-v1" --repo-type dataset --private --exist-ok
-    run "$HF" upload "$HF_NS/openjev-data-v1" data . --repo-type dataset --include '*.jsonl' --include 'STATS.md' --exclude 'raw/*'
+    run "$HF" repos create "$HF_OWNER/openjev-data-v1" --repo-type dataset --private --exist-ok
+    run "$HF" upload "$HF_OWNER/openjev-data-v1" data . --repo-type dataset --include '*.jsonl' --include 'STATS.md' --exclude 'raw/*'
     if [ "$DRY" = 0 ]; then mkdir -p "$BUILD_ROOT"; date -u +%FT%TZ > "$mark-data-v1"; fi; }
   # data v2: flat package without the eval-only files, which go under eval_only/
   have "$mark-data-v2" || {
-    local d=build/kaggle_data_v2 r=$HF_NS/openjev-data-v2 f
+    local d=build/kaggle_data_v2 r=$HF_OWNER/openjev-data-v2 f
     run "$HF" repos create "$r" --repo-type dataset --private --exist-ok
     run "$HF" upload "$r" "$d" . --repo-type dataset --exclude '*heldout*' --exclude 'when2call.test*' --exclude 'dataset-metadata.json'
     for f in decisionbench.heldout.jsonl decisionbench.heldout.meta.jsonl when2call.test.jsonl; do
@@ -253,13 +268,26 @@ stage_upload() {
     if [ "$DRY" = 0 ]; then mkdir -p "$BUILD_ROOT"; date -u +%FT%TZ > "$mark-data-v2"; fi; }
   # model: one branch per run (sft1, sft-hf, sft1-cont, ...), the checkpoint tree as downloaded from the Kaggle kernel output
   if [ -n "${CKPT_DIR:-}" ] && [ -n "${HF_BRANCH:-}" ]; then
-    local m=$HF_NS/openjev-gemma4-e2b-prism
+    local m=$HF_OWNER/openjev-gemma4-e2b-prism
     have "$mark-model-$HF_BRANCH" || {
       run "$HF" repos create "$m" --repo-type model --private --exist-ok
       run "$HF" repos branch create "$m" "$HF_BRANCH" --exist-ok
       run "$HF" upload "$m" "$CKPT_DIR" . --revision "$HF_BRANCH"
       if [ "$DRY" = 0 ]; then mkdir -p "$BUILD_ROOT"; date -u +%FT%TZ > "$mark-model-$HF_BRANCH"; fi; }
   else warn "CKPT_DIR and HF_BRANCH not both set: model upload skipped"; fi
+}
+
+# ---------------------------------------------------------------- smoke
+# CPU only, no credentials. tools/smoke.py builds a tiny random Gemma 4, trains it 10 steps on 32 rows, evals 16 rows.
+stage_smoke() { say smoke; need_venv; run "$PY" -I tools/smoke.py; }
+
+# ---------------------------------------------------------------- optuna
+# The Optuna speed study (docs/speed/): propose -> build+push kernel (build / PROFILE=optuna) -> ingest -> report.
+stage_optuna() {
+  say optuna; need_venv; need_kaggle_owner
+  local c=${1:-}; [ $# -gt 0 ] && shift
+  case "$c" in propose|ingest|report) ;; *) die "usage: reproduce.sh optuna <propose|ingest|report> [args]" ;; esac
+  run env KAGGLE_OWNER="$KAGGLE_OWNER" "$PY" tools/optuna_loop.py "$c" "$@"
 }
 
 # ---------------------------------------------------------------- dispatch
@@ -272,6 +300,8 @@ case "$STAGE" in
   build)    stage_build "$@" ;;
   train)    stage_train "$@" ;;
   eval)     stage_eval ;;
+  smoke)    stage_smoke ;;
+  optuna)   stage_optuna "$@" ;;
   upload)   stage_upload ;;
   all)      stage_env; stage_data_v1; stage_data_v2; stage_data_v3; stage_test; stage_build
             stage_train "${TRAIN_RUN:-${TRAIN_PROFILE:-sft-d2-01}}"; stage_eval; stage_upload ;;

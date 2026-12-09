@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LOOP = [sys.executable, str(ROOT / "tools" / "optuna_loop.py")]
 BENCH = [sys.executable, str(ROOT / "bench_trials.py")]
 FIX = str(ROOT / "tests/fixtures/*.jsonl")
+
+
+@pytest.fixture(autouse=True)
+def owner(monkeypatch):
+    monkeypatch.setenv("KAGGLE_OWNER", "forker")   # the loop needs a Kaggle owner (kernel <owner>/openjev-prism-optuna)
+
+
 REAL_YAML = ROOT / "tools" / "search_space.yaml"
 # Small round-3 settings so CPU runs stay fast: micro-batch 2 x grad_accum 2 = global 4.
 SMALL = dict(global_batch=4, micro_batch=2, warmup_steps=1, timed_steps=2, diag_mb=4,
@@ -354,12 +361,12 @@ def test_report_importances_and_guard(tmp_path):
                                          "sdpa_backend", "ple_cpu", "attn_backend", "profile",
                                          "dtype", "option_subsample_k", "packing", "pack_len", "quant",
                                          "ddp", "sync_mode", "sync_every", "length_stage", "stage_pack_mult",
-                                         "torch_compile", "backend_impl", "token_budget"}
+                                         "torch_compile", "backend_impl", "token_budget", "unsloth_cast_fp16"}
     assert [d["name"] for d in impl if not d["sample"]] == ["bs", "max_state_tokens", "ple_cpu", "dtype", "profile",
                                                             "option_subsample_k", "packing", "pack_len", "quant",
                                                             "length_stage", "stage_pack_mult",
                                                             "ddp", "sync_mode", "sync_every", "backend_impl",
-                                                            "torch_compile", "token_budget"]
+                                                            "unsloth_cast_fp16", "torch_compile", "token_budget"]
     assert all(not d["implemented"] for d in space_ if d["name"] in ("fp16_compress_hook",))
     import bench_trials as bt
     assert {d["name"] for d in impl} <= bt.TRIAL_PARAMS | bt.RELOAD_PARAMS   # every dim has a handler
@@ -499,7 +506,7 @@ def test_round1_study_still_works(tmp_path):
     out.write_text("old\n<!-- manual: kept by report -->\n\n## My notes\nkeep me\n")
     ol.main(g + ["report", "--out", str(out)])
     text = out.read_text()
-    assert "| ple_cpu | attn_backend | profile | option_subsample_k | packing | pack_len | quant | length_stage | stage_pack_mult | ddp | sync_mode | sync_every | backend_impl | torch_compile | token_budget | samples/s |" in text
+    assert "| ple_cpu | attn_backend | profile | option_subsample_k | packing | pack_len | quant | length_stage | stage_pack_mult | ddp | sync_mode | sync_every | backend_impl | unsloth_cast_fp16 | torch_compile | token_budget | samples/s |" in text
     assert "| 0 | complete (base r1) |" in text and "| 3 | complete (base r3) |" in text
     assert "## Profiles" not in text and text.rstrip().endswith("keep me") and text.startswith("# OpenJev")
 
@@ -633,7 +640,7 @@ def test_self_describing_trials(tmp_path):
     assert all("_idea" not in t["params"] for t in proposed) and len(proposed) == 3
     study = load(db)
     assert study.metric_names == [ol.METRIC_NAME]
-    assert study.user_attrs["kernel"] == ol.KERNEL and study.user_attrs["baseline_s_per_sample"] == 4.5
+    assert study.user_attrs["kernel"] == ol.KERNEL == "forker/openjev-prism-optuna" and study.user_attrs["baseline_s_per_sample"] == 4.5
     assert "search_space_round_3" in study.user_attrs and "Objective" in get_note(study)
     by = {t.number: t for t in study.trials}
     assert by[0].user_attrs["source"] == "baseline" and by[1].user_attrs["source"] == "enqueued"

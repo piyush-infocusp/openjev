@@ -312,6 +312,20 @@ dimensions:
       launch (unsloth patches transformers at import); unsloth trials run a compile pre-pass.
       Enqueue only. train_prism --backend-impl. https://github.com/unslothai/unsloth
 
+  - name: unsloth_cast_fp16
+    type: categorical
+    choices: ["off", "on"]
+    default: "off"
+    requires_reload: true
+    implemented: true
+    sample: false
+    idea: >-
+      Optuna r12. backend_impl=unsloth only: after the build, cast every frozen non-LoRA floating bf16
+      tensor (parameters and buffers) to fp16, fp32 norms and the trainable weights stay. Unsloth
+      warns "the model has bfloat16 layers on GPU (Tesla T4)"; this tests whether those layers
+      (a dtype census names them) cost speed or memory on sm75, which has no native bf16.
+      Enqueue only. train_prism --unsloth-cast-fp16.
+
   # ------------------------------------------------------------ planned (not sampled yet)
 
   - name: fp16_compress_hook

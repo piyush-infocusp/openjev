@@ -6,7 +6,8 @@
 #   PUSH=1 converters/v2/package.sh     stage + create (or version) the dataset
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-: "${KAGGLE_OWNER:=${KAGGLE_USERNAME:-piyushsar}}"   # dataset owner (the account that pushes)
+: "${KAGGLE_OWNER:=${KAGGLE_USERNAME:-}}"   # dataset owner (the account that pushes)
+[ -n "$KAGGLE_OWNER" ] || { echo "set KAGGLE_OWNER=<your Kaggle user>" >&2; exit 1; }
 OUT=build/kaggle_data_v2
 rm -rf "$OUT"; mkdir -p "$OUT"
 for src in decisionbench openjev_hf tool_calling ours_rerendered synthetic public_reasoning; do

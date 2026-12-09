@@ -1,0 +1,29 @@
+[
+ {
+  "file": "cracked.jpg",
+  "title": "Cracked iPhone.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cracked_iPhone.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Cracked_iPhone.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Ed6767 (https://commons.wikimedia.org/wiki/User:Ed6767)",
+  "what_is_visible": "Front of a dark iPhone with a Touch ID button lying on a tan table, its screen glass heavily shattered across most of the surface."
+ },
+ {
+  "file": "intact.jpg",
+  "title": "Unboxed Motorola Moto G35 5G.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Unboxed_Motorola_Moto_G35_5G.jpg",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Unboxed_Motorola_Moto_G35_5G.jpg",
+  "license": "CC0",
+  "author": "Savantup",
+  "what_is_visible": "An undamaged Moto G35 5G (screen off, clean glass) lying on a wooden table next to its retail box, a clear case, charger with USB cable, SIM tool and paper manuals."
+ },
+ {
+  "file": "openbox.jpg",
+  "title": "synthetic open box (rendered with PIL)",
+  "page_url": "",
+  "download_url": "",
+  "license": "CC0 (made for this demo)",
+  "author": "rendered by the demo author with PIL (no real photo found)",
+  "what_is_visible": "SYNTHETIC drawing: an open cardboard box from above holding 2 items, a black phone case and a white charger with a coiled cable, plus a packing slip."
+ }
+]

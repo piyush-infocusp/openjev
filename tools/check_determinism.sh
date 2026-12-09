@@ -5,7 +5,7 @@
 # Offline: HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1, so a source missing from the local cache fails loudly
 # ("needs network") instead of downloading. Results: build/determinism/<stage>/{ref,a,b}.sha256 and
 # build/determinism/summary.txt. v2/v3 converters write in place (data_v2/, data_v3/), so the reference
-# hashes are taken first; a mismatch leaves run B's files there (restore from HF psar/openjev-data-v2).
+# hashes are taken first; a mismatch leaves run B's files there (restore from HF <HF_DATA_OWNER>/openjev-data-v2).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1   # no PYTHONHASHSEED: str hash order must not matter (-I ignores it anyway)

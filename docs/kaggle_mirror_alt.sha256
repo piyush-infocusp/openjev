@@ -1,4 +1,4 @@
-# sha256 of every file of the private contributor-account copies (mirrors of piyushsar datasets, v1 = 2026-12-03).
+# sha256 of every file of the private copies on the contributor account (mirrors of piyushsar datasets, v1 = 2026-12-03).
 # openjev-prism-data: later version 2 replaced it with the build.sh staging of HEAD 2026-12-03 (data/*.jsonl identical, openjev_src.zip = current code, token-budget bench).
 # openjev-sft-d2-01-ckpt = piyushsar/openjev-prism-sft-v2 kernel output v3, out/sft_v2/best (+ SHA256SUMS.txt).
 ## openjev-prism-data

@@ -125,6 +125,8 @@ def parse(argv=None):
     ap.add_argument("--lr", type=float, default=1e-4, help="LoRA lr")
     ap.add_argument("--head-lr", type=float, default=1e-3)
     ap.add_argument("--warmup", type=float, default=0.03)
+    ap.add_argument("--lr-floor", type=float, default=0.0,
+                    help="cosine decays to this fraction of the peak lr (0 = to zero, the old schedule)")
     ap.add_argument("--lora-r", type=int, default=16, help="0 = full fine-tune")
     ap.add_argument("--lora-alpha", type=int, default=32)
     ap.add_argument("--group", type=int, default=8, help="GRPO samples per question")
@@ -134,6 +136,9 @@ def parse(argv=None):
     ap.add_argument("--lam-cal", type=float, default=0.5)
     # SFT tool-calling extras (all off by default: the SFT loss is then bit-identical to plain CE).
     # Every term reads options by LABEL NAME, so option order never changes the loss.
+    ap.add_argument("--lam-emd", type=float, default=0.0,
+                    help="SFT: weight of the squared EMD between softmax and one-hot label on score "
+                         "questions only (ordinal; choice/noul untouched). 0 = off")
     ap.add_argument("--lam-brier", type=float, default=0.0,
                     help="SFT: + lam x mean Brier score sum((softmax - onehot)^2) over the questions")
     ap.add_argument("--lam-cal-sft", type=float, default=0.0,
@@ -180,6 +185,11 @@ def parse(argv=None):
                          "16-bit FastModel backbone + FastModel.get_peft_model, same LoRA targets / "
                          "rank / alpha, HF-style grad checkpointing; checkpoints load on hf too "
                          "(issue #6, docs/speed/UNSLOTH_SPIKE.md)")
+    ap.add_argument("--unsloth-cast-fp16", action="store_true",
+                    help="--backend-impl unsloth only (Optuna r12): after the build, cast every frozen non-LoRA "
+                         "floating bf16 tensor (parameters and buffers) to fp16 (fp32 norms stay); Unsloth warns "
+                         "that the model has bfloat16 layers on a T4. Default off = the build is unchanged. "
+                         "A dtype census of the build is logged as one {\"dtype_census\": ...} JSON line either way")
     ap.add_argument("--length-curriculum", default="off", choices=["off", "on"],
                     help="training only: short requests first. The run's steps x global-batch records "
                          "(drawn like the Mixture) are bucketed by encoded length into "
@@ -278,6 +288,8 @@ def parse(argv=None):
         ap.error("--quant needs LoRA (--lora-r > 0): quantized base weights cannot train")
     if args.backend_impl == "unsloth" and (args.quant != "none" or args.lora_r == 0):
         ap.error("--backend-impl unsloth is the 16-bit LoRA path: it needs --quant none and --lora-r > 0")
+    if args.unsloth_cast_fp16 and args.backend_impl != "unsloth":
+        ap.error("--unsloth-cast-fp16 needs --backend-impl unsloth")
     if args.source_weights and args.length_curriculum == "on":
         ap.error("--source-weights is not supported with --length-curriculum on (its pool uses --alpha)")
     if args.length_grouping == "on" and args.length_curriculum == "on":
@@ -295,9 +307,11 @@ def parse(argv=None):
             parse_stages(args.curriculum_stages)
         except ValueError as e:
             ap.error(str(e))
-    for k in ("lam_brier", "lam_cal_sft", "lam_pair", "pair_margin"):
+    for k in ("lam_brier", "lam_cal_sft", "lam_pair", "pair_margin", "lam_emd", "lr_floor"):
         if getattr(args, k) < 0:
             ap.error(f"--{k.replace('_', '-')} must be >= 0")
+    if args.lr_floor > 1:
+        ap.error("--lr-floor must be in [0, 1]")
     if not 0 <= args.label_smooth_noncall < 1:
         ap.error("--label-smooth-noncall must be in [0, 1)")
     if args.pair_group == "auto":
@@ -630,7 +644,7 @@ def reward_vector(k: int, t: int, kind: str, mode: str, device) -> torch.Tensor:
 
 CF_ROLES = ("pos", "ask", "cannot")
 CF_CALL, CF_ASK, CF_CANNOT = "call_tool", "ask_for_missing_info", "cannot_answer"
-SFT_EXTRAS = ("lam_brier", "lam_cal_sft", "lam_pair", "label_smooth_noncall")
+SFT_EXTRAS = ("lam_emd", "lam_brier", "lam_cal_sft", "lam_pair", "label_smooth_noncall")
 
 
 def parse_cf(rid):
@@ -687,6 +701,26 @@ def brier_terms(views) -> list:
             for l, t, _ in views]
 
 
+def emd_terms(views) -> list:
+    """Squared EMD (squared CDF difference, mean over levels) between softmax and one-hot label,
+    for score questions only: choice/noul are left out so they stay permutation-equivariant."""
+    out = []
+    for l, t, ty in views:
+        if ty != "score":
+            continue
+        p = l.float().softmax(-1)
+        oh = F.one_hot(torch.tensor(t, device=l.device), l.numel()).to(p.dtype)
+        out.append(((p.cumsum(-1) - oh.cumsum(-1)) ** 2).mean())
+    return out
+
+
+def lr_lambda(warm: int, steps: int, floor: float = 0.0):
+    """Linear warmup, then cosine from 1 to `floor` (fraction of peak lr). floor=0 is the old schedule."""
+    if not floor:
+        return lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps)))
+    return lambda s: min(1.0, (s + 1) / warm) * (floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps))))
+
+
 def pair_hinges(d: dict, m: float) -> list:
     """The pair hinge of every COMPLETE pair in d (sft_parts)."""
     return [F.relu(m - (r["pos"] - r["ask"])) + F.relu(m - (r["pos"] - r["cannot"]))
@@ -724,6 +758,10 @@ def sft_loss(logits, batch, recs=None, args=None, out=None):
     ce = torch.stack(ces).mean()
     loss = ce
     vals = {"ce_only": ce.item(), "brier": 0.0, "cal_sft": 0.0, "pair": 0.0, "pairs": 0}
+    if getattr(args, "lam_emd", 0):
+        em = emd_terms(views)
+        if em:
+            loss = loss + args.lam_emd * torch.stack(em).sum() / len(views)
     if getattr(args, "lam_brier", 0):
         br = torch.stack(brier_terms(views)).mean()
         loss = loss + args.lam_brier * br
@@ -1058,6 +1096,10 @@ def split_segment_backward(net, model, parts, args, ref_logits, scaler, accum_lo
                     loss = loss + ce
                     if want_stats:
                         acc["ce_only"] += ce.item()
+                    if extras and args.lam_emd:
+                        em = emd_terms(views)
+                        if em:
+                            loss = loss + args.lam_emd * torch.stack(em).sum() / Q
                     if extras and args.lam_brier:
                         br = torch.stack(brier_terms(views)).sum() / Q
                         loss = loss + args.lam_brier * br
@@ -1224,6 +1266,7 @@ def build(args, device, base: str | None = None):
         # Unsloth loads the text decoder straight onto this rank's GPU in its own dtypes (fp16
         # weights, fp32 norms on a T4): no host convert, and no convert_inplace below.
         outer, text = unsloth_backbone(base_name, dtype, device)
+        census = {"after_backbone": log_dtype_census(text, "after_backbone")}
         model = PrismOpenJev(text, causal=args.causal)
     else:
         model = PrismOpenJev(gemma_text_backbone(base_name, dtype=dtype, convert=host_convert),
@@ -1287,6 +1330,11 @@ def build(args, device, base: str | None = None):
         # A backbone loaded from the checkpoint itself (full fine-tune) holds its PLE table.
         restore_ple_rows(model, Path(args.init), tok, warn=Path(base_name) != Path(args.init))
     if impl == "unsloth":
+        census["after_build"] = log_dtype_census(model, "after_build")
+        if getattr(args, "unsloth_cast_fp16", False):
+            census["cast"] = cast_frozen_bf16_fp16(model)
+            census["after_cast"] = log_dtype_census(model, "after_cast", cast=census["cast"])
+        model.dtype_census = census          # bench_trials stores it per trial (unsloth_info)
         print(json.dumps({"backend_impl": unsloth_info(model, tok)}), flush=True)
     return model, tok, dtype
 
@@ -1382,6 +1430,74 @@ def load_lora_weights(text, ckpt: Path) -> None:
             p.copy_(sd[k].to(p.device, p.dtype))
 
 
+# ---------------------------------------------------------------- dtype census / fp16 cast (Optuna r12)
+
+FP16_MAX = 65504.0
+
+
+def dtype_census(module: torch.nn.Module, top: int = 20) -> dict:
+    """Counts and bytes per dtype@device for the parameters and the buffers of `module` (shared
+    tensors once), the number of trainable parameters per dtype, and the `top` largest bf16
+    tensors by bytes ([name, bytes, device, requires_grad])."""
+    def table(items):
+        out: dict = {}
+        for _n, t in items:
+            e = out.setdefault(f"{str(t.dtype).replace('torch.', '')}@{t.device.type}",
+                               {"tensors": 0, "numel": 0, "bytes": 0})
+            e["tensors"] += 1
+            e["numel"] += t.numel()
+            e["bytes"] += t.numel() * t.element_size()
+        return out
+    params, bufs = list(module.named_parameters()), list(module.named_buffers())
+    bf16 = [(n, t) for n, t in params + bufs if t.dtype == torch.bfloat16]
+    bf16.sort(key=lambda nt: -nt[1].numel())
+    return {"params": table(params), "buffers": table(bufs),
+            "trainable_by_dtype": table((n, p) for n, p in params if p.requires_grad),
+            "bf16_tensors": len(bf16),
+            "top_bf16": [[n, t.numel() * t.element_size(), t.device.type,
+                          bool(getattr(t, "requires_grad", False))] for n, t in bf16[:top]]}
+
+
+def log_dtype_census(module: torch.nn.Module, stage: str, **extra) -> dict:
+    c = {"stage": stage, **dtype_census(module), **extra}
+    print(json.dumps({"dtype_census": c}), flush=True)
+    return c
+
+
+@torch.no_grad()
+def cast_frozen_bf16_fp16(module: torch.nn.Module) -> dict:
+    """In place: every frozen (requires_grad False), non-LoRA, floating bf16 parameter and buffer
+    -> fp16. fp32 tensors (norms, the trainable LoRA / heads) are not touched. A tensor with a
+    value beyond the fp16 range (65504) stays bf16 and is listed in `skipped_out_of_range`."""
+    done: dict = {"params": 0, "buffers": 0, "bytes_before": 0, "bytes_after": 0,
+                  "names": [], "skipped_out_of_range": []}
+
+    def cast(name, t):
+        if float(t.amax()) > FP16_MAX or float(t.amin()) < -FP16_MAX:
+            done["skipped_out_of_range"].append(name)
+            return None
+        done["bytes_before"] += t.numel() * t.element_size()
+        h = t.to(torch.float16)
+        done["bytes_after"] += h.numel() * h.element_size()
+        done["names"].append(name)
+        return h
+    for n, p in module.named_parameters():
+        if p.dtype == torch.bfloat16 and not p.requires_grad and "lora" not in n.lower():
+            h = cast(n, p.data)
+            if h is not None:
+                p.data = h
+                done["params"] += 1
+    for mn, m in module.named_modules():
+        for bn, b in list(m._buffers.items()):
+            if b is not None and b.dtype == torch.bfloat16:
+                h = cast(f"{mn}.{bn}" if mn else bn, b)
+                if h is not None:
+                    m._buffers[bn] = h
+                    done["buffers"] += 1
+    done["names"] = done["names"][:20]
+    return done
+
+
 def unsloth_info(model, tok) -> dict:
     """What the unsloth build produced (logged once; bench_trials stores it per trial)."""
     text = model._text_backbone()
@@ -1403,7 +1519,9 @@ def unsloth_info(model, tok) -> dict:
             "attn_impl": getattr(text.config, "_attn_implementation", None),
             "ple_device": str(ple.weight.device) if ple is not None else None,
             "ple_rows_ok": ple is None or ple.weight.shape[0] >= len(tok),
-            "forced_float32": os.environ.get("UNSLOTH_FORCE_FLOAT32")}
+            "forced_float32": os.environ.get("UNSLOTH_FORCE_FLOAT32"),
+            "cast_fp16": bool(getattr(model, "dtype_census", {}).get("cast")),
+            "dtype_census": getattr(model, "dtype_census", None)}
 
 
 def restore_ple_rows(model, init: Path, tok, warn: bool = True) -> None:
@@ -1717,8 +1835,8 @@ def main(argv=None):
 
     opt = make_optimizer(model, args)
     warm = max(1, int(args.warmup * args.steps))
-    sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / args.steps))))
+    floor = args.lr_floor
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda(warm, args.steps, floor))
     scaler = torch.amp.GradScaler("cuda", enabled=(device == "cuda" and dtype == torch.float16))
     use_ref = args.algo != "sft" and args.lam_kl > 0 or args.algo == "grpo"
     # Snapshot BEFORE the resume load below: the reference stays the --init (SFT) policy.

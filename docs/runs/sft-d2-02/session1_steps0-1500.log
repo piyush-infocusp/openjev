@@ -1,0 +1,978 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+
+env ok 2.11.0+cu130 5.17.0 0.22.0
+
+UNSLOTH constraints ['numpy==2.1.3', 'torch==2.11.0+cu130', 'torchaudio==2.11.0+cu130', 'torchvision==0.26.0+cu130', 'transformers==5.17.0', 'triton==3.6.0']
+
+ð¦¥ Unsloth: Will patch your computer to enable 2x faster free finetuning.
+
+ð¦¥ Unsloth Zoo will now patch everything to make training faster!
+
+unsloth ok 2026.11.9 2.11.0+cu130 5.17.0 0.22.0
+
+=== GPUs 2, processes 2 ['--sync-mode', 'ddp', '--sync-every', '50'] ===
+
+=== PROFILE sft-d2-02: [('sft-d2-02', 3000, 300, 100)], session 620 min ===
+
+=== sft-d2-02: no earlier output attached, fresh start ===
+
+=== sft-d2-02: train_prism.py --model google/gemma-4-E2B-it --train /kaggle/input/datasets/<contributor-account>/openjev-prism-data/*.train.jsonl --val /kaggle/input/datasets/<contributor-account>/openjev-prism-data/*.val.jsonl --bs 8 --grad-accum 4 --max-state-tokens 2048 --packing off --length-grouping on --dtype auto --ple-cpu 1 --grad-ckpt --torch-compile off --eval-max 800 --keep-resume 2 --sync-mode ddp --sync-every 50 --backend-impl unsloth --algo sft --lr 5e-5 --head-lr 5e-4 --warmup 0.05 --eval-first --init /kaggle/input/datasets/<contributor-account>/openjev-sft-d2-01-ckpt/out/sft_v2/best --train /tmp/d2_02_data/*train.jsonl --val /kaggle/input/datasets/<contributor-account>/openjev-data-d2-02/d2_02_valmix.jsonl --eval-max 2001 --source-weights /kaggle/input/datasets/<contributor-account>/openjev-data-d2-02/weights_d2_02.json --max-state-tokens 2048 --lam-brier 0.5 --lam-cal-sft 0.1 --lam-pair 0.5 --pair-margin 1.0 --pair-group auto --bs 8 --grad-accum 4 --token-budget 2048 --steps 3000 --eval-every 300 --save-every 100 --save-dir /kaggle/working/out/sft-d2-02 --save-evals --keep-resume 0 --resume auto --max-minutes 618.1 ===
+
+ð¦¥ Unsloth: Will patch your computer to enable 2x faster free finetuning.
+
+ð¦¥ Unsloth: Will patch your computer to enable 2x faster free finetuning.
+
+ð¦¥ Unsloth Zoo will now patch everything to make training faster!
+
+ð¦¥ Unsloth Zoo will now patch everything to make training faster!
+
+[unsloth_zoo.log|WARNING]Loading google/gemma-4-E2B-it as text-only; vision/audio towers skipped. Use FastVisionModel for multimodal inputs.
+
+[unsloth_zoo.log|WARNING]Loading google/gemma-4-E2B-it as text-only; vision/audio towers skipped. Use FastVisionModel for multimodal inputs.
+
+==((====))==  Unsloth 2026.11.9: Fast Gemma4 patching. Transformers: 5.17.0.
+
+   \\   /|    Tesla T4. Num GPUs = 2. Max memory: 14.562 GB. Platform: Linux.
+
+O^O/ \_/ \    Torch: 2.11.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+
+==((====))==  Unsloth 2026.11.9: Fast Gemma4 patching. Transformers: 5.17.0.
+
+   \\   /|    Tesla T4. Num GPUs = 2. Max memory: 14.562 GB. Platform: Linux.
+
+O^O/ \_/ \    Torch: 2.11.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+
+\        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+
+Unsloth: Using float16 precision for gemma4 won't work! Using float32.
+
+Unsloth: Using float16 precision for gemma4 won't work! Using float32.
+
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+
+  warnings.warn(
+
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+
+  warnings.warn(
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Unsloth: QLoRA and full finetuning all not selected. Switching to 16bit LoRA.
+
+Unsloth: QLoRA and full finetuning all not selected. Switching to 16bit LoRA.
+
+Loading weights:   0%|          | 0/540 [00:00<?, ?it/s]Loading weights:   0%|          | 0/540 [00:00<?, ?it/s]Loading weights:   0%|          | 2/540 [00:01<05:28,  1.64it/s]Loading weights:   0%|          | 1/540 [00:01<11:10,  1.24s/it]Loading weights:  11%|â         | 57/540 [00:01<00:08, 58.90it/s]Loading weights:  11%|ââ        | 62/540 [00:01<00:07, 63.53it/s]Loading weights:  23%|âââ       | 125/540 [00:01<00:02, 138.58it/s]Loading weights:  23%|âââ       | 122/540 [00:01<00:03, 132.11it/s]Loading weights:  35%|ââââ      | 191/540 [00:01<00:01, 217.97it/s]Loading weights:  36%|ââââ      | 193/540 [00:01<00:01, 219.19it/s]Loading weights:  48%|âââââ     | 259/540 [00:01<00:00, 301.05it/s]Loading weights:  48%|âââââ     | 260/540 [00:01<00:00, 285.96it/s]Loading weights:  58%|ââââââ    | 314/540 [00:01<00:00, 313.63it/s]Loading weights:  59%|ââââââ    | 318/540 [00:01<00:00, 296.10it/s]Loading weights:  68%|âââââââ   | 367/540 [00:01<00:00, 309.81it/s]Loading weights:  67%|âââââââ   | 363/540 [00:01<00:00, 305.63it/s]Loading weights:  75%|ââââââââ  | 406/540 [00:02<00:00, 312.38it/s]Loading weights:  76%|ââââââââ  | 411/540 [00:02<00:00, 312.10it/s]Loading weights:  83%|âââââââââ | 446/540 [00:02<00:00, 315.67it/s]Loading weights:  84%|âââââââââ | 452/540 [00:02<00:00, 318.24it/s]Loading weights:  90%|âââââââââ | 484/540 [00:02<00:00, 322.05it/s]Loading weights:  91%|âââââââââ | 491/540 [00:02<00:00, 320.02it/s]Loading weights:  96%|ââââââââââ| 521/540 [00:02<00:00, 331.27it/s]Loading weights:  98%|ââââââââââ| 528/540 [00:02<00:00, 313.66it/s]Loading weights: 100%|ââââââââââ| 540/540 [00:02<00:00, 215.37it/s]
+
+Loading weights: 100%|ââââââââââ| 540/540 [00:02<00:00, 214.91it/s]
+
+[1mGemma4ForCausalLM LOAD REPORT[0m from: unsloth/gemma-4-E2B-it
+
+Key                                                                          | Status     |  | 
+
+-----------------------------------------------------------------------------+------------+--+-
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.output_max            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.linear.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.output_max                  | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.output_max          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.input_max                 | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.input_layernorm.weight            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.output_max       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.output_max            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.linear.weight         | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.output_min       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.output_min          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.relative_k_proj.weight           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.input_min             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.output_min                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.input_min           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.output_min          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.input_max                   | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.output_min              | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_norm.weight           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.output_max              | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.output_min       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.input_min           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.linear.weight             | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.output_min            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.output_min                | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.post_layer_norm.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.post_layer_norm.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.input_min                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.pre_layer_norm.weight        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.conv_norm.weight                   | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.input_max           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.output_min       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.output_min       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.linear.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.output_max       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.linear.weight               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_post_attn.weight                      | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.input_max           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.output_max                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.post_feedforward_layernorm.weight | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.post_attention_layernorm.weight   | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.input_max             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.per_dim_scale                    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.output_max                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.input_min                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.input_min                 | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.pre_feedforward_layernorm.weight  | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.linear.weight         | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.output_min            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.pre_layer_norm.weight        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.input_max                 | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_norm.weight           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.output_max       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.input_max        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.output_max          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.linear.weight             | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.output_min                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.input_max             | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.linear.weight             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.input_max                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.input_min                   | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_pre_attn.weight                       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.output_min                  | UNEXPECTED |  | 
+
+model.audio_tower.output_proj.weight                                         | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.pre_layer_norm.weight              | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.input_min             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.input_min               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.depthwise_conv1d.weight            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_out.weight                            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.linear.weight           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.output_max                | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.input_max               | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer0.conv.weight               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.patch_embedder.input_proj.weight                          | UNEXPECTED |  | 
+
+model.embed_audio.embedding_projection.weight                                | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.input_proj_linear.weight         | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer0.norm.weight               | UNEXPECTED |  | 
+
+model.audio_tower.output_proj.bias                                           | UNEXPECTED |  | 
+
+model.vision_tower.patch_embedder.position_embedding_table                   | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer1.conv.weight               | UNEXPECTED |  | 
+
+model.embed_vision.embedding_projection.weight                               | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer1.norm.weight               | UNEXPECTED |  | 
+
+
+
+Notes:
+
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+[1mGemma4ForCausalLM LOAD REPORT[0m from: unsloth/gemma-4-E2B-it
+
+Key                                                                          | Status     |  | 
+
+-----------------------------------------------------------------------------+------------+--+-
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.linear.weight             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.output_max                  | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_norm.weight           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.output_max            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.post_layer_norm.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.input_min                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.output_max              | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.input_min             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.output_max          | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.output_min                | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.linear.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.linear.weight       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.output_max                | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.depthwise_conv1d.weight            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.conv_norm.weight                   | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.relative_k_proj.weight           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.input_min                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.input_max               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.pre_layer_norm.weight              | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.output_min          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.per_dim_scale                    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.post_attention_layernorm.weight   | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_1.output_max       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.output_min          | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.input_min                   | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.output_max                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.input_min             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_post_attn.weight                      | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.linear.weight           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.input_max             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.pre_layer_norm.weight        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_1.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.input_min               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.input_max        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.input_min           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.input_max                   | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.input_max        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.input_max             | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.linear.weight               | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.output_max       | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.output_min            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.input_min        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_norm.weight           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.output_min                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.input_min        | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.output_max            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.linear.weight             | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.post.output_min                  | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.k_proj.linear.weight    | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_pre_attn.weight                       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.input_max                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.ffw_layer_2.output_min       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.input_proj_linear.weight         | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.o_proj.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...14}.self_attn.v_proj.linear.weight    | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.output_max       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward1.post_layer_norm.weight       | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.input_max                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.linear.weight         | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.k_proj.output_min                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.input_layernorm.weight            | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.ffw_layer_2.input_max        | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.input_min           | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.post_feedforward_layernorm.weight | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.output_max                | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.pre_feedforward_layernorm.weight  | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.norm_out.weight                            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.input_max           | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer0.norm.weight               | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_start.output_min            | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.gate_proj.output_max          | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.input_min                 | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer1.norm.weight               | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.down_proj.input_max           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.v_proj.input_max                 | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.self_attn.q_proj.linear.weight             | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer0.conv.weight               | UNEXPECTED |  | 
+
+model.audio_tower.output_proj.bias                                           | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.lconv1d.linear_end.output_min              | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.mlp.up_proj.linear.weight         | UNEXPECTED |  | 
+
+model.audio_tower.layers.{0...11}.feed_forward2.pre_layer_norm.weight        | UNEXPECTED |  | 
+
+model.vision_tower.patch_embedder.input_proj.weight                          | UNEXPECTED |  | 
+
+model.vision_tower.encoder.layers.{0...15}.self_attn.q_proj.input_max        | UNEXPECTED |  | 
+
+model.audio_tower.subsample_conv_projection.layer1.conv.weight               | UNEXPECTED |  | 
+
+model.embed_audio.embedding_projection.weight                                | UNEXPECTED |  | 
+
+model.audio_tower.output_proj.weight                                         | UNEXPECTED |  | 
+
+model.vision_tower.patch_embedder.position_embedding_table                   | UNEXPECTED |  | 
+
+model.embed_vision.embedding_projection.weight                               | UNEXPECTED |  | 
+
+
+
+Notes:
+
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Unsloth: the model has bfloat16 layers on GPU 1 (Tesla T4), which has no native bfloat16, so they run slowly. Load with dtype = torch.float16, or keep the model on bfloat16 GPUs with CUDA_VISIBLE_DEVICES.
+
+Unsloth: the model has bfloat16 layers on GPU 0 (Tesla T4), which has no native bfloat16, so they run slowly. Load with dtype = torch.float16, or keep the model on bfloat16 GPUs with CUDA_VISIBLE_DEVICES.
+
+{"host_rss": "after_unsloth_load", "maxrss_gb": 10.61, "vmrss_gb": 2.28}
+
+{"host_rss": "after_resize", "maxrss_gb": 10.61, "vmrss_gb": 2.28}
+
+{"host_rss": "after_unsloth_load", "maxrss_gb": 10.6, "vmrss_gb": 2.27}
+
+{"host_rss": "after_resize", "maxrss_gb": 10.6, "vmrss_gb": 2.27}
+
+{"host_rss": "after_place", "maxrss_gb": 10.6, "vmrss_gb": 6.65}
+
+{"backend_impl": {"impl": "unsloth", "unsloth": "2026.11.9", "lora_modules": 205, "trainable": 24170497, "grad_ckpt": true, "gc_func": "functools.partial(<function non_reentrant_checkpoint.<locals>._nonre_checkpoint at 0x799e7d578220>, use_reentrant=False)", "embed_dtype": "torch.float16", "norm_dtype": "torch.float32", "attn_impl": "sdpa", "ple_device": "cpu", "ple_rows_ok": true, "forced_float32": "1"}}
+
+{"host_rss": "after_place", "maxrss_gb": 10.61, "vmrss_gb": 6.66}
+
+{"backend_impl": {"impl": "unsloth", "unsloth": "2026.11.9", "lora_modules": 205, "trainable": 24170497, "grad_ckpt": true, "gc_func": "functools.partial(<function non_reentrant_checkpoint.<locals>._nonre_checkpoint at 0x7a0543660180>, use_reentrant=False)", "embed_dtype": "torch.float16", "norm_dtype": "torch.float32", "attn_impl": "sdpa", "ple_device": "cpu", "ple_rows_ok": true, "forced_float32": "1"}}
+
+{"dist": {"world": 2, "sync_mode": "ddp", "sync_every": null, "global_batch": 32, "accum_per_rank": 2}}
+
+{"length_grouping": {"bs": 8, "chunk_mbs": 50}}
+
+{"length_grouping": {"bs": 8, "chunk_mbs": 50}}
+
+{"pair_group": {"bs": 8, "pairs": 760}}
+
+{"pair_group": {"bs": 8, "pairs": 760}}
+
+{"resume": "no checkpoint, fresh start", "dir": "/kaggle/working/out/sft-d2-02"}
+
+{"token_budget": {"budget": 2048, "bs": 8, "rows_per_pass": {"128": 16, "256": 8, "512": 4, "1024": 2, "2048": 1}}}
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+
+I0000 00:00:1796357012.486019     141 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+{"step": 0, "val": {"acc": 0.8479, "nll": 0.3797, "ece": 0.0181, "brier": 0.1893, "n": 2992, "acc_se2": 0.0131, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.5, "Team-ACE/ToolACE": 0.8827, "financial/routing_triage/candidate_selection/route": 0.8, "nvidia/When2Call": 0.9712, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 0.9865, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9683, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 0.3333, "synthetic/claude-seeds/choice": 0.7143, "apigen_xlam": 0.9847, "glaive": 1.0, "technical/document_record_classification/candidate_selection/patent_section": 0.6667, "openai/prm800k": 0.5833, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.1304, "dreamerdeo/finqa": 0.5385, "tasksource/folio": 0.6, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 0.7778, "web/retrieval_verification/binary_classification/relevance": 0.8095, "synthetic/claude-seeds/noul": 0.88, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 0.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.7222, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.375, "mteb/banking77": 0.8718, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 1.0, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.3333, "clinc/clinc_oos": 0.9808, "dgslibisey/MuSiQue": 0.6667, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.25, "legal/document_workflows/binary_classification/workflow_decision": 0.8889, "Tobi-Bueck/customer-support-tickets": 0.5156, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.6176, "hermes": 0.7931, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6667, "DenisPeskoff/2020_acl_diplomacy": 0.6667, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8269, "Lichess/chess-puzzles": 0.3636, "RZ412/PokerBench": 0.5652, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9286, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.7, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8444, "agent_control/verification/candidate_selection/runtime-outcome-verification": 0.3333, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.2667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.8333, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.4667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.8571, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.6923, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.8235, "robotics/action_selection/candidate_selection/drone-tactical-action": 1.0, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 1.0, "finance/action_selection/candidate_selection/trading-action-selection": 1.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 1.0, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.5556, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 0.8333, "games/action_selection/candidate_selection/platformer-control-selection": 1.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 1.0, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0008, "brier": 0.0, "ece": 0.0007}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.5, "acc_se2": 0.2236, "acc_lo": 0.2764, "acc_hi": 0.7236, "nll": 1.4386, "brier": 0.7651, "ece": 0.3751}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.8827, "acc_se2": 0.0481, "acc_lo": 0.8346, "acc_hi": 0.9308, "nll": 0.438, "brier": 0.1855, "ece": 0.0532}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.8, "acc_se2": 0.2066, "acc_lo": 0.5934, "acc_hi": 1.0, "nll": 0.6599, "brier": 0.3053, "ece": 0.197}, "nvidia/When2Call": {"n": 208, "acc": 0.9712, "acc_se2": 0.0232, "acc_lo": 0.9479, "acc_hi": 0.9944, "nll": 0.1318, "brier": 0.0527, "ece": 0.0239}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 0.9865, "acc_se2": 0.019, "acc_lo": 0.9675, "acc_hi": 1.0, "nll": 0.0292, "brier": 0.018, "ece": 0.0021}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9683, "acc_se2": 0.0442, "acc_lo": 0.9241, "acc_hi": 1.0, "nll": 0.0468, "brier": 0.0282, "ece": 0.0247}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 0.3333, "acc_se2": 0.3849, "acc_lo": 0.0, "acc_hi": 0.7182, "nll": 0.8837, "brier": 0.683, "ece": 0.5754}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.7143, "acc_se2": 0.108, "acc_lo": 0.6063, "acc_hi": 0.8223, "nll": 0.8013, "brier": 0.3576, "ece": 0.1196}, "apigen_xlam": {"n": 393, "acc": 0.9847, "acc_se2": 0.0124, "acc_lo": 0.9724, "acc_hi": 0.9971, "nll": 0.034, "brier": 0.0178, "ece": 0.0056}, "glaive": {"n": 197, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0104, "brier": 0.0037, "ece": 0.0091}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.6667, "acc_se2": 0.1721, "acc_lo": 0.4945, "acc_hi": 0.8388, "nll": 0.891, "brier": 0.4144, "ece": 0.2008}, "openai/prm800k": {"n": 24, "acc": 0.5833, "acc_se2": 0.2013, "acc_lo": 0.3821, "acc_hi": 0.7846, "nll": 0.935, "brier": 0.5613, "ece": 0.4216}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.0606, "brier": 0.0479, "ece": 0.0299}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.1304, "acc_se2": 0.1404, "acc_lo": 0.0, "acc_hi": 0.2709, "nll": 1.9836, "brier": 0.8541, "ece": 0.3078}, "dreamerdeo/finqa": {"n": 26, "acc": 0.5385, "acc_se2": 0.1955, "acc_lo": 0.3429, "acc_hi": 0.734, "nll": 0.9624, "brier": 0.5497, "ece": 0.2758}, "tasksource/folio": {"n": 10, "acc": 0.6, "acc_se2": 0.3098, "acc_lo": 0.2902, "acc_hi": 0.9098, "nll": 0.9718, "brier": 0.5792, "ece": 0.496}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0019, "brier": 0.0001, "ece": 0.0019}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.0948, "brier": 0.0523, "ece": 0.0324}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 0.7778, "acc_se2": 0.2772, "acc_lo": 0.5006, "acc_hi": 1.0, "nll": 0.3425, "brier": 0.2244, "ece": 0.2268}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.8095, "acc_se2": 0.1212, "acc_lo": 0.6883, "acc_hi": 0.9307, "nll": 0.4668, "brier": 0.2988, "ece": 0.1578}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.88, "acc_se2": 0.0919, "acc_lo": 0.7881, "acc_hi": 0.9719, "nll": 0.2954, "brier": 0.18, "ece": 0.0729}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 1.5487, "brier": 0.6868, "ece": 0.213}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.0535, "brier": 0.0355, "ece": 0.0226}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.7222, "acc_se2": 0.2111, "acc_lo": 0.5111, "acc_hi": 0.9334, "nll": 0.6274, "brier": 0.3227, "ece": 0.256}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.375, "acc_se2": 0.1976, "acc_lo": 0.1774, "acc_hi": 0.5726, "nll": 1.0895, "brier": 0.6601, "ece": 0.3404}, "mteb/banking77": {"n": 39, "acc": 0.8718, "acc_se2": 0.1071, "acc_lo": 0.7647, "acc_hi": 0.9789, "nll": 0.3435, "brier": 0.1705, "ece": 0.0873}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0044, "brier": 0.0002, "ece": 0.0044}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0006, "brier": 0.0, "ece": 0.0006}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0919, "brier": 0.017, "ece": 0.0873}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0035, "brier": 0.0002, "ece": 0.0034}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2825, "brier": 0.0704, "ece": 0.2461}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.3333, "acc_se2": 0.5443, "acc_lo": 0.0, "acc_hi": 0.8777, "nll": 2.2308, "brier": 0.8321, "ece": 0.3362}, "clinc/clinc_oos": {"n": 52, "acc": 0.9808, "acc_se2": 0.0381, "acc_lo": 0.9427, "acc_hi": 1.0, "nll": 0.2245, "brier": 0.0451, "ece": 0.0203}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.6667, "acc_se2": 0.1721, "acc_lo": 0.4945, "acc_hi": 0.8388, "nll": 0.5908, "brier": 0.4056, "ece": 0.2509}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.4767, "brier": 0.1426, "ece": 0.1005}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.25, "acc_se2": 0.0945, "acc_lo": 0.1555, "acc_hi": 0.3445, "nll": 1.7019, "brier": 0.784, "ece": 0.1158}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.8889, "acc_se2": 0.121, "acc_lo": 0.7679, "acc_hi": 1.0, "nll": 0.3652, "brier": 0.2145, "ece": 0.1552}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.5156, "acc_se2": 0.1249, "acc_lo": 0.3907, "acc_hi": 0.6406, "nll": 1.2116, "brier": 0.6062, "ece": 0.152}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0666, "brier": 0.0058, "ece": 0.0645}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.6176, "acc_se2": 0.1667, "acc_lo": 0.451, "acc_hi": 0.7843, "nll": 0.8427, "brier": 0.4545, "ece": 0.1754}, "hermes": {"n": 29, "acc": 0.7931, "acc_se2": 0.1504, "acc_lo": 0.6427, "acc_hi": 0.9435, "nll": 0.5285, "brier": 0.2843, "ece": 0.1589}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6667, "acc_se2": 0.0994, "acc_lo": 0.5673, "acc_hi": 0.766, "nll": 0.5469, "brier": 0.3718, "ece": 0.1643}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.6667, "acc_se2": 0.2222, "acc_lo": 0.4444, "acc_hi": 0.8889, "nll": 0.6314, "brier": 0.4388, "ece": 0.3665}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8269, "acc_se2": 0.1049, "acc_lo": 0.722, "acc_hi": 0.9318, "nll": 0.4171, "brier": 0.2144, "ece": 0.0821}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.3636, "acc_se2": 0.145, "acc_lo": 0.2186, "acc_hi": 0.5087, "nll": 1.8286, "brier": 0.7549, "ece": 0.2318}, "RZ412/PokerBench": {"n": 23, "acc": 0.5652, "acc_se2": 0.2067, "acc_lo": 0.3585, "acc_hi": 0.772, "nll": 0.9618, "brier": 0.5467, "ece": 0.3068}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9286, "acc_se2": 0.0562, "acc_lo": 0.8724, "acc_hi": 0.9848, "nll": 0.1519, "brier": 0.0891, "ece": 0.0388}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.7, "acc_se2": 0.2898, "acc_lo": 0.4102, "acc_hi": 0.9898, "nll": 0.4544, "brier": 0.2952, "ece": 0.3319}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8444, "acc_se2": 0.1081, "acc_lo": 0.7364, "acc_hi": 0.9525, "nll": 0.4916, "brier": 0.2122, "ece": 0.0587}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 0.3333, "acc_se2": 0.5443, "acc_lo": 0.0, "acc_hi": 0.8777, "nll": 0.8989, "brier": 0.6164, "ece": 0.5016}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.2667, "acc_se2": 0.2284, "acc_lo": 0.0383, "acc_hi": 0.495, "nll": 1.4034, "brier": 0.7725, "ece": 0.4614}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0646, "brier": 0.006, "ece": 0.0625}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.8333, "acc_se2": 0.2152, "acc_lo": 0.6182, "acc_hi": 1.0, "nll": 0.3893, "brier": 0.2078, "ece": 0.2509}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.001, "brier": 0.0, "ece": 0.001}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.4667, "acc_se2": 0.2576, "acc_lo": 0.209, "acc_hi": 0.7243, "nll": 0.9968, "brier": 0.6129, "ece": 0.4893}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.8571, "acc_se2": 0.2645, "acc_lo": 0.5926, "acc_hi": 1.0, "nll": 0.3891, "brier": 0.2385, "ece": 0.2183}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0416, "brier": 0.006, "ece": 0.04}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.6923, "acc_se2": 0.181, "acc_lo": 0.5113, "acc_hi": 0.8733, "nll": 0.7501, "brier": 0.4893, "ece": 0.3108}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.8235, "acc_se2": 0.1308, "acc_lo": 0.6928, "acc_hi": 0.9543, "nll": 0.4654, "brier": 0.2389, "ece": 0.1287}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1955, "brier": 0.0677, "ece": 0.1603}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 4.017, "brier": 1.1048, "ece": 0.2974}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.002, "brier": 0.0, "ece": 0.002}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0013, "brier": 0.0, "ece": 0.0013}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 2.5534, "brier": 0.7241, "ece": 0.3374}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0025, "brier": 0.0, "ece": 0.0024}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.3892, "brier": 0.6142, "ece": 0.4005}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.8413, "brier": 0.4861, "ece": 0.5688}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2125, "brier": 0.0684, "ece": 0.1914}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0533, "brier": 0.012, "ece": 0.0493}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5447, "brier": 0.2674, "ece": 0.3918}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 5.1306, "brier": 1.862, "ece": 0.9341}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0261, "brier": 0.0017, "ece": 0.0256}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.3767, "brier": 0.2721, "ece": 0.2595}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.5556, "acc_se2": 0.3313, "acc_lo": 0.2243, "acc_hi": 0.8868, "nll": 0.7115, "brier": 0.4421, "ece": 0.388}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 0.8333, "acc_se2": 0.3043, "acc_lo": 0.529, "acc_hi": 1.0, "nll": 0.2567, "brier": 0.1499, "ece": 0.2016}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.2112, "brier": 0.6506, "ece": 0.7021}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 6.191, "brier": 1.1021, "ece": 0.7163}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.8589, "brier": 0.4428, "ece": 0.5259}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 4.4821, "brier": 0.9473, "ece": 0.4722}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0252, "brier": 0.0009, "ece": 0.0249}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+/kaggle/working/src/train_prism.py:831: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+
+  return [torch.zeros_like(l) if g is None else g for g, l in zip(grads, leaves)], float(cal)
+
+/kaggle/working/src/train_prism.py:831: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+
+  return [torch.zeros_like(l) if g is None else g for g, l in zip(grads, leaves)], float(cal)
+
+/kaggle/working/src/train_prism.py:1856: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+
+  sched.step()
+
+/kaggle/working/src/train_prism.py:1856: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+
+  sched.step()
+
+{"step": 0, "sec": 1153, "ce": 0.23415261507034302, "ce_only": 0.18394654989242554, "brier": 0.08272231370210648, "cal_sft": 0.08844901621341705, "pair": 0.0, "pairs": 0.0}
+
+{"step": 10, "sec": 1346, "ce": 0.2451496124267578, "ce_only": 0.18515269458293915, "brier": 0.10404457151889801, "cal_sft": 0.07974643260240555, "pair": 0.0, "pairs": 0.0}
+
+{"step": 20, "sec": 1516, "ce": 0.3083769977092743, "ce_only": 0.2271782010793686, "brier": 0.13112804293632507, "cal_sft": 0.15634764730930328, "pair": 0.0, "pairs": 0.0}
+
+{"step": 30, "sec": 1644, "ce": 0.0678953304886818, "ce_only": 0.05314226821064949, "brier": 0.02079065889120102, "cal_sft": 0.04357731342315674, "pair": 0.0, "pairs": 1.0}
+
+{"step": 40, "sec": 1828, "ce": 0.3181148171424866, "ce_only": 0.22995103895664215, "brier": 0.1605568677186966, "cal_sft": 0.07885332405567169, "pair": 0.0, "pairs": 0.5}
+
+{"step": 50, "sec": 2036, "ce": 0.4104083776473999, "ce_only": 0.3147043287754059, "brier": 0.1780698001384735, "cal_sft": 0.06669148802757263, "pair": 0.0, "pairs": 0.0}
+
+{"step": 60, "sec": 2212, "ce": 0.02233821153640747, "ce_only": 0.017321966588497162, "brier": 0.007224305998533964, "cal_sft": 0.014040927402675152, "pair": 0.0, "pairs": 1.0}
+
+{"step": 70, "sec": 2386, "ce": 0.727836012840271, "ce_only": 0.5500078201293945, "brier": 0.3259938359260559, "cal_sft": 0.14831171929836273, "pair": 0.0, "pairs": 0.0}
+
+{"step": 80, "sec": 2591, "ce": 0.5977411270141602, "ce_only": 0.47485804557800293, "brier": 0.22094227373600006, "cal_sft": 0.12411954253911972, "pair": 0.0, "pairs": 0.0}
+
+{"step": 90, "sec": 2810, "ce": 1.0254361629486084, "ce_only": 0.8439035415649414, "brier": 0.33823102712631226, "cal_sft": 0.12417023628950119, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000100", "step": 100, "min": 51.3}
+
+{"step": 100, "sec": 2959, "ce": 0.6318151950836182, "ce_only": 0.4929695129394531, "brier": 0.24938075244426727, "cal_sft": 0.14155340194702148, "pair": 0.0, "pairs": 0.0}
+
+{"step": 110, "sec": 3178, "ce": 0.22734041512012482, "ce_only": 0.1652858853340149, "brier": 0.10555258393287659, "cal_sft": 0.09278236329555511, "pair": 0.0, "pairs": 0.5}
+
+{"step": 120, "sec": 3374, "ce": 1.2584880590438843, "ce_only": 0.9626295566558838, "brier": 0.5544430017471313, "cal_sft": 0.18637114763259888, "pair": 0.0, "pairs": 0.0}
+
+{"step": 130, "sec": 3587, "ce": 0.8032978177070618, "ce_only": 0.6562182903289795, "brier": 0.27580782771110535, "cal_sft": 0.09175495058298111, "pair": 0.0, "pairs": 0.0}
+
+{"step": 140, "sec": 3776, "ce": 0.4919854700565338, "ce_only": 0.3626561760902405, "brier": 0.23366902768611908, "cal_sft": 0.1249476820230484, "pair": 0.0, "pairs": 0.0}
+
+{"step": 150, "sec": 3920, "ce": 0.03561318665742874, "ce_only": 0.027195759117603302, "brier": 0.012556584551930428, "cal_sft": 0.0213913656771183, "pair": 0.0, "pairs": 0.0}
+
+{"step": 160, "sec": 4084, "ce": 0.10554058849811554, "ce_only": 0.0758776068687439, "brier": 0.05077593773603439, "cal_sft": 0.042750224471092224, "pair": 0.0, "pairs": 1.0}
+
+{"step": 170, "sec": 4263, "ce": 1.0753697156906128, "ce_only": 0.9472132325172424, "brier": 0.24587343633174896, "cal_sft": 0.05219618231058121, "pair": 0.0, "pairs": 0.0}
+
+{"step": 180, "sec": 4457, "ce": 0.19937270879745483, "ce_only": 0.1529102474451065, "brier": 0.08233524858951569, "cal_sft": 0.05294828116893768, "pair": 0.0, "pairs": 1.0}
+
+{"step": 190, "sec": 4644, "ce": 0.11391556262969971, "ce_only": 0.08771553635597229, "brier": 0.04621577262878418, "cal_sft": 0.03092147409915924, "pair": 0.0, "pairs": 1.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000200", "step": 200, "min": 82.3}
+
+{"step": 200, "sec": 4816, "ce": 0.5970746278762817, "ce_only": 0.49854743480682373, "brier": 0.1809391975402832, "cal_sft": 0.08057650178670883, "pair": 0.0, "pairs": 1.0}
+
+{"step": 210, "sec": 5010, "ce": 0.16273102164268494, "ce_only": 0.11893852055072784, "brier": 0.07752753049135208, "cal_sft": 0.050287310034036636, "pair": 0.0, "pairs": 0.0}
+
+{"step": 220, "sec": 5195, "ce": 0.66886305809021, "ce_only": 0.5137173533439636, "brier": 0.2852584719657898, "cal_sft": 0.12516473233699799, "pair": 0.0, "pairs": 0.0}
+
+{"step": 230, "sec": 5388, "ce": 0.5136363506317139, "ce_only": 0.4023374915122986, "brier": 0.18807755410671234, "cal_sft": 0.17260129749774933, "pair": 0.0, "pairs": 0.5}
+
+{"step": 240, "sec": 5557, "ce": 0.7534030675888062, "ce_only": 0.6022578477859497, "brier": 0.2705036699771881, "cal_sft": 0.15893298387527466, "pair": 0.0, "pairs": 0.5}
+
+{"step": 250, "sec": 5777, "ce": 1.343066930770874, "ce_only": 1.0664211511611938, "brier": 0.5126999020576477, "cal_sft": 0.20295874774456024, "pair": 0.0, "pairs": 0.0}
+
+{"step": 260, "sec": 5926, "ce": 0.41032347083091736, "ce_only": 0.33845770359039307, "brier": 0.12716273963451385, "cal_sft": 0.08284398913383484, "pair": 0.0, "pairs": 0.5}
+
+{"step": 270, "sec": 6136, "ce": 0.07054979354143143, "ce_only": 0.053599342703819275, "brier": 0.02488032355904579, "cal_sft": 0.045102860778570175, "pair": 0.0, "pairs": 1.5}
+
+{"step": 280, "sec": 6306, "ce": 0.505560576915741, "ce_only": 0.3908501863479614, "brier": 0.20839186012744904, "cal_sft": 0.10514466464519501, "pair": 0.0, "pairs": 0.5}
+
+{"step": 290, "sec": 6518, "ce": 0.01755213551223278, "ce_only": 0.014718310907483101, "brier": 0.0028870562091469765, "cal_sft": 0.013902975246310234, "pair": 0.0, "pairs": 0.0}
+
+{"step": 300, "val": {"acc": 0.8419, "nll": 0.3974, "ece": 0.0122, "brier": 0.2003, "n": 2992, "acc_se2": 0.0133, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.5, "Team-ACE/ToolACE": 0.905, "financial/routing_triage/candidate_selection/route": 0.8, "nvidia/When2Call": 0.976, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 0.9865, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9048, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 1.0, "synthetic/claude-seeds/choice": 0.6857, "apigen_xlam": 0.9924, "glaive": 1.0, "technical/document_record_classification/candidate_selection/patent_section": 0.7, "openai/prm800k": 0.5833, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.2174, "dreamerdeo/finqa": 0.5385, "tasksource/folio": 0.5, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 0.7778, "web/retrieval_verification/binary_classification/relevance": 0.7857, "synthetic/claude-seeds/noul": 0.84, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 1.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.6111, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.5, "mteb/banking77": 0.8462, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 0.9967, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 0.9762, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.3333, "clinc/clinc_oos": 0.9615, "dgslibisey/MuSiQue": 0.6, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.2976, "legal/document_workflows/binary_classification/workflow_decision": 0.7778, "Tobi-Bueck/customer-support-tickets": 0.5312, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.6471, "hermes": 0.7586, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6444, "DenisPeskoff/2020_acl_diplomacy": 0.3333, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8269, "Lichess/chess-puzzles": 0.2955, "RZ412/PokerBench": 0.5217, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9048, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.7, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8, "agent_control/verification/candidate_selection/runtime-outcome-verification": 0.6667, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.2, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.75, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.6, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.8571, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.6923, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.7353, "robotics/action_selection/candidate_selection/drone-tactical-action": 0.75, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 1.0, "finance/action_selection/candidate_selection/trading-action-selection": 0.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 1.0, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.5556, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 0.8333, "games/action_selection/candidate_selection/platformer-control-selection": 0.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 1.0, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0012, "brier": 0.0, "ece": 0.0012}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.5, "acc_se2": 0.2236, "acc_lo": 0.2764, "acc_hi": 0.7236, "nll": 1.4283, "brier": 0.7023, "ece": 0.4081}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.905, "acc_se2": 0.0438, "acc_lo": 0.8612, "acc_hi": 0.9489, "nll": 0.4161, "brier": 0.1676, "ece": 0.0467}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.8, "acc_se2": 0.2066, "acc_lo": 0.5934, "acc_hi": 1.0, "nll": 0.622, "brier": 0.2753, "ece": 0.1894}, "nvidia/When2Call": {"n": 208, "acc": 0.976, "acc_se2": 0.0212, "acc_lo": 0.9547, "acc_hi": 0.9972, "nll": 0.0996, "brier": 0.0502, "ece": 0.017}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 0.9865, "acc_se2": 0.019, "acc_lo": 0.9675, "acc_hi": 1.0, "nll": 0.0515, "brier": 0.0268, "ece": 0.0171}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9048, "acc_se2": 0.074, "acc_lo": 0.8308, "acc_hi": 0.9787, "nll": 0.2613, "brier": 0.1427, "ece": 0.0708}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5312, "brier": 0.3418, "ece": 0.4093}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.6857, "acc_se2": 0.111, "acc_lo": 0.5747, "acc_hi": 0.7967, "nll": 0.7816, "brier": 0.3402, "ece": 0.0921}, "apigen_xlam": {"n": 393, "acc": 0.9924, "acc_se2": 0.0088, "acc_lo": 0.9836, "acc_hi": 1.0, "nll": 0.0276, "brier": 0.0126, "ece": 0.0007}, "glaive": {"n": 197, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0055, "brier": 0.0007, "ece": 0.0053}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.7, "acc_se2": 0.1673, "acc_lo": 0.5327, "acc_hi": 0.8673, "nll": 0.9728, "brier": 0.4395, "ece": 0.1443}, "openai/prm800k": {"n": 24, "acc": 0.5833, "acc_se2": 0.2013, "acc_lo": 0.3821, "acc_hi": 0.7846, "nll": 0.8814, "brier": 0.5221, "ece": 0.2567}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.1296, "brier": 0.0697, "ece": 0.0359}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.2174, "acc_se2": 0.172, "acc_lo": 0.0454, "acc_hi": 0.3894, "nll": 1.9226, "brier": 0.844, "ece": 0.2795}, "dreamerdeo/finqa": {"n": 26, "acc": 0.5385, "acc_se2": 0.1955, "acc_lo": 0.3429, "acc_hi": 0.734, "nll": 1.0317, "brier": 0.5812, "ece": 0.372}, "tasksource/folio": {"n": 10, "acc": 0.5, "acc_se2": 0.3162, "acc_lo": 0.1838, "acc_hi": 0.8162, "nll": 1.0871, "brier": 0.6387, "ece": 0.446}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0033, "brier": 0.0002, "ece": 0.0032}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.0855, "brier": 0.0488, "ece": 0.022}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 0.7778, "acc_se2": 0.2772, "acc_lo": 0.5006, "acc_hi": 1.0, "nll": 0.4783, "brier": 0.303, "ece": 0.3063}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.7857, "acc_se2": 0.1266, "acc_lo": 0.6591, "acc_hi": 0.9123, "nll": 0.505, "brier": 0.3291, "ece": 0.1339}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.84, "acc_se2": 0.1037, "acc_lo": 0.7363, "acc_hi": 0.9437, "nll": 0.2679, "brier": 0.1914, "ece": 0.0872}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.5299, "brier": 0.653, "ece": 0.7834}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.0657, "brier": 0.0357, "ece": 0.0332}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.6111, "acc_se2": 0.2298, "acc_lo": 0.3813, "acc_hi": 0.8409, "nll": 0.7951, "brier": 0.4259, "ece": 0.3219}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.5, "acc_se2": 0.2041, "acc_lo": 0.2959, "acc_hi": 0.7041, "nll": 1.1057, "brier": 0.6706, "ece": 0.4363}, "mteb/banking77": {"n": 39, "acc": 0.8462, "acc_se2": 0.1155, "acc_lo": 0.7306, "acc_hi": 0.9617, "nll": 0.4075, "brier": 0.201, "ece": 0.0832}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0044, "brier": 0.0002, "ece": 0.0044}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 0.9967, "acc_se2": 0.0067, "acc_lo": 0.99, "acc_hi": 1.0, "nll": 0.0059, "brier": 0.0031, "ece": 0.0003}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2504, "brier": 0.0982, "ece": 0.2214}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 0.9762, "acc_se2": 0.047, "acc_lo": 0.9291, "acc_hi": 1.0, "nll": 0.091, "brier": 0.0526, "ece": 0.0449}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.7139, "brier": 0.3003, "ece": 0.5103}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.3333, "acc_se2": 0.5443, "acc_lo": 0.0, "acc_hi": 0.8777, "nll": 2.213, "brier": 0.8017, "ece": 0.3}, "clinc/clinc_oos": {"n": 52, "acc": 0.9615, "acc_se2": 0.0533, "acc_lo": 0.9082, "acc_hi": 1.0, "nll": 0.2436, "brier": 0.0571, "ece": 0.0452}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.6, "acc_se2": 0.1789, "acc_lo": 0.4211, "acc_hi": 0.7789, "nll": 0.6345, "brier": 0.4313, "ece": 0.2165}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.4695, "brier": 0.1204, "ece": 0.0728}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.2976, "acc_se2": 0.0998, "acc_lo": 0.1978, "acc_hi": 0.3974, "nll": 1.733, "brier": 0.7936, "ece": 0.1964}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.7778, "acc_se2": 0.16, "acc_lo": 0.6178, "acc_hi": 0.9378, "nll": 0.4046, "brier": 0.2737, "ece": 0.1745}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.5312, "acc_se2": 0.1248, "acc_lo": 0.4065, "acc_hi": 0.656, "nll": 1.2062, "brier": 0.6105, "ece": 0.1603}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1453, "brier": 0.0237, "ece": 0.1353}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.6471, "acc_se2": 0.1639, "acc_lo": 0.4831, "acc_hi": 0.811, "nll": 0.9513, "brier": 0.5192, "ece": 0.2676}, "hermes": {"n": 29, "acc": 0.7586, "acc_se2": 0.1589, "acc_lo": 0.5997, "acc_hi": 0.9175, "nll": 0.4119, "brier": 0.2508, "ece": 0.1318}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6444, "acc_se2": 0.1009, "acc_lo": 0.5435, "acc_hi": 0.7454, "nll": 0.5675, "brier": 0.3842, "ece": 0.1686}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.3333, "acc_se2": 0.2222, "acc_lo": 0.1111, "acc_hi": 0.5556, "nll": 0.7784, "brier": 0.5841, "ece": 0.4778}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8269, "acc_se2": 0.1049, "acc_lo": 0.722, "acc_hi": 0.9318, "nll": 0.4225, "brier": 0.2156, "ece": 0.0563}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.2955, "acc_se2": 0.1376, "acc_lo": 0.1579, "acc_hi": 0.433, "nll": 1.8079, "brier": 0.758, "ece": 0.2013}, "RZ412/PokerBench": {"n": 23, "acc": 0.5217, "acc_se2": 0.2083, "acc_lo": 0.3134, "acc_hi": 0.7301, "nll": 0.9782, "brier": 0.5553, "ece": 0.2989}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9048, "acc_se2": 0.0641, "acc_lo": 0.8407, "acc_hi": 0.9688, "nll": 0.2705, "brier": 0.1508, "ece": 0.0984}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.7, "acc_se2": 0.2898, "acc_lo": 0.4102, "acc_hi": 0.9898, "nll": 0.5482, "brier": 0.3657, "ece": 0.3983}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8, "acc_se2": 0.1193, "acc_lo": 0.6807, "acc_hi": 0.9193, "nll": 0.6007, "brier": 0.2824, "ece": 0.1584}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 0.6667, "acc_se2": 0.5443, "acc_lo": 0.1223, "acc_hi": 1.0, "nll": 0.7827, "brier": 0.5202, "ece": 0.4941}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.2, "acc_se2": 0.2066, "acc_lo": 0.0, "acc_hi": 0.4066, "nll": 1.4156, "brier": 0.7692, "ece": 0.4167}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0368, "brier": 0.002, "ece": 0.0361}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.75, "acc_se2": 0.25, "acc_lo": 0.5, "acc_hi": 1.0, "nll": 0.5623, "brier": 0.319, "ece": 0.3276}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0034, "brier": 0.0, "ece": 0.0034}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.6, "acc_se2": 0.253, "acc_lo": 0.347, "acc_hi": 0.853, "nll": 1.0521, "brier": 0.598, "ece": 0.4372}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.8571, "acc_se2": 0.2645, "acc_lo": 0.5926, "acc_hi": 1.0, "nll": 0.3923, "brier": 0.2409, "ece": 0.2741}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1694, "brier": 0.092, "ece": 0.1385}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.6923, "acc_se2": 0.181, "acc_lo": 0.5113, "acc_hi": 0.8733, "nll": 0.7935, "brier": 0.5212, "ece": 0.3555}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.7353, "acc_se2": 0.1513, "acc_lo": 0.584, "acc_hi": 0.8866, "nll": 0.5503, "brier": 0.2971, "ece": 0.117}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 0.75, "acc_se2": 0.433, "acc_lo": 0.317, "acc_hi": 1.0, "nll": 0.5815, "brier": 0.3195, "ece": 0.3063}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 3.612, "brier": 1.0593, "ece": 0.2379}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.002, "brier": 0.0, "ece": 0.002}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0044, "brier": 0.0, "ece": 0.0044}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.7429, "brier": 0.6703, "ece": 0.3065}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0026, "brier": 0.0, "ece": 0.0026}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.5903, "brier": 0.7207, "ece": 0.4454}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5107, "brier": 0.2431, "ece": 0.3999}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 0.9356, "brier": 0.683, "ece": 0.5586}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0445, "brier": 0.0083, "ece": 0.0418}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.6258, "brier": 0.3045, "ece": 0.4283}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 6.5645, "brier": 1.973, "ece": 0.9878}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1116, "brier": 0.0242, "ece": 0.105}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.4594, "brier": 0.3349, "ece": 0.2798}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.5556, "acc_se2": 0.3313, "acc_lo": 0.2243, "acc_hi": 0.8868, "nll": 0.8895, "brier": 0.5684, "ece": 0.4714}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 0.8333, "acc_se2": 0.3043, "acc_lo": 0.529, "acc_hi": 1.0, "nll": 0.282, "brier": 0.1636, "ece": 0.2237}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 1.2642, "brier": 0.6738, "ece": 0.3054}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 6.2464, "brier": 1.1316, "ece": 0.7461}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.8614, "brier": 0.4382, "ece": 0.5188}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 3.9829, "brier": 0.8709, "ece": 0.4243}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0098, "brier": 0.0001, "ece": 0.0098}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000300", "step": 300, "min": 133.4}
+
+{"step": 300, "sec": 7893, "ce": 0.11182783544063568, "ce_only": 0.08471266180276871, "brier": 0.04121098294854164, "cal_sft": 0.06509676575660706, "pair": 0.0, "pairs": 1.0}
+
+{"step": 310, "sec": 8045, "ce": 0.5452414155006409, "ce_only": 0.42654949426651, "brier": 0.20954358577728271, "cal_sft": 0.1392013281583786, "pair": 0.0, "pairs": 0.0}
+
+{"step": 320, "sec": 8228, "ce": 0.6172085404396057, "ce_only": 0.47184640169143677, "brier": 0.2653867304325104, "cal_sft": 0.12668758630752563, "pair": 0.0, "pairs": 0.0}
+
+{"step": 330, "sec": 8459, "ce": 0.2788802981376648, "ce_only": 0.2045784592628479, "brier": 0.1261349618434906, "cal_sft": 0.11234352737665176, "pair": 0.0, "pairs": 0.5}
+
+{"step": 340, "sec": 8599, "ce": 0.6247116327285767, "ce_only": 0.47559818625450134, "brier": 0.2727471590042114, "cal_sft": 0.12739863991737366, "pair": 0.0, "pairs": 1.0}
+
+{"step": 350, "sec": 8803, "ce": 0.45435383915901184, "ce_only": 0.3549220561981201, "brier": 0.1669345498085022, "cal_sft": 0.15964511036872864, "pair": 0.0, "pairs": 0.0}
+
+{"step": 360, "sec": 8998, "ce": 0.7977187633514404, "ce_only": 0.6684558391571045, "brier": 0.23974260687828064, "cal_sft": 0.09391628205776215, "pair": 0.0, "pairs": 0.0}
+
+{"step": 370, "sec": 9188, "ce": 0.8721358776092529, "ce_only": 0.7054136395454407, "brier": 0.3059292435646057, "cal_sft": 0.13757672905921936, "pair": 0.0, "pairs": 0.5}
+
+{"step": 380, "sec": 9347, "ce": 0.13535979390144348, "ce_only": 0.1003023236989975, "brier": 0.05499956011772156, "cal_sft": 0.07557685673236847, "pair": 0.0, "pairs": 0.0}
+
+{"step": 390, "sec": 9534, "ce": 0.2467300444841385, "ce_only": 0.19075007736682892, "brier": 0.09934565424919128, "cal_sft": 0.06307142972946167, "pair": 0.0, "pairs": 0.5}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000400", "step": 400, "min": 164.1}
+
+{"step": 400, "sec": 9735, "ce": 0.30153900384902954, "ce_only": 0.21976575255393982, "brier": 0.14527276158332825, "cal_sft": 0.09136861562728882, "pair": 0.0, "pairs": 1.0}
+
+{"step": 410, "sec": 9918, "ce": 0.11935782432556152, "ce_only": 0.09037498384714127, "brier": 0.0490250363945961, "cal_sft": 0.04470333456993103, "pair": 0.0, "pairs": 0.0}
+
+{"step": 420, "sec": 10099, "ce": 0.5024543404579163, "ce_only": 0.37495753169059753, "brier": 0.2306005358695984, "cal_sft": 0.12196521461009979, "pair": 0.0, "pairs": 0.5}
+
+{"step": 430, "sec": 10292, "ce": 0.6951757073402405, "ce_only": 0.5423924326896667, "brier": 0.28799641132354736, "cal_sft": 0.0878506451845169, "pair": 0.0, "pairs": 0.0}
+
+{"step": 440, "sec": 10506, "ce": 0.20546770095825195, "ce_only": 0.1457178294658661, "brier": 0.1063818484544754, "cal_sft": 0.06558931618928909, "pair": 0.0, "pairs": 1.0}
+
+{"step": 450, "sec": 10727, "ce": 0.3929620087146759, "ce_only": 0.30951163172721863, "brier": 0.1444886475801468, "cal_sft": 0.11205997318029404, "pair": 0.0, "pairs": 0.0}
+
+{"step": 460, "sec": 10890, "ce": 0.8267003297805786, "ce_only": 0.6697760820388794, "brier": 0.29210537672042847, "cal_sft": 0.10871516168117523, "pair": 0.0, "pairs": 0.0}
+
+{"step": 470, "sec": 11074, "ce": 0.4683612585067749, "ce_only": 0.36104732751846313, "brier": 0.19339290261268616, "cal_sft": 0.10617446899414062, "pair": 0.0, "pairs": 0.0}
+
+{"step": 480, "sec": 11267, "ce": 0.37952667474746704, "ce_only": 0.2774437665939331, "brier": 0.18539957702159882, "cal_sft": 0.09383141249418259, "pair": 0.0, "pairs": 0.0}
+
+{"step": 490, "sec": 11471, "ce": 0.4580082297325134, "ce_only": 0.34273889660835266, "brier": 0.20800064504146576, "cal_sft": 0.11269055306911469, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000500", "step": 500, "min": 195.9}
+
+{"step": 500, "sec": 11667, "ce": 0.5507768988609314, "ce_only": 0.42510172724723816, "brier": 0.22966887056827545, "cal_sft": 0.1084076315164566, "pair": 0.0, "pairs": 0.0}
+
+{"step": 510, "sec": 11833, "ce": 0.28289076685905457, "ce_only": 0.2064526379108429, "brier": 0.13328401744365692, "cal_sft": 0.09796105325222015, "pair": 0.0, "pairs": 0.0}
+
+{"step": 520, "sec": 12047, "ce": 0.3653700053691864, "ce_only": 0.27707844972610474, "brier": 0.15771488845348358, "cal_sft": 0.09434100240468979, "pair": 0.0, "pairs": 0.0}
+
+{"step": 530, "sec": 12222, "ce": 0.5241418480873108, "ce_only": 0.4028853476047516, "brier": 0.21301202476024628, "cal_sft": 0.14750489592552185, "pair": 0.0, "pairs": 0.0}
+
+{"step": 540, "sec": 12402, "ce": 0.7366515398025513, "ce_only": 0.5434525012969971, "brier": 0.33584678173065186, "cal_sft": 0.2527567744255066, "pair": 0.0, "pairs": 0.0}
+
+{"step": 550, "sec": 12606, "ce": 0.43691837787628174, "ce_only": 0.34694087505340576, "brier": 0.16743743419647217, "cal_sft": 0.06258756667375565, "pair": 0.0, "pairs": 0.0}
+
+{"step": 560, "sec": 12780, "ce": 0.3018476665019989, "ce_only": 0.22910019755363464, "brier": 0.12798115611076355, "cal_sft": 0.08756902068853378, "pair": 0.0, "pairs": 0.0}
+
+{"step": 570, "sec": 12975, "ce": 0.30037444829940796, "ce_only": 0.23636451363563538, "brier": 0.11574451625347137, "cal_sft": 0.06137653440237045, "pair": 0.0, "pairs": 0.0}
+
+{"step": 580, "sec": 13152, "ce": 0.43480977416038513, "ce_only": 0.34305983781814575, "brier": 0.16622121632099152, "cal_sft": 0.0863935723900795, "pair": 0.0, "pairs": 0.0}
+
+{"step": 590, "sec": 13313, "ce": 0.29715123772621155, "ce_only": 0.2247828245162964, "brier": 0.13234615325927734, "cal_sft": 0.06195349618792534, "pair": 0.0, "pairs": 0.5}
+
+{"step": 600, "val": {"acc": 0.8479, "nll": 0.3817, "ece": 0.0214, "brier": 0.1974, "n": 2992, "acc_se2": 0.0131, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.55, "Team-ACE/ToolACE": 0.9106, "financial/routing_triage/candidate_selection/route": 0.8, "nvidia/When2Call": 0.9808, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 0.9797, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9524, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 0.5, "synthetic/claude-seeds/choice": 0.6857, "apigen_xlam": 0.9975, "glaive": 1.0, "technical/document_record_classification/candidate_selection/patent_section": 0.6667, "openai/prm800k": 0.4167, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.1304, "dreamerdeo/finqa": 0.5385, "tasksource/folio": 0.4, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 0.8889, "web/retrieval_verification/binary_classification/relevance": 0.7857, "synthetic/claude-seeds/noul": 0.8, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 1.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.6111, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.3333, "mteb/banking77": 0.8974, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 0.9967, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 1.0, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.3333, "clinc/clinc_oos": 0.9231, "dgslibisey/MuSiQue": 0.6, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.3452, "legal/document_workflows/binary_classification/workflow_decision": 0.8148, "Tobi-Bueck/customer-support-tickets": 0.5312, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.5588, "hermes": 0.8621, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6889, "DenisPeskoff/2020_acl_diplomacy": 0.3333, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8077, "Lichess/chess-puzzles": 0.3864, "RZ412/PokerBench": 0.5652, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9405, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.8, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8444, "agent_control/verification/candidate_selection/runtime-outcome-verification": 0.6667, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.2667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.8333, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.6667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.8571, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.6538, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.8235, "robotics/action_selection/candidate_selection/drone-tactical-action": 1.0, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 1.0, "finance/action_selection/candidate_selection/trading-action-selection": 1.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 1.0, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.3333, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 1.0, "games/action_selection/candidate_selection/platformer-control-selection": 1.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 0.5, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0016, "brier": 0.0, "ece": 0.0016}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.55, "acc_se2": 0.2225, "acc_lo": 0.3275, "acc_hi": 0.7725, "nll": 1.0461, "brier": 0.6159, "ece": 0.3442}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.9106, "acc_se2": 0.0426, "acc_lo": 0.868, "acc_hi": 0.9533, "nll": 0.352, "brier": 0.1511, "ece": 0.0282}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.8, "acc_se2": 0.2066, "acc_lo": 0.5934, "acc_hi": 1.0, "nll": 0.5807, "brier": 0.2749, "ece": 0.2116}, "nvidia/When2Call": {"n": 208, "acc": 0.9808, "acc_se2": 0.019, "acc_lo": 0.9617, "acc_hi": 0.9998, "nll": 0.0851, "brier": 0.0394, "ece": 0.0223}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 0.9797, "acc_se2": 0.0232, "acc_lo": 0.9566, "acc_hi": 1.0, "nll": 0.0611, "brier": 0.0339, "ece": 0.0068}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9524, "acc_se2": 0.0537, "acc_lo": 0.8987, "acc_hi": 1.0, "nll": 0.1398, "brier": 0.0822, "ece": 0.0639}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 0.5, "acc_se2": 0.4082, "acc_lo": 0.0918, "acc_hi": 0.9082, "nll": 0.689, "brier": 0.4965, "ece": 0.4931}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.6857, "acc_se2": 0.111, "acc_lo": 0.5747, "acc_hi": 0.7967, "nll": 0.7468, "brier": 0.3626, "ece": 0.1081}, "apigen_xlam": {"n": 393, "acc": 0.9975, "acc_se2": 0.0051, "acc_lo": 0.9924, "acc_hi": 1.0, "nll": 0.0161, "brier": 0.0064, "ece": 0.0038}, "glaive": {"n": 197, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.006, "brier": 0.0007, "ece": 0.0058}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.6667, "acc_se2": 0.1721, "acc_lo": 0.4945, "acc_hi": 0.8388, "nll": 0.8386, "brier": 0.41, "ece": 0.2437}, "openai/prm800k": {"n": 24, "acc": 0.4167, "acc_se2": 0.2013, "acc_lo": 0.2154, "acc_hi": 0.6179, "nll": 0.9632, "brier": 0.5936, "ece": 0.3775}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.0665, "brier": 0.0513, "ece": 0.0312}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.1304, "acc_se2": 0.1404, "acc_lo": 0.0, "acc_hi": 0.2709, "nll": 1.9289, "brier": 0.8486, "ece": 0.2729}, "dreamerdeo/finqa": {"n": 26, "acc": 0.5385, "acc_se2": 0.1955, "acc_lo": 0.3429, "acc_hi": 0.734, "nll": 1.0549, "brier": 0.6017, "ece": 0.3532}, "tasksource/folio": {"n": 10, "acc": 0.4, "acc_se2": 0.3098, "acc_lo": 0.0902, "acc_hi": 0.7098, "nll": 1.0269, "brier": 0.6532, "ece": 0.4933}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0199, "brier": 0.0059, "ece": 0.0168}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.1004, "brier": 0.0576, "ece": 0.0358}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 0.8889, "acc_se2": 0.2095, "acc_lo": 0.6794, "acc_hi": 1.0, "nll": 0.2908, "brier": 0.1364, "ece": 0.218}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.7857, "acc_se2": 0.1266, "acc_lo": 0.6591, "acc_hi": 0.9123, "nll": 0.4858, "brier": 0.309, "ece": 0.1257}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.8, "acc_se2": 0.1131, "acc_lo": 0.6869, "acc_hi": 0.9131, "nll": 0.3134, "brier": 0.2298, "ece": 0.1131}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.409, "brier": 0.6095, "ece": 0.7556}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.0614, "brier": 0.0331, "ece": 0.0293}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.6111, "acc_se2": 0.2298, "acc_lo": 0.3813, "acc_hi": 0.8409, "nll": 0.8801, "brier": 0.4667, "ece": 0.2471}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.3333, "acc_se2": 0.1925, "acc_lo": 0.1409, "acc_hi": 0.5258, "nll": 1.0888, "brier": 0.6604, "ece": 0.2687}, "mteb/banking77": {"n": 39, "acc": 0.8974, "acc_se2": 0.0972, "acc_lo": 0.8003, "acc_hi": 0.9946, "nll": 0.4178, "brier": 0.196, "ece": 0.1014}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0044, "brier": 0.0002, "ece": 0.0043}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 0.9967, "acc_se2": 0.0067, "acc_lo": 0.99, "acc_hi": 1.0, "nll": 0.0076, "brier": 0.0024, "ece": 0.0032}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1989, "brier": 0.0834, "ece": 0.1731}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0385, "brier": 0.021, "ece": 0.0308}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3697, "brier": 0.1081, "ece": 0.3091}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.3333, "acc_se2": 0.5443, "acc_lo": 0.0, "acc_hi": 0.8777, "nll": 1.9583, "brier": 0.7751, "ece": 0.328}, "clinc/clinc_oos": {"n": 52, "acc": 0.9231, "acc_se2": 0.0739, "acc_lo": 0.8492, "acc_hi": 0.997, "nll": 0.2555, "brier": 0.0984, "ece": 0.0922}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.6, "acc_se2": 0.1789, "acc_lo": 0.4211, "acc_hi": 0.7789, "nll": 0.6063, "brier": 0.4152, "ece": 0.3145}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.6696, "brier": 0.1757, "ece": 0.1326}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.3452, "acc_se2": 0.1038, "acc_lo": 0.2415, "acc_hi": 0.449, "nll": 1.7916, "brier": 0.8108, "ece": 0.2195}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.8148, "acc_se2": 0.1495, "acc_lo": 0.6653, "acc_hi": 0.9643, "nll": 0.4333, "brier": 0.3018, "ece": 0.2086}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.5312, "acc_se2": 0.1248, "acc_lo": 0.4065, "acc_hi": 0.656, "nll": 1.2006, "brier": 0.6082, "ece": 0.1682}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3578, "brier": 0.118, "ece": 0.3008}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.5588, "acc_se2": 0.1703, "acc_lo": 0.3885, "acc_hi": 0.7291, "nll": 0.9626, "brier": 0.5319, "ece": 0.2491}, "hermes": {"n": 29, "acc": 0.8621, "acc_se2": 0.1281, "acc_lo": 0.734, "acc_hi": 0.9901, "nll": 0.2698, "brier": 0.1681, "ece": 0.1184}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6889, "acc_se2": 0.0976, "acc_lo": 0.5913, "acc_hi": 0.7865, "nll": 0.6239, "brier": 0.4312, "ece": 0.1378}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.3333, "acc_se2": 0.2222, "acc_lo": 0.1111, "acc_hi": 0.5556, "nll": 0.828, "brier": 0.6273, "ece": 0.502}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8077, "acc_se2": 0.1093, "acc_lo": 0.6984, "acc_hi": 0.917, "nll": 0.4356, "brier": 0.2342, "ece": 0.118}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.3864, "acc_se2": 0.1468, "acc_lo": 0.2396, "acc_hi": 0.5332, "nll": 1.8522, "brier": 0.7709, "ece": 0.1857}, "RZ412/PokerBench": {"n": 23, "acc": 0.5652, "acc_se2": 0.2067, "acc_lo": 0.3585, "acc_hi": 0.772, "nll": 1.1586, "brier": 0.6332, "ece": 0.3718}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9405, "acc_se2": 0.0516, "acc_lo": 0.8888, "acc_hi": 0.9921, "nll": 0.2164, "brier": 0.1132, "ece": 0.0807}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.8, "acc_se2": 0.253, "acc_lo": 0.547, "acc_hi": 1.0, "nll": 0.4961, "brier": 0.322, "ece": 0.3654}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8444, "acc_se2": 0.1081, "acc_lo": 0.7364, "acc_hi": 0.9525, "nll": 0.4906, "brier": 0.2174, "ece": 0.1228}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 0.6667, "acc_se2": 0.5443, "acc_lo": 0.1223, "acc_hi": 1.0, "nll": 0.9261, "brier": 0.5521, "ece": 0.4776}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.2667, "acc_se2": 0.2284, "acc_lo": 0.0383, "acc_hi": 0.495, "nll": 1.3848, "brier": 0.7515, "ece": 0.4238}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.046, "brier": 0.0026, "ece": 0.0449}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.8333, "acc_se2": 0.2152, "acc_lo": 0.6182, "acc_hi": 1.0, "nll": 0.5856, "brier": 0.3326, "ece": 0.3838}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0301, "brier": 0.0032, "ece": 0.0293}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.6667, "acc_se2": 0.2434, "acc_lo": 0.4232, "acc_hi": 0.9101, "nll": 0.8648, "brier": 0.5123, "ece": 0.4197}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.8571, "acc_se2": 0.2645, "acc_lo": 0.5926, "acc_hi": 1.0, "nll": 0.373, "brier": 0.2303, "ece": 0.2224}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1358, "brier": 0.0348, "ece": 0.1261}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.6538, "acc_se2": 0.1866, "acc_lo": 0.4672, "acc_hi": 0.8404, "nll": 0.7453, "brier": 0.5001, "ece": 0.315}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.8235, "acc_se2": 0.1308, "acc_lo": 0.6928, "acc_hi": 0.9543, "nll": 0.5422, "brier": 0.2971, "ece": 0.1944}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3327, "brier": 0.1246, "ece": 0.26}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 3.1896, "brier": 1.1193, "ece": 0.4121}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0059, "brier": 0.0001, "ece": 0.0059}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0143, "brier": 0.001, "ece": 0.014}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.5443, "brier": 0.7622, "ece": 0.4855}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0071, "brier": 0.0003, "ece": 0.007}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.7133, "brier": 0.6737, "ece": 0.3716}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4614, "brier": 0.2196, "ece": 0.3696}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.8782, "brier": 0.497, "ece": 0.5845}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1057, "brier": 0.0331, "ece": 0.0921}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.6547, "brier": 0.3234, "ece": 0.4569}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 5.2541, "brier": 1.8618, "ece": 0.9331}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1115, "brier": 0.026, "ece": 0.1043}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3733, "brier": 0.2434, "ece": 0.2678}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.3333, "acc_se2": 0.3143, "acc_lo": 0.0191, "acc_hi": 0.6476, "nll": 0.7922, "brier": 0.4967, "ece": 0.4009}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.272, "brier": 0.1402, "ece": 0.2249}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.0981, "brier": 0.5835, "ece": 0.6665}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 4.4745, "brier": 1.2661, "ece": 0.8514}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.9888, "brier": 0.5254, "ece": 0.3147}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 2.4447, "brier": 0.8212, "ece": 0.4053}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.8729, "brier": 0.5191, "ece": 0.5823}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000600", "step": 600, "min": 247.0}
+
+{"step": 600, "sec": 14693, "ce": 0.3118875026702881, "ce_only": 0.2367192506790161, "brier": 0.1330655962228775, "cal_sft": 0.0863545835018158, "pair": 0.0, "pairs": 1.0}
+
+{"step": 610, "sec": 14924, "ce": 0.9338657259941101, "ce_only": 0.7287514805793762, "brier": 0.37364470958709717, "cal_sft": 0.18291983008384705, "pair": 0.0, "pairs": 0.5}
+
+{"step": 620, "sec": 15093, "ce": 0.29291439056396484, "ce_only": 0.22813144326210022, "brier": 0.1193007230758667, "cal_sft": 0.05132578685879707, "pair": 0.0, "pairs": 0.0}
+
+{"step": 630, "sec": 15298, "ce": 0.2696894407272339, "ce_only": 0.21384331583976746, "brier": 0.10186316072940826, "cal_sft": 0.04914539307355881, "pair": 0.0, "pairs": 0.5}
+
+{"step": 640, "sec": 15502, "ce": 0.8652196526527405, "ce_only": 0.6838186979293823, "brier": 0.33564478158950806, "cal_sft": 0.1357865035533905, "pair": 0.0, "pairs": 0.0}
+
+{"step": 650, "sec": 15687, "ce": 0.6212512850761414, "ce_only": 0.48218995332717896, "brier": 0.24212375283241272, "cal_sft": 0.17999455332756042, "pair": 0.0, "pairs": 0.0}
+
+{"step": 660, "sec": 15851, "ce": 0.9979404211044312, "ce_only": 0.7911818027496338, "brier": 0.3839063048362732, "cal_sft": 0.14805535972118378, "pair": 0.0, "pairs": 0.0}
+
+{"step": 670, "sec": 16052, "ce": 1.8149464130401611, "ce_only": 1.5157852172851562, "brier": 0.5528593063354492, "cal_sft": 0.22731444239616394, "pair": 0.0, "pairs": 0.0}
+
+{"step": 680, "sec": 16252, "ce": 0.1795913428068161, "ce_only": 0.13715019822120667, "brier": 0.07169180363416672, "cal_sft": 0.06595251709222794, "pair": 0.0, "pairs": 0.0}
+
+{"step": 690, "sec": 16450, "ce": 0.39120322465896606, "ce_only": 0.31368324160575867, "brier": 0.13620465993881226, "cal_sft": 0.09417634457349777, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000700", "step": 700, "min": 279.2}
+
+{"step": 700, "sec": 16642, "ce": 0.0018559414893388748, "ce_only": 0.0016733050579205155, "brier": 3.2273535907734185e-05, "cal_sft": 0.0016649970784783363, "pair": 0.0, "pairs": 1.0}
+
+{"step": 710, "sec": 16818, "ce": 0.2015014886856079, "ce_only": 0.1511470377445221, "brier": 0.08573345839977264, "cal_sft": 0.07487714290618896, "pair": 0.0, "pairs": 0.0}
+
+{"step": 720, "sec": 17017, "ce": 0.9672980308532715, "ce_only": 0.7664867043495178, "brier": 0.3721121549606323, "cal_sft": 0.14755240082740784, "pair": 0.0, "pairs": 0.0}
+
+{"step": 730, "sec": 17183, "ce": 0.32848450541496277, "ce_only": 0.26814237236976624, "brier": 0.11014001071453094, "cal_sft": 0.052720896899700165, "pair": 0.0, "pairs": 1.0}
+
+{"step": 740, "sec": 17385, "ce": 1.2133243083953857, "ce_only": 0.9836980104446411, "brier": 0.4432351589202881, "cal_sft": 0.08008579164743423, "pair": 0.0, "pairs": 0.0}
+
+{"step": 750, "sec": 17525, "ce": 0.6859623789787292, "ce_only": 0.5571438074111938, "brier": 0.2420598715543747, "cal_sft": 0.07788645476102829, "pair": 0.0, "pairs": 0.0}
+
+{"step": 760, "sec": 17694, "ce": 0.0529826357960701, "ce_only": 0.04027223959565163, "brier": 0.0186218973249197, "cal_sft": 0.033994484692811966, "pair": 0.0, "pairs": 0.0}
+
+{"step": 770, "sec": 17860, "ce": 0.7804601192474365, "ce_only": 0.6216896772384644, "brier": 0.2855548858642578, "cal_sft": 0.15993009507656097, "pair": 0.0, "pairs": 0.0}
+
+{"step": 780, "sec": 18035, "ce": 0.6259384155273438, "ce_only": 0.4753827154636383, "brier": 0.2784733176231384, "cal_sft": 0.1131899356842041, "pair": 0.0, "pairs": 0.5}
+
+{"step": 790, "sec": 18256, "ce": 0.4335719048976898, "ce_only": 0.331795871257782, "brier": 0.1854974329471588, "cal_sft": 0.0902731791138649, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000800", "step": 800, "min": 308.6}
+
+{"step": 800, "sec": 18400, "ce": 0.05993372201919556, "ce_only": 0.04469023644924164, "brier": 0.023191362619400024, "cal_sft": 0.03647807985544205, "pair": 0.0, "pairs": 1.5}
+
+{"step": 810, "sec": 18577, "ce": 1.3557753562927246, "ce_only": 1.1727471351623535, "brier": 0.33137279748916626, "cal_sft": 0.17341861128807068, "pair": 0.0, "pairs": 0.0}
+
+{"step": 820, "sec": 18799, "ce": 0.6170799136161804, "ce_only": 0.4808858036994934, "brier": 0.26051631569862366, "cal_sft": 0.05936043709516525, "pair": 0.0, "pairs": 0.5}
+
+{"step": 830, "sec": 18963, "ce": 0.33424854278564453, "ce_only": 0.25690561532974243, "brier": 0.13959302008152008, "cal_sft": 0.0754641443490982, "pair": 0.0, "pairs": 0.0}
+
+{"step": 840, "sec": 19142, "ce": 0.12869030237197876, "ce_only": 0.10015449672937393, "brier": 0.051181860268116, "cal_sft": 0.029448533430695534, "pair": 0.0, "pairs": 0.5}
+
+{"step": 850, "sec": 19309, "ce": 0.07837475836277008, "ce_only": 0.058908235281705856, "brier": 0.031606897711753845, "cal_sft": 0.036630671471357346, "pair": 0.0, "pairs": 0.5}
+
+{"step": 860, "sec": 19464, "ce": 0.11589536815881729, "ce_only": 0.08815488964319229, "brier": 0.04270749166607857, "cal_sft": 0.06386734545230865, "pair": 0.0, "pairs": 0.0}
+
+{"step": 870, "sec": 19693, "ce": 0.15453186631202698, "ce_only": 0.11339464038610458, "brier": 0.07502982020378113, "cal_sft": 0.036223120987415314, "pair": 0.0, "pairs": 0.5}
+
+{"step": 880, "sec": 19898, "ce": 0.9434989094734192, "ce_only": 0.7589821815490723, "brier": 0.3508527874946594, "cal_sft": 0.09090416133403778, "pair": 0.0, "pairs": 0.0}
+
+{"step": 890, "sec": 20028, "ce": 0.22107195854187012, "ce_only": 0.17234748601913452, "brier": 0.08032581210136414, "cal_sft": 0.0856155976653099, "pair": 0.0, "pairs": 0.0}
+
+{"step": 900, "val": {"acc": 0.8539, "nll": 0.38, "ece": 0.0163, "brier": 0.1873, "n": 2992, "acc_se2": 0.0129, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.6, "Team-ACE/ToolACE": 0.8994, "financial/routing_triage/candidate_selection/route": 0.7333, "nvidia/When2Call": 0.976, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 0.9865, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9683, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 0.3333, "synthetic/claude-seeds/choice": 0.7857, "apigen_xlam": 0.9975, "glaive": 0.9949, "technical/document_record_classification/candidate_selection/patent_section": 0.6667, "openai/prm800k": 0.5417, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.1739, "dreamerdeo/finqa": 0.5385, "tasksource/folio": 0.7, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 1.0, "web/retrieval_verification/binary_classification/relevance": 0.7857, "synthetic/claude-seeds/noul": 0.9, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 1.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.6667, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.3333, "mteb/banking77": 0.8462, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 1.0, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.0, "clinc/clinc_oos": 0.9615, "dgslibisey/MuSiQue": 0.6, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.3095, "legal/document_workflows/binary_classification/workflow_decision": 0.8148, "Tobi-Bueck/customer-support-tickets": 0.5312, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.6765, "hermes": 0.931, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6778, "DenisPeskoff/2020_acl_diplomacy": 0.6667, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8077, "Lichess/chess-puzzles": 0.3182, "RZ412/PokerBench": 0.6087, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9643, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.8, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8222, "agent_control/verification/candidate_selection/runtime-outcome-verification": 0.3333, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.2667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.6667, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.6667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.7143, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.6538, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.7647, "robotics/action_selection/candidate_selection/drone-tactical-action": 1.0, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 1.0, "finance/action_selection/candidate_selection/trading-action-selection": 0.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 1.0, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.4444, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 1.0, "games/action_selection/candidate_selection/platformer-control-selection": 0.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 0.5, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0007, "brier": 0.0, "ece": 0.0007}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.6, "acc_se2": 0.2191, "acc_lo": 0.3809, "acc_hi": 0.8191, "nll": 1.1537, "brier": 0.6177, "ece": 0.3725}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.8994, "acc_se2": 0.045, "acc_lo": 0.8545, "acc_hi": 0.9444, "nll": 0.3567, "brier": 0.1497, "ece": 0.051}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.7333, "acc_se2": 0.2284, "acc_lo": 0.505, "acc_hi": 0.9617, "nll": 0.7674, "brier": 0.2978, "ece": 0.1937}, "nvidia/When2Call": {"n": 208, "acc": 0.976, "acc_se2": 0.0212, "acc_lo": 0.9547, "acc_hi": 0.9972, "nll": 0.0839, "brier": 0.0428, "ece": 0.0137}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 0.9865, "acc_se2": 0.019, "acc_lo": 0.9675, "acc_hi": 1.0, "nll": 0.0454, "brier": 0.0229, "ece": 0.0099}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9683, "acc_se2": 0.0442, "acc_lo": 0.9241, "acc_hi": 1.0, "nll": 0.0763, "brier": 0.0462, "ece": 0.0207}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 0.3333, "acc_se2": 0.3849, "acc_lo": 0.0, "acc_hi": 0.7182, "nll": 0.7031, "brier": 0.51, "ece": 0.5007}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.7857, "acc_se2": 0.0981, "acc_lo": 0.6876, "acc_hi": 0.8838, "nll": 0.6843, "brier": 0.2739, "ece": 0.1157}, "apigen_xlam": {"n": 393, "acc": 0.9975, "acc_se2": 0.0051, "acc_lo": 0.9924, "acc_hi": 1.0, "nll": 0.0151, "brier": 0.0055, "ece": 0.0008}, "glaive": {"n": 197, "acc": 0.9949, "acc_se2": 0.0101, "acc_lo": 0.9848, "acc_hi": 1.0, "nll": 0.0073, "brier": 0.0045, "ece": 0.0018}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.6667, "acc_se2": 0.1721, "acc_lo": 0.4945, "acc_hi": 0.8388, "nll": 0.9269, "brier": 0.4417, "ece": 0.1668}, "openai/prm800k": {"n": 24, "acc": 0.5417, "acc_se2": 0.2034, "acc_lo": 0.3383, "acc_hi": 0.7451, "nll": 0.9592, "brier": 0.5797, "ece": 0.2027}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.0822, "brier": 0.0589, "ece": 0.033}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.1739, "acc_se2": 0.1581, "acc_lo": 0.0158, "acc_hi": 0.332, "nll": 1.9501, "brier": 0.8542, "ece": 0.224}, "dreamerdeo/finqa": {"n": 26, "acc": 0.5385, "acc_se2": 0.1955, "acc_lo": 0.3429, "acc_hi": 0.734, "nll": 0.9792, "brier": 0.5696, "ece": 0.4397}, "tasksource/folio": {"n": 10, "acc": 0.7, "acc_se2": 0.2898, "acc_lo": 0.4102, "acc_hi": 0.9898, "nll": 1.0512, "brier": 0.5315, "ece": 0.4309}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0036, "brier": 0.0003, "ece": 0.0035}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.0927, "brier": 0.0506, "ece": 0.0208}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1026, "brier": 0.0289, "ece": 0.0932}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.7857, "acc_se2": 0.1266, "acc_lo": 0.6591, "acc_hi": 0.9123, "nll": 0.6179, "brier": 0.348, "ece": 0.1624}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.9, "acc_se2": 0.0849, "acc_lo": 0.8151, "acc_hi": 0.9849, "nll": 0.2427, "brier": 0.1612, "ece": 0.0878}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.1423, "brier": 0.4999, "ece": 0.6809}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.064, "brier": 0.0425, "ece": 0.0306}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.6667, "acc_se2": 0.2222, "acc_lo": 0.4444, "acc_hi": 0.8889, "nll": 0.8117, "brier": 0.4355, "ece": 0.2394}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.3333, "acc_se2": 0.1925, "acc_lo": 0.1409, "acc_hi": 0.5258, "nll": 1.1111, "brier": 0.6751, "ece": 0.3687}, "mteb/banking77": {"n": 39, "acc": 0.8462, "acc_se2": 0.1155, "acc_lo": 0.7306, "acc_hi": 0.9617, "nll": 0.392, "brier": 0.2066, "ece": 0.1116}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0018, "brier": 0.0001, "ece": 0.0018}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0006, "brier": 0.0001, "ece": 0.0006}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0406, "brier": 0.0056, "ece": 0.0392}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.024, "brier": 0.0124, "ece": 0.0196}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3384, "brier": 0.095, "ece": 0.2871}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 2.2288, "brier": 0.9112, "ece": 0.2269}, "clinc/clinc_oos": {"n": 52, "acc": 0.9615, "acc_se2": 0.0533, "acc_lo": 0.9082, "acc_hi": 1.0, "nll": 0.2519, "brier": 0.064, "ece": 0.0323}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.6, "acc_se2": 0.1789, "acc_lo": 0.4211, "acc_hi": 0.7789, "nll": 0.6417, "brier": 0.4202, "ece": 0.2738}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.5919, "brier": 0.1496, "ece": 0.0947}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.3095, "acc_se2": 0.1009, "acc_lo": 0.2086, "acc_hi": 0.4104, "nll": 1.7084, "brier": 0.7859, "ece": 0.1276}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.8148, "acc_se2": 0.1495, "acc_lo": 0.6653, "acc_hi": 0.9643, "nll": 0.6737, "brier": 0.347, "ece": 0.1907}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.5312, "acc_se2": 0.1248, "acc_lo": 0.4065, "acc_hi": 0.656, "nll": 1.2756, "brier": 0.6187, "ece": 0.1797}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1208, "brier": 0.0201, "ece": 0.1138}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.6765, "acc_se2": 0.1605, "acc_lo": 0.516, "acc_hi": 0.8369, "nll": 0.8168, "brier": 0.4593, "ece": 0.2738}, "hermes": {"n": 29, "acc": 0.931, "acc_se2": 0.0941, "acc_lo": 0.8369, "acc_hi": 1.0, "nll": 0.2372, "brier": 0.1383, "ece": 0.1029}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6778, "acc_se2": 0.0985, "acc_lo": 0.5793, "acc_hi": 0.7763, "nll": 0.5844, "brier": 0.401, "ece": 0.1555}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.6667, "acc_se2": 0.2222, "acc_lo": 0.4444, "acc_hi": 0.8889, "nll": 0.6499, "brier": 0.4583, "ece": 0.4236}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8077, "acc_se2": 0.1093, "acc_lo": 0.6984, "acc_hi": 0.917, "nll": 0.4149, "brier": 0.2139, "ece": 0.0758}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.3182, "acc_se2": 0.1404, "acc_lo": 0.1777, "acc_hi": 0.4586, "nll": 1.8932, "brier": 0.774, "ece": 0.1866}, "RZ412/PokerBench": {"n": 23, "acc": 0.6087, "acc_se2": 0.2035, "acc_lo": 0.4052, "acc_hi": 0.8122, "nll": 1.1092, "brier": 0.5655, "ece": 0.3091}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9643, "acc_se2": 0.0405, "acc_lo": 0.9238, "acc_hi": 1.0, "nll": 0.1453, "brier": 0.0854, "ece": 0.0614}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.8, "acc_se2": 0.253, "acc_lo": 0.547, "acc_hi": 1.0, "nll": 0.37, "brier": 0.257, "ece": 0.2233}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8222, "acc_se2": 0.114, "acc_lo": 0.7082, "acc_hi": 0.9362, "nll": 0.4958, "brier": 0.2158, "ece": 0.0927}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 0.3333, "acc_se2": 0.5443, "acc_lo": 0.0, "acc_hi": 0.8777, "nll": 0.6793, "brier": 0.4617, "ece": 0.4517}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.2667, "acc_se2": 0.2284, "acc_lo": 0.0383, "acc_hi": 0.495, "nll": 1.5138, "brier": 0.8198, "ece": 0.4801}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0179, "brier": 0.0004, "ece": 0.0177}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.6667, "acc_se2": 0.2722, "acc_lo": 0.3945, "acc_hi": 0.9388, "nll": 0.6221, "brier": 0.3691, "ece": 0.2951}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0012, "brier": 0.0, "ece": 0.0012}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.6667, "acc_se2": 0.2434, "acc_lo": 0.4232, "acc_hi": 0.9101, "nll": 0.6691, "brier": 0.356, "ece": 0.2753}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.7143, "acc_se2": 0.3415, "acc_lo": 0.3728, "acc_hi": 1.0, "nll": 0.9045, "brier": 0.467, "ece": 0.28}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2359, "brier": 0.1562, "ece": 0.1769}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.6538, "acc_se2": 0.1866, "acc_lo": 0.4672, "acc_hi": 0.8404, "nll": 0.7463, "brier": 0.5031, "ece": 0.3479}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.7647, "acc_se2": 0.1455, "acc_lo": 0.6192, "acc_hi": 0.9102, "nll": 0.5343, "brier": 0.2666, "ece": 0.1544}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2001, "brier": 0.0722, "ece": 0.1648}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 3.9148, "brier": 1.1304, "ece": 0.3462}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0005, "brier": 0.0, "ece": 0.0005}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0024, "brier": 0.0, "ece": 0.0024}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 2.98, "brier": 0.7314, "ece": 0.338}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.002, "brier": 0.0, "ece": 0.002}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.7104, "brier": 0.6192, "ece": 0.3258}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4094, "brier": 0.1723, "ece": 0.3359}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 0.8882, "brier": 0.6898, "ece": 0.5859}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0433, "brier": 0.007, "ece": 0.0407}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4713, "brier": 0.2557, "ece": 0.3478}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 6.7754, "brier": 1.9554, "ece": 0.9785}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0022, "brier": 0.0, "ece": 0.0022}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.158, "brier": 0.0712, "ece": 0.1357}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.4444, "acc_se2": 0.3313, "acc_lo": 0.1132, "acc_hi": 0.7757, "nll": 1.2405, "brier": 0.6637, "ece": 0.4329}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2747, "brier": 0.1462, "ece": 0.2237}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 1.1585, "brier": 0.6412, "ece": 0.344}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 6.6953, "brier": 1.1583, "ece": 0.7667}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.9908, "brier": 0.522, "ece": 0.3303}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 5.0855, "brier": 0.9817, "ece": 0.4907}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4145, "brier": 0.1832, "ece": 0.3394}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0000900", "step": 900, "min": 359.1}
+
+{"step": 900, "sec": 21421, "ce": 0.05844013765454292, "ce_only": 0.04458601027727127, "brier": 0.02103010006248951, "cal_sft": 0.03339077904820442, "pair": 0.0, "pairs": 0.0}
+
+{"step": 910, "sec": 21641, "ce": 0.3866703510284424, "ce_only": 0.2877049148082733, "brier": 0.18143099546432495, "cal_sft": 0.08249932527542114, "pair": 0.0, "pairs": 1.0}
+
+{"step": 920, "sec": 21810, "ce": 0.12322084605693817, "ce_only": 0.09755171835422516, "brier": 0.043343331664800644, "cal_sft": 0.03997456282377243, "pair": 0.0, "pairs": 0.5}
+
+{"step": 930, "sec": 21969, "ce": 0.22536753118038177, "ce_only": 0.16869798302650452, "brier": 0.09972236305475235, "cal_sft": 0.06808358430862427, "pair": 0.0, "pairs": 1.0}
+
+{"step": 940, "sec": 22162, "ce": 0.5199467539787292, "ce_only": 0.4547448754310608, "brier": 0.11412719637155533, "cal_sft": 0.08138290792703629, "pair": 0.0, "pairs": 0.0}
+
+{"step": 950, "sec": 22347, "ce": 0.7029426097869873, "ce_only": 0.5699403285980225, "brier": 0.24745136499404907, "cal_sft": 0.09276602417230606, "pair": 0.0, "pairs": 0.0}
+
+{"step": 960, "sec": 22524, "ce": 0.5278517007827759, "ce_only": 0.40869516134262085, "brier": 0.21087440848350525, "cal_sft": 0.13719329237937927, "pair": 0.0, "pairs": 1.0}
+
+{"step": 970, "sec": 22738, "ce": 0.4469603896141052, "ce_only": 0.3469356298446655, "brier": 0.16972294449806213, "cal_sft": 0.15163257718086243, "pair": 0.0, "pairs": 0.5}
+
+{"step": 980, "sec": 22938, "ce": 0.2772848308086395, "ce_only": 0.2241370975971222, "brier": 0.09619013965129852, "cal_sft": 0.05052648484706879, "pair": 0.0, "pairs": 0.5}
+
+{"step": 990, "sec": 23134, "ce": 0.35088738799095154, "ce_only": 0.2793343961238861, "brier": 0.13387010991573334, "cal_sft": 0.04617932438850403, "pair": 0.0, "pairs": 0.5}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001000", "step": 1000, "min": 389.9}
+
+{"step": 1000, "sec": 23289, "ce": 0.6863881349563599, "ce_only": 0.5367898344993591, "brier": 0.2613883316516876, "cal_sft": 0.18904098868370056, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1010, "sec": 23443, "ce": 0.6807774305343628, "ce_only": 0.5133971571922302, "brier": 0.30047905445098877, "cal_sft": 0.1714068055152893, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1020, "sec": 23685, "ce": 0.3102630376815796, "ce_only": 0.2345517873764038, "brier": 0.1351912021636963, "cal_sft": 0.0811566486954689, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1030, "sec": 23857, "ce": 0.46789219975471497, "ce_only": 0.37943604588508606, "brier": 0.1598198115825653, "cal_sft": 0.0854625329375267, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1040, "sec": 24057, "ce": 0.6175539493560791, "ce_only": 0.46312764286994934, "brier": 0.2818780541419983, "cal_sft": 0.1348731964826584, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1050, "sec": 24226, "ce": 0.033271268010139465, "ce_only": 0.023247774690389633, "brier": 0.016873208805918694, "cal_sft": 0.01586887612938881, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1060, "sec": 24416, "ce": 0.06841130554676056, "ce_only": 0.04755893722176552, "brier": 0.03562701866030693, "cal_sft": 0.030388612300157547, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1070, "sec": 24618, "ce": 0.22371599078178406, "ce_only": 0.1684979796409607, "brier": 0.09978263080120087, "cal_sft": 0.05326703563332558, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1080, "sec": 24807, "ce": 0.38101229071617126, "ce_only": 0.29199886322021484, "brier": 0.15454179048538208, "cal_sft": 0.11742523312568665, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1090, "sec": 24997, "ce": 0.13543935120105743, "ce_only": 0.09833291918039322, "brier": 0.0660335123538971, "cal_sft": 0.04089658707380295, "pair": 0.0, "pairs": 0.5}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001100", "step": 1100, "min": 421.6}
+
+{"step": 1100, "sec": 25190, "ce": 0.25377747416496277, "ce_only": 0.18781062960624695, "brier": 0.11233115941286087, "cal_sft": 0.09801246225833893, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1110, "sec": 25399, "ce": 0.5092054009437561, "ce_only": 0.39666667580604553, "brier": 0.21269463002681732, "cal_sft": 0.0619143471121788, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1120, "sec": 25600, "ce": 0.42294347286224365, "ce_only": 0.3305135667324066, "brier": 0.17036917805671692, "cal_sft": 0.07245314121246338, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1130, "sec": 25722, "ce": 0.1864161193370819, "ce_only": 0.13754141330718994, "brier": 0.08260676264762878, "cal_sft": 0.0757131576538086, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1140, "sec": 25963, "ce": 0.16451796889305115, "ce_only": 0.12554024159908295, "brier": 0.058056749403476715, "cal_sft": 0.09949351847171783, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1150, "sec": 26121, "ce": 0.8086971044540405, "ce_only": 0.6498451232910156, "brier": 0.2908981442451477, "cal_sft": 0.13402868807315826, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1160, "sec": 26270, "ce": 0.2437501847743988, "ce_only": 0.1874658316373825, "brier": 0.0923769623041153, "cal_sft": 0.10095866024494171, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1170, "sec": 26465, "ce": 0.56117844581604, "ce_only": 0.4365272521972656, "brier": 0.23192201554775238, "cal_sft": 0.08690149337053299, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1180, "sec": 26628, "ce": 0.5086047649383545, "ce_only": 0.39558446407318115, "brier": 0.2023991048336029, "cal_sft": 0.11820696294307709, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1190, "sec": 26832, "ce": 0.4336719810962677, "ce_only": 0.3373832404613495, "brier": 0.17424210906028748, "cal_sft": 0.09167681634426117, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1200, "val": {"acc": 0.8573, "nll": 0.3698, "ece": 0.0163, "brier": 0.1827, "n": 2992, "acc_se2": 0.0128, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.5, "Team-ACE/ToolACE": 0.905, "financial/routing_triage/candidate_selection/route": 0.8, "nvidia/When2Call": 0.976, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 1.0, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9683, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 1.0, "synthetic/claude-seeds/choice": 0.7714, "apigen_xlam": 0.9975, "glaive": 1.0, "technical/document_record_classification/candidate_selection/patent_section": 0.7, "openai/prm800k": 0.5833, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.1739, "dreamerdeo/finqa": 0.5385, "tasksource/folio": 0.7, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 0.8889, "web/retrieval_verification/binary_classification/relevance": 0.8095, "synthetic/claude-seeds/noul": 0.9, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 1.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.8333, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.1667, "mteb/banking77": 0.8462, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 1.0, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.0, "clinc/clinc_oos": 0.9615, "dgslibisey/MuSiQue": 0.5667, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.2738, "legal/document_workflows/binary_classification/workflow_decision": 0.7407, "Tobi-Bueck/customer-support-tickets": 0.4844, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.7647, "hermes": 0.931, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6889, "DenisPeskoff/2020_acl_diplomacy": 0.7778, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8077, "Lichess/chess-puzzles": 0.3636, "RZ412/PokerBench": 0.6522, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9524, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.8, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8889, "agent_control/verification/candidate_selection/runtime-outcome-verification": 0.6667, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.1333, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.9167, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.5333, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.8571, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.5769, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.7941, "robotics/action_selection/candidate_selection/drone-tactical-action": 1.0, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 0.0, "finance/action_selection/candidate_selection/trading-action-selection": 1.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 0.5, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.7778, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 0.8333, "games/action_selection/candidate_selection/platformer-control-selection": 1.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 0.5, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0062, "brier": 0.0003, "ece": 0.0062}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.5, "acc_se2": 0.2236, "acc_lo": 0.2764, "acc_hi": 0.7236, "nll": 1.3953, "brier": 0.7574, "ece": 0.4113}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.905, "acc_se2": 0.0438, "acc_lo": 0.8612, "acc_hi": 0.9489, "nll": 0.3713, "brier": 0.1617, "ece": 0.0672}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.8, "acc_se2": 0.2066, "acc_lo": 0.5934, "acc_hi": 1.0, "nll": 0.6317, "brier": 0.2701, "ece": 0.1945}, "nvidia/When2Call": {"n": 208, "acc": 0.976, "acc_se2": 0.0212, "acc_lo": 0.9547, "acc_hi": 0.9972, "nll": 0.0652, "brier": 0.036, "ece": 0.0091}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0251, "brier": 0.0096, "ece": 0.0212}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9683, "acc_se2": 0.0442, "acc_lo": 0.9241, "acc_hi": 1.0, "nll": 0.1084, "brier": 0.0456, "ece": 0.0262}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5642, "brier": 0.3734, "ece": 0.4288}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.7714, "acc_se2": 0.1004, "acc_lo": 0.6711, "acc_hi": 0.8718, "nll": 0.6773, "brier": 0.296, "ece": 0.0785}, "apigen_xlam": {"n": 393, "acc": 0.9975, "acc_se2": 0.0051, "acc_lo": 0.9924, "acc_hi": 1.0, "nll": 0.0135, "brier": 0.0052, "ece": 0.0017}, "glaive": {"n": 197, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0055, "brier": 0.0023, "ece": 0.0046}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.7, "acc_se2": 0.1673, "acc_lo": 0.5327, "acc_hi": 0.8673, "nll": 0.8554, "brier": 0.4062, "ece": 0.2432}, "openai/prm800k": {"n": 24, "acc": 0.5833, "acc_se2": 0.2013, "acc_lo": 0.3821, "acc_hi": 0.7846, "nll": 0.8942, "brier": 0.5355, "ece": 0.3084}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.0513, "brier": 0.0416, "ece": 0.0279}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.1739, "acc_se2": 0.1581, "acc_lo": 0.0158, "acc_hi": 0.332, "nll": 1.9483, "brier": 0.8517, "ece": 0.2649}, "dreamerdeo/finqa": {"n": 26, "acc": 0.5385, "acc_se2": 0.1955, "acc_lo": 0.3429, "acc_hi": 0.734, "nll": 0.9702, "brier": 0.545, "ece": 0.252}, "tasksource/folio": {"n": 10, "acc": 0.7, "acc_se2": 0.2898, "acc_lo": 0.4102, "acc_hi": 0.9898, "nll": 0.9812, "brier": 0.5619, "ece": 0.5001}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0077, "brier": 0.0011, "ece": 0.0072}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.0974, "brier": 0.0508, "ece": 0.0219}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 0.8889, "acc_se2": 0.2095, "acc_lo": 0.6794, "acc_hi": 1.0, "nll": 0.3055, "brier": 0.1648, "ece": 0.2169}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.8095, "acc_se2": 0.1212, "acc_lo": 0.6883, "acc_hi": 0.9307, "nll": 0.4804, "brier": 0.3114, "ece": 0.185}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.9, "acc_se2": 0.0849, "acc_lo": 0.8151, "acc_hi": 0.9849, "nll": 0.1674, "brier": 0.1104, "ece": 0.0516}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 1.0981, "brier": 0.4869, "ece": 0.6665}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.0587, "brier": 0.0339, "ece": 0.0316}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.8333, "acc_se2": 0.1757, "acc_lo": 0.6577, "acc_hi": 1.0, "nll": 0.5829, "brier": 0.2869, "ece": 0.2551}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.1667, "acc_se2": 0.1521, "acc_lo": 0.0145, "acc_hi": 0.3188, "nll": 1.1463, "brier": 0.6997, "ece": 0.3287}, "mteb/banking77": {"n": 39, "acc": 0.8462, "acc_se2": 0.1155, "acc_lo": 0.7306, "acc_hi": 0.9617, "nll": 0.4319, "brier": 0.229, "ece": 0.1486}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0039, "brier": 0.0003, "ece": 0.0039}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0014, "brier": 0.0001, "ece": 0.0014}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2352, "brier": 0.0932, "ece": 0.2072}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0169, "brier": 0.0018, "ece": 0.0164}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4692, "brier": 0.1636, "ece": 0.3745}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 2.4557, "brier": 0.9345, "ece": 0.2231}, "clinc/clinc_oos": {"n": 52, "acc": 0.9615, "acc_se2": 0.0533, "acc_lo": 0.9082, "acc_hi": 1.0, "nll": 0.2781, "brier": 0.08, "ece": 0.0563}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.5667, "acc_se2": 0.1809, "acc_lo": 0.3857, "acc_hi": 0.7476, "nll": 0.5909, "brier": 0.4142, "ece": 0.2646}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.5425, "brier": 0.1357, "ece": 0.0964}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.2738, "acc_se2": 0.0973, "acc_lo": 0.1765, "acc_hi": 0.3711, "nll": 1.7597, "brier": 0.8062, "ece": 0.1145}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.7407, "acc_se2": 0.1687, "acc_lo": 0.5721, "acc_hi": 0.9094, "nll": 0.7023, "brier": 0.3499, "ece": 0.227}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.4844, "acc_se2": 0.1249, "acc_lo": 0.3594, "acc_hi": 0.6093, "nll": 1.2414, "brier": 0.6143, "ece": 0.1347}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1296, "brier": 0.0196, "ece": 0.1216}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.7647, "acc_se2": 0.1455, "acc_lo": 0.6192, "acc_hi": 0.9102, "nll": 0.6825, "brier": 0.362, "ece": 0.2142}, "hermes": {"n": 29, "acc": 0.931, "acc_se2": 0.0941, "acc_lo": 0.8369, "acc_hi": 1.0, "nll": 0.1453, "brier": 0.0891, "ece": 0.0805}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6889, "acc_se2": 0.0976, "acc_lo": 0.5913, "acc_hi": 0.7865, "nll": 0.5724, "brier": 0.3894, "ece": 0.1684}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.7778, "acc_se2": 0.196, "acc_lo": 0.5818, "acc_hi": 0.9738, "nll": 0.638, "brier": 0.4459, "ece": 0.4193}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8077, "acc_se2": 0.1093, "acc_lo": 0.6984, "acc_hi": 0.917, "nll": 0.447, "brier": 0.2313, "ece": 0.0665}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.3636, "acc_se2": 0.145, "acc_lo": 0.2186, "acc_hi": 0.5087, "nll": 1.9598, "brier": 0.8054, "ece": 0.2325}, "RZ412/PokerBench": {"n": 23, "acc": 0.6522, "acc_se2": 0.1986, "acc_lo": 0.4536, "acc_hi": 0.8508, "nll": 0.8864, "brier": 0.4822, "ece": 0.341}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9524, "acc_se2": 0.0465, "acc_lo": 0.9059, "acc_hi": 0.9989, "nll": 0.2404, "brier": 0.0802, "ece": 0.0469}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.8, "acc_se2": 0.253, "acc_lo": 0.547, "acc_hi": 1.0, "nll": 0.4423, "brier": 0.2746, "ece": 0.3419}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8889, "acc_se2": 0.0937, "acc_lo": 0.7952, "acc_hi": 0.9826, "nll": 0.4186, "brier": 0.1825, "ece": 0.1103}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 0.6667, "acc_se2": 0.5443, "acc_lo": 0.1223, "acc_hi": 1.0, "nll": 0.8626, "brier": 0.5217, "ece": 0.519}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.1333, "acc_se2": 0.1755, "acc_lo": 0.0, "acc_hi": 0.3089, "nll": 1.3869, "brier": 0.7586, "ece": 0.3839}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0331, "brier": 0.0015, "ece": 0.0326}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.9167, "acc_se2": 0.1596, "acc_lo": 0.7571, "acc_hi": 1.0, "nll": 0.5225, "brier": 0.2976, "ece": 0.3671}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0121, "brier": 0.0005, "ece": 0.012}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.5333, "acc_se2": 0.2576, "acc_lo": 0.2757, "acc_hi": 0.791, "nll": 0.9365, "brier": 0.5551, "ece": 0.4506}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.8571, "acc_se2": 0.2645, "acc_lo": 0.5926, "acc_hi": 1.0, "nll": 0.41, "brier": 0.2452, "ece": 0.2988}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.139, "brier": 0.0535, "ece": 0.1227}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.5769, "acc_se2": 0.1938, "acc_lo": 0.3831, "acc_hi": 0.7707, "nll": 0.7389, "brier": 0.4987, "ece": 0.2041}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.7941, "acc_se2": 0.1387, "acc_lo": 0.6554, "acc_hi": 0.9328, "nll": 0.4867, "brier": 0.2562, "ece": 0.1065}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3623, "brier": 0.1543, "ece": 0.2612}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 3.6036, "brier": 1.0977, "ece": 0.332}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0049, "brier": 0.0, "ece": 0.0049}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0154, "brier": 0.001, "ece": 0.0151}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 2.2322, "brier": 0.7777, "ece": 0.4183}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0123, "brier": 0.0009, "ece": 0.012}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.5659, "brier": 0.6599, "ece": 0.4409}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 0.9789, "brier": 0.6238, "ece": 0.4521}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5973, "brier": 0.3666, "ece": 0.4497}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.095, "brier": 0.0282, "ece": 0.083}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.6212, "brier": 0.3432, "ece": 0.3608}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 4.7615, "brier": 1.8375, "ece": 0.9233}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1076, "brier": 0.023, "ece": 0.1013}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.404, "brier": 0.2817, "ece": 0.2551}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.7778, "acc_se2": 0.2772, "acc_lo": 0.5006, "acc_hi": 1.0, "nll": 0.6122, "brier": 0.3581, "ece": 0.3909}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 0.8333, "acc_se2": 0.3043, "acc_lo": 0.529, "acc_hi": 1.0, "nll": 0.4234, "brier": 0.2506, "ece": 0.3346}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.9795, "brier": 0.506, "ece": 0.6245}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 6.3194, "brier": 1.0775, "ece": 0.6873}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 0.966, "brier": 0.532, "ece": 0.3494}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 3.9988, "brier": 0.9185, "ece": 0.4558}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2988, "brier": 0.1041, "ece": 0.2583}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001200", "step": 1200, "min": 472.3}
+
+{"step": 1200, "sec": 28226, "ce": 0.4590604305267334, "ce_only": 0.3553255498409271, "brier": 0.19231727719306946, "cal_sft": 0.0757627859711647, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1210, "sec": 28364, "ce": 0.29796603322029114, "ce_only": 0.22377178072929382, "brier": 0.12987108528614044, "cal_sft": 0.09258698672056198, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1220, "sec": 28547, "ce": 0.19609466195106506, "ce_only": 0.14725324511528015, "brier": 0.08462436497211456, "cal_sft": 0.06529214978218079, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1230, "sec": 28713, "ce": 0.3669009208679199, "ce_only": 0.28431472182273865, "brier": 0.15097740292549133, "cal_sft": 0.07097505033016205, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1240, "sec": 28926, "ce": 0.2434217631816864, "ce_only": 0.19863532483577728, "brier": 0.07931482791900635, "cal_sft": 0.05129024758934975, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1250, "sec": 29087, "ce": 0.16885843873023987, "ce_only": 0.13025805354118347, "brier": 0.0677482858300209, "cal_sft": 0.047262415289878845, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1260, "sec": 29282, "ce": 0.23649388551712036, "ce_only": 0.17851850390434265, "brier": 0.10587351024150848, "cal_sft": 0.05038643628358841, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1270, "sec": 29458, "ce": 0.08163891732692719, "ce_only": 0.056124813854694366, "brier": 0.04359516501426697, "cal_sft": 0.03716519474983215, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1280, "sec": 29632, "ce": 0.07148995250463486, "ce_only": 0.05491594597697258, "brier": 0.02868632785975933, "cal_sft": 0.022308427840471268, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1290, "sec": 29849, "ce": 0.5309811234474182, "ce_only": 0.4098595976829529, "brier": 0.22496162354946136, "cal_sft": 0.08640695363283157, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001300", "step": 1300, "min": 502.1}
+
+{"step": 1300, "sec": 30022, "ce": 0.5755873322486877, "ce_only": 0.47376900911331177, "brier": 0.18432793021202087, "cal_sft": 0.09654340147972107, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1310, "sec": 30243, "ce": 0.18188413977622986, "ce_only": 0.14635048806667328, "brier": 0.06585152447223663, "cal_sft": 0.026078738272190094, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1320, "sec": 30422, "ce": 0.11002147942781448, "ce_only": 0.08290696889162064, "brier": 0.04928489774465561, "cal_sft": 0.024720661342144012, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1330, "sec": 30598, "ce": 0.2906973958015442, "ce_only": 0.22455014288425446, "brier": 0.11700695753097534, "cal_sft": 0.07643768191337585, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1340, "sec": 30782, "ce": 0.41658204793930054, "ce_only": 0.3161594867706299, "brier": 0.17938509583473206, "cal_sft": 0.10730054974555969, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1350, "sec": 30948, "ce": 0.3869813084602356, "ce_only": 0.31233930587768555, "brier": 0.1332043707370758, "cal_sft": 0.08039821684360504, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1360, "sec": 31114, "ce": 0.20609772205352783, "ce_only": 0.15180128812789917, "brier": 0.09147921204566956, "cal_sft": 0.08556844294071198, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1370, "sec": 31288, "ce": 0.8104404211044312, "ce_only": 0.6573799252510071, "brier": 0.2930537164211273, "cal_sft": 0.06533597409725189, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1380, "sec": 31501, "ce": 0.43739625811576843, "ce_only": 0.37109827995300293, "brier": 0.11519400775432587, "cal_sft": 0.08700984716415405, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1390, "sec": 31695, "ce": 0.39884406328201294, "ce_only": 0.30658283829689026, "brier": 0.17121395468711853, "cal_sft": 0.06654216349124908, "pair": 0.0, "pairs": 0.0}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001400", "step": 1400, "min": 533.3}
+
+{"step": 1400, "sec": 31876, "ce": 0.17343369126319885, "ce_only": 0.1299203336238861, "brier": 0.07337522506713867, "cal_sft": 0.06825743615627289, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1410, "sec": 32065, "ce": 0.08828189224004745, "ce_only": 0.06977801024913788, "brier": 0.025258352980017662, "cal_sft": 0.0587470643222332, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1420, "sec": 32241, "ce": 0.38496339321136475, "ce_only": 0.29028594493865967, "brier": 0.1729191392660141, "cal_sft": 0.08217877149581909, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1430, "sec": 32422, "ce": 0.5202432870864868, "ce_only": 0.4194834232330322, "brier": 0.18420131504535675, "cal_sft": 0.0865916907787323, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1440, "sec": 32602, "ce": 0.6173772215843201, "ce_only": 0.5187458395957947, "brier": 0.1806793212890625, "cal_sft": 0.08291728049516678, "pair": 0.0, "pairs": 0.5}
+
+{"step": 1450, "sec": 32784, "ce": 0.0004240169655531645, "ce_only": 0.00038468188722617924, "brier": 1.852763148235681e-06, "cal_sft": 0.00038408712134696543, "pair": 0.0, "pairs": 1.0}
+
+{"step": 1460, "sec": 32975, "ce": 0.2871704399585724, "ce_only": 0.22001685202121735, "brier": 0.11615966260433197, "cal_sft": 0.09073742479085922, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1470, "sec": 33191, "ce": 0.5268553495407104, "ce_only": 0.4221703112125397, "brier": 0.19067925214767456, "cal_sft": 0.09345424175262451, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1480, "sec": 33360, "ce": 0.16709208488464355, "ce_only": 0.11841505765914917, "brier": 0.08790675550699234, "cal_sft": 0.047236599028110504, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1490, "sec": 33514, "ce": 0.749423086643219, "ce_only": 0.5749447345733643, "brier": 0.3314255177974701, "cal_sft": 0.0876559168100357, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1500, "val": {"acc": 0.8539, "nll": 0.3823, "ece": 0.0308, "brier": 0.1834, "n": 2992, "acc_se2": 0.0129, "per_source": {"online_safety/guardrails_moderation/binary_classification/contains_threat": 1.0, "synthetic/claude-seeds/score": 0.55, "Team-ACE/ToolACE": 0.9218, "financial/routing_triage/candidate_selection/route": 0.8, "nvidia/When2Call": 0.976, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": 1.0, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": 0.9683, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": 0.1667, "synthetic/claude-seeds/choice": 0.7286, "apigen_xlam": 0.9949, "glaive": 0.9949, "technical/document_record_classification/candidate_selection/patent_section": 0.6667, "openai/prm800k": 0.5, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": 0.963, "nvidia/HelpSteer3": 0.2174, "dreamerdeo/finqa": 0.6154, "tasksource/folio": 0.7, "public_sector/entity_alignment/candidate_selection/canonical_entity": 1.0, "apigen_distilabel": 0.9737, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": 1.0, "web/retrieval_verification/binary_classification/relevance": 0.7857, "synthetic/claude-seeds/noul": 0.92, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": 1.0, "privacy/bounded_extraction/candidate_selection/bounded_value": 0.9688, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": 0.6667, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": 0.1667, "mteb/banking77": 0.8205, "toolace": 1.0, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": 1.0, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": 1.0, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": 1.0, "databases/record_classification/candidate_selection/database-row-classification": 0.6667, "clinc/clinc_oos": 0.9615, "dgslibisey/MuSiQue": 0.6, "general_assistant/routing_triage/candidate_selection/route": 0.9231, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": 0.25, "legal/document_workflows/binary_classification/workflow_decision": 0.8148, "Tobi-Bueck/customer-support-tickets": 0.5312, "games/action_selection/candidate_selection/game-goal-selection": 1.0, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": 0.7059, "hermes": 0.9655, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": 0.6778, "DenisPeskoff/2020_acl_diplomacy": 0.7222, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": 0.8077, "Lichess/chess-puzzles": 0.3864, "RZ412/PokerBench": 0.5652, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": 0.9643, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": 0.8, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": 0.8667, "agent_control/verification/candidate_selection/runtime-outcome-verification": 1.0, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": 0.2, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": 0.8333, "agent_control/safety_gating/binary_classification/tool-safety-gate": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": 0.4, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": 0.8571, "code_search/semantic_filtering/binary_classification/semantic-line-match": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": 0.6154, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": 0.6471, "robotics/action_selection/candidate_selection/drone-tactical-action": 1.0, "robotics/action_selection/candidate_selection/robot-skill-selection": 0.0, "coding_agents/context_management/binary_classification/agent-call-retention": 1.0, "coding_agents/context_management/binary_classification/agent-result-retention": 1.0, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": 0.5, "web_content/content_moderation/binary_classification/dom-ad-detection": 1.0, "agent_control/routing/candidate_selection/tool-call-routing": 0.5, "logic/reasoning/candidate_selection/folio-logical-inference": 0.0, "finance/action_selection/candidate_selection/trading-action-selection": 1.0, "search/routing/candidate_selection/search-plan-routing": 1.0, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": 1.0, "browser_automation/action_selection/candidate_selection/browser-action-selection": 0.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": 1.0, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": 1.0, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": 0.6667, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": 1.0, "games/action_selection/candidate_selection/platformer-control-selection": 1.0, "agent_control/routing/candidate_selection/agent-skill-ranking": 0.5, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": 0.5, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": 0.5, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": 1.0}, "sources": {"online_safety/guardrails_moderation/binary_classification/contains_threat": {"n": 17, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0004, "brier": 0.0, "ece": 0.0004}, "synthetic/claude-seeds/score": {"n": 20, "acc": 0.55, "acc_se2": 0.2225, "acc_lo": 0.3275, "acc_hi": 0.7725, "nll": 2.0883, "brier": 0.7074, "ece": 0.4161}, "Team-ACE/ToolACE": {"n": 179, "acc": 0.9218, "acc_se2": 0.0401, "acc_lo": 0.8816, "acc_hi": 0.9619, "nll": 0.371, "brier": 0.1417, "ece": 0.0562}, "financial/routing_triage/candidate_selection/route": {"n": 15, "acc": 0.8, "acc_se2": 0.2066, "acc_lo": 0.5934, "acc_hi": 1.0, "nll": 0.6368, "brier": 0.2483, "ece": 0.1661}, "nvidia/When2Call": {"n": 208, "acc": 0.976, "acc_se2": 0.0212, "acc_lo": 0.9547, "acc_hi": 0.9972, "nll": 0.0659, "brier": 0.0343, "ece": 0.0104}, "ZefanCai/Open-Jev/amount-extraction-control-v1/amount-extraction-control-v1": {"n": 148, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0043, "brier": 0.0014, "ece": 0.0039}, "ZefanCai/Open-Jev/phone-extraction-control-v1/phone-extraction-control-v1": {"n": 63, "acc": 0.9683, "acc_se2": 0.0442, "acc_lo": 0.9241, "acc_hi": 1.0, "nll": 0.0671, "brier": 0.0423, "ece": 0.0152}, "multi_hop_search/reasoning/binary_classification/musique-evidence-sufficiency": {"n": 6, "acc": 0.1667, "acc_se2": 0.3043, "acc_lo": 0.0, "acc_hi": 0.471, "nll": 1.1267, "brier": 0.8951, "ece": 0.6503}, "synthetic/claude-seeds/choice": {"n": 70, "acc": 0.7286, "acc_se2": 0.1063, "acc_lo": 0.6223, "acc_hi": 0.8349, "nll": 0.9375, "brier": 0.3493, "ece": 0.1111}, "apigen_xlam": {"n": 393, "acc": 0.9949, "acc_se2": 0.0072, "acc_lo": 0.9877, "acc_hi": 1.0, "nll": 0.013, "brier": 0.0063, "ece": 0.0035}, "glaive": {"n": 197, "acc": 0.9949, "acc_se2": 0.0101, "acc_lo": 0.9848, "acc_hi": 1.0, "nll": 0.0061, "brier": 0.0041, "ece": 0.0024}, "technical/document_record_classification/candidate_selection/patent_section": {"n": 30, "acc": 0.6667, "acc_se2": 0.1721, "acc_lo": 0.4945, "acc_hi": 0.8388, "nll": 0.8594, "brier": 0.406, "ece": 0.229}, "openai/prm800k": {"n": 24, "acc": 0.5, "acc_se2": 0.2041, "acc_lo": 0.2959, "acc_hi": 0.7041, "nll": 0.9587, "brier": 0.5929, "ece": 0.382}, "software_agents/function_agent_skill_routing/candidate_selection/tool_route": {"n": 27, "acc": 0.963, "acc_se2": 0.0727, "acc_lo": 0.8903, "acc_hi": 1.0, "nll": 0.0582, "brier": 0.0465, "ece": 0.0294}, "nvidia/HelpSteer3": {"n": 23, "acc": 0.2174, "acc_se2": 0.172, "acc_lo": 0.0454, "acc_hi": 0.3894, "nll": 2.06, "brier": 0.8834, "ece": 0.2713}, "dreamerdeo/finqa": {"n": 26, "acc": 0.6154, "acc_se2": 0.1908, "acc_lo": 0.4246, "acc_hi": 0.8062, "nll": 0.864, "brier": 0.501, "ece": 0.2979}, "tasksource/folio": {"n": 10, "acc": 0.7, "acc_se2": 0.2898, "acc_lo": 0.4102, "acc_hi": 0.9898, "nll": 1.0218, "brier": 0.4642, "ece": 0.3788}, "public_sector/entity_alignment/candidate_selection/canonical_entity": {"n": 19, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0016, "brier": 0.0001, "ece": 0.0016}, "apigen_distilabel": {"n": 38, "acc": 0.9737, "acc_se2": 0.0519, "acc_lo": 0.9217, "acc_hi": 1.0, "nll": 0.1059, "brier": 0.052, "ece": 0.0212}, "finance/reasoning/ordinal_scoring/finqa-numerical-reasoning": {"n": 9, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0561, "brier": 0.0183, "ece": 0.05}, "web/retrieval_verification/binary_classification/relevance": {"n": 42, "acc": 0.7857, "acc_se2": 0.1266, "acc_lo": 0.6591, "acc_hi": 0.9123, "nll": 0.5386, "brier": 0.335, "ece": 0.1459}, "synthetic/claude-seeds/noul": {"n": 50, "acc": 0.92, "acc_se2": 0.0767, "acc_lo": 0.8433, "acc_hi": 0.9967, "nll": 0.18, "brier": 0.127, "ece": 0.0678}, "knowledge_graphs/navigation/candidate_selection/graph-edge-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3719, "brier": 0.1237, "ece": 0.3105}, "privacy/bounded_extraction/candidate_selection/bounded_value": {"n": 32, "acc": 0.9688, "acc_se2": 0.0615, "acc_lo": 0.9072, "acc_hi": 1.0, "nll": 0.0854, "brier": 0.0542, "ece": 0.0296}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/drone-control-v1": {"n": 18, "acc": 0.6667, "acc_se2": 0.2222, "acc_lo": 0.4444, "acc_hi": 0.8889, "nll": 0.666, "brier": 0.3573, "ece": 0.1933}, "ZefanCai/Open-Jev/citation-control-v1/citation-control-v1": {"n": 24, "acc": 0.1667, "acc_se2": 0.1521, "acc_lo": 0.0145, "acc_hi": 0.3188, "nll": 1.1701, "brier": 0.7137, "ece": 0.3407}, "mteb/banking77": {"n": 39, "acc": 0.8205, "acc_se2": 0.1229, "acc_lo": 0.6976, "acc_hi": 0.9434, "nll": 0.5143, "brier": 0.259, "ece": 0.1381}, "toolace": {"n": 39, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0006, "brier": 0.0, "ece": 0.0006}, "ZefanCai/Open-Jev/mailroom-control-v1/mailroom-control-v1": {"n": 299, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0002, "brier": 0.0, "ece": 0.0002}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/invoice_processing": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0281, "brier": 0.0025, "ece": 0.0275}, "ZefanCai/Open-Jev/silent-failure-control-v1/silent-failure-control-v1": {"n": 42, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0007, "brier": 0.0, "ece": 0.0007}, "code_search/retrieval_ranking/candidate_selection/codebase-result-ranking": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1397, "brier": 0.0212, "ece": 0.1304}, "databases/record_classification/candidate_selection/database-row-classification": {"n": 3, "acc": 0.6667, "acc_se2": 0.5443, "acc_lo": 0.1223, "acc_hi": 1.0, "nll": 2.2628, "brier": 0.8126, "ece": 0.5756}, "clinc/clinc_oos": {"n": 52, "acc": 0.9615, "acc_se2": 0.0533, "acc_lo": 0.9082, "acc_hi": 1.0, "nll": 0.2634, "brier": 0.069, "ece": 0.0506}, "dgslibisey/MuSiQue": {"n": 30, "acc": 0.6, "acc_se2": 0.1789, "acc_lo": 0.4211, "acc_hi": 0.7789, "nll": 0.7531, "brier": 0.4763, "ece": 0.2576}, "general_assistant/routing_triage/candidate_selection/route": {"n": 13, "acc": 0.9231, "acc_se2": 0.1478, "acc_lo": 0.7753, "acc_hi": 1.0, "nll": 0.763, "brier": 0.1319, "ece": 0.0773}, "ZefanCai/Open-Jev/sponsor-segment-control-v1/sponsor-segment-control-v1": {"n": 84, "acc": 0.25, "acc_se2": 0.0945, "acc_lo": 0.1555, "acc_hi": 0.3445, "nll": 1.6907, "brier": 0.7832, "ece": 0.1624}, "legal/document_workflows/binary_classification/workflow_decision": {"n": 27, "acc": 0.8148, "acc_se2": 0.1495, "acc_lo": 0.6653, "acc_hi": 0.9643, "nll": 0.8575, "brier": 0.3386, "ece": 0.2115}, "Tobi-Bueck/customer-support-tickets": {"n": 64, "acc": 0.5312, "acc_se2": 0.1248, "acc_lo": 0.4065, "acc_hi": 0.656, "nll": 1.2033, "brier": 0.6141, "ece": 0.1442}, "games/action_selection/candidate_selection/game-goal-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0088, "brier": 0.0001, "ece": 0.0088}, "ecommerce/rubric_scoring_prioritization/candidate_selection/relevance_score": {"n": 34, "acc": 0.7059, "acc_se2": 0.1563, "acc_lo": 0.5496, "acc_hi": 0.8622, "nll": 0.6011, "brier": 0.3573, "ece": 0.1987}, "hermes": {"n": 29, "acc": 0.9655, "acc_se2": 0.0678, "acc_lo": 0.8978, "acc_hi": 1.0, "nll": 0.1163, "brier": 0.0712, "ece": 0.0604}, "ZefanCai/Open-Jev/context-retention-control-v1/context-retention-control-v1": {"n": 90, "acc": 0.6778, "acc_se2": 0.0985, "acc_lo": 0.5793, "acc_hi": 0.7763, "nll": 0.5711, "brier": 0.3955, "ece": 0.1183}, "DenisPeskoff/2020_acl_diplomacy": {"n": 18, "acc": 0.7222, "acc_se2": 0.2111, "acc_lo": 0.5111, "acc_hi": 0.9334, "nll": 0.5797, "brier": 0.3911, "ece": 0.4322}, "ZefanCai/Open-Jev/ir-control-v1/ir-control-v1": {"n": 52, "acc": 0.8077, "acc_se2": 0.1093, "acc_lo": 0.6984, "acc_hi": 0.917, "nll": 0.4248, "brier": 0.2191, "ece": 0.063}, "Lichess/chess-puzzles": {"n": 44, "acc": 0.3864, "acc_se2": 0.1468, "acc_lo": 0.2396, "acc_hi": 0.5332, "nll": 2.0155, "brier": 0.8338, "ece": 0.251}, "RZ412/PokerBench": {"n": 23, "acc": 0.5652, "acc_se2": 0.2067, "acc_lo": 0.3585, "acc_hi": 0.772, "nll": 0.9642, "brier": 0.5365, "ece": 0.3211}, "ZefanCai/Open-Jev/entity-alignment-control-v1/entity-alignment-control-v1": {"n": 84, "acc": 0.9643, "acc_se2": 0.0405, "acc_lo": 0.9238, "acc_hi": 1.0, "nll": 0.0842, "brier": 0.0502, "ece": 0.0155}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/customer_service": {"n": 10, "acc": 0.8, "acc_se2": 0.253, "acc_lo": 0.547, "acc_hi": 1.0, "nll": 0.3661, "brier": 0.2378, "ece": 0.2548}, "ZefanCai/Open-Jev/email-selection-control-v1/email-selection-control-v1": {"n": 45, "acc": 0.8667, "acc_se2": 0.1013, "acc_lo": 0.7653, "acc_hi": 0.968, "nll": 0.3374, "brier": 0.1718, "ece": 0.076}, "agent_control/verification/candidate_selection/runtime-outcome-verification": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.6193, "brier": 0.361, "ece": 0.4565}, "online_safety/guardrails_moderation/ordinal_scoring/toxicity_severity": {"n": 15, "acc": 0.2, "acc_se2": 0.2066, "acc_lo": 0.0, "acc_hi": 0.4066, "nll": 1.3935, "brier": 0.7575, "ece": 0.3927}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tile_platformer-v1": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0047, "brier": 0.0, "ece": 0.0047}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/customer-control-v1": {"n": 12, "acc": 0.8333, "acc_se2": 0.2152, "acc_lo": 0.6182, "acc_hi": 1.0, "nll": 0.3864, "brier": 0.2181, "ece": 0.2442}, "agent_control/safety_gating/binary_classification/tool-safety-gate": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0005, "brier": 0.0, "ece": 0.0005}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/reasoning-control-v1": {"n": 15, "acc": 0.4, "acc_se2": 0.253, "acc_lo": 0.147, "acc_hi": 0.653, "nll": 1.1657, "brier": 0.6955, "ece": 0.4765}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/agent_trace_observability": {"n": 7, "acc": 0.8571, "acc_se2": 0.2645, "acc_lo": 0.5926, "acc_hi": 1.0, "nll": 0.3686, "brier": 0.2337, "ece": 0.1865}, "code_search/semantic_filtering/binary_classification/semantic-line-match": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0666, "brier": 0.0207, "ece": 0.0607}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/snake-v1": {"n": 26, "acc": 0.6154, "acc_se2": 0.1908, "acc_lo": 0.4246, "acc_hi": 0.8062, "nll": 0.6819, "brier": 0.4472, "ece": 0.3036}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/browser-control-v1": {"n": 34, "acc": 0.6471, "acc_se2": 0.1639, "acc_lo": 0.4831, "acc_hi": 0.811, "nll": 0.6495, "brier": 0.3782, "ece": 0.1468}, "robotics/action_selection/candidate_selection/drone-tactical-action": {"n": 4, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2734, "brier": 0.1283, "ece": 0.2053}, "robotics/action_selection/candidate_selection/robot-skill-selection": {"n": 2, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 5.3976, "brier": 1.4663, "ece": 0.6376}, "coding_agents/context_management/binary_classification/agent-call-retention": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0005, "brier": 0.0, "ece": 0.0005}, "coding_agents/context_management/binary_classification/agent-result-retention": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0023, "brier": 0.0, "ece": 0.0023}, "software_engineering/review_scoring/ordinal_scoring/code-change-risk": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 3.6686, "brier": 0.7924, "ece": 0.3776}, "web_content/content_moderation/binary_classification/dom-ad-detection": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0008, "brier": 0.0, "ece": 0.0008}, "agent_control/routing/candidate_selection/tool-call-routing": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.743, "brier": 0.6849, "ece": 0.4055}, "logic/reasoning/candidate_selection/folio-logical-inference": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 0.8345, "brier": 0.5399, "ece": 0.4556}, "finance/action_selection/candidate_selection/trading-action-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.2883, "brier": 0.1227, "ece": 0.2505}, "search/routing/candidate_selection/search-plan-routing": {"n": 3, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0615, "brier": 0.0165, "ece": 0.0562}, "multi_hop_search/reasoning/candidate_selection/musique-multihop-answer": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.4356, "brier": 0.2456, "ece": 0.3258}, "browser_automation/action_selection/candidate_selection/browser-action-selection": {"n": 1, "acc": 0.0, "acc_se2": 0.0, "acc_lo": 0.0, "acc_hi": 0.0, "nll": 6.6259, "brier": 1.9493, "ece": 0.9756}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/workflow-controls-v1/security_incidents": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0058, "brier": 0.0001, "ece": 0.0058}, "coding_agents/completion_assessment/candidate_selection/agent-readiness-assessment": {"n": 2, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.3407, "brier": 0.2423, "ece": 0.2471}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/vizdoom-basic-v1": {"n": 9, "acc": 0.6667, "acc_se2": 0.3143, "acc_lo": 0.3524, "acc_hi": 0.9809, "nll": 0.5672, "brier": 0.3443, "ece": 0.2769}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/painting-geometry-v1": {"n": 6, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.1728, "brier": 0.1031, "ece": 0.1348}, "games/action_selection/candidate_selection/platformer-control-selection": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.5412, "brier": 0.2518, "ece": 0.418}, "agent_control/routing/candidate_selection/agent-skill-ranking": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 8.379, "brier": 1.0075, "ece": 0.5576}, "ZefanCai/Open-Jev/browser-drone-expansion-v1-redistributable/tic_tac_toe-v1": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 1.0543, "brier": 0.5528, "ece": 0.34}, "agent_control/risk_scoring/ordinal_scoring/tool-action-impact": {"n": 2, "acc": 0.5, "acc_se2": 0.7071, "acc_lo": 0.0, "acc_hi": 1.0, "nll": 6.7083, "brier": 0.9913, "ece": 0.4956}, "evidence_reasoning/verification/candidate_selection/claim-evidence-verification": {"n": 1, "acc": 1.0, "acc_se2": 0.0, "acc_lo": 1.0, "acc_hi": 1.0, "nll": 0.0936, "brier": 0.0131, "ece": 0.0894}}, "seq_p95": 1527.0, "seq_max": 2813}}
+
+{"checkpoint": "/kaggle/working/out/sft-d2-02/resume/step_0001500", "step": 1500, "min": 584.4}
+
+{"step": 1500, "sec": 34956, "ce": 0.47529807686805725, "ce_only": 0.38308829069137573, "brier": 0.17781847715377808, "cal_sft": 0.03300494700670242, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1510, "sec": 35135, "ce": 0.3919224739074707, "ce_only": 0.2897169888019562, "brier": 0.18724581599235535, "cal_sft": 0.08582571148872375, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1520, "sec": 35300, "ce": 0.6570827960968018, "ce_only": 0.516627311706543, "brier": 0.25864046812057495, "cal_sft": 0.11135219037532806, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1530, "sec": 35516, "ce": 0.3893812298774719, "ce_only": 0.2934788763523102, "brier": 0.1730533391237259, "cal_sft": 0.09375672042369843, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1540, "sec": 35697, "ce": 0.13409045338630676, "ce_only": 0.09657971560955048, "brier": 0.06368445605039597, "cal_sft": 0.05668514966964722, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1550, "sec": 35871, "ce": 0.19911982119083405, "ce_only": 0.1512693464756012, "brier": 0.08236376196146011, "cal_sft": 0.06668588519096375, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1560, "sec": 36083, "ce": 0.1019216924905777, "ce_only": 0.07766866683959961, "brier": 0.04038931429386139, "cal_sft": 0.040583766996860504, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1570, "sec": 36218, "ce": 0.39813703298568726, "ce_only": 0.3036024570465088, "brier": 0.1682989001274109, "cal_sft": 0.10385121405124664, "pair": 0.0, "pairs": 0.0}
+
+{"step": 1580, "sec": 36414, "ce": 0.8227832317352295, "ce_only": 0.6940710544586182, "brier": 0.23315614461898804, "cal_sft": 0.12134172022342682, "pair": 0.0, "pairs": 0.0}
+

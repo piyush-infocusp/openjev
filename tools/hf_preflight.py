@@ -39,7 +39,7 @@ def main(argv):
         raise SystemExit(__doc__)
     tok = os.environ.get("HF_TOKEN")
     if not tok:
-        raise SystemExit("HF_TOKEN is not set: run with HF_TOKEN=$(cat ~/.hf-buddha/token) (never print it)")
+        raise SystemExit("HF_TOKEN is not set: export HF_TOKEN in your environment (read access to the pinned repos; never print it)")
     import huggingface_hub as hub
     manifest = json.load(open(argv[1]))
     bad = check(manifest, hub.HfApi(token=tok))

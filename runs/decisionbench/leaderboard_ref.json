@@ -1,0 +1,2390 @@
+{
+ "typesafe/jev-1.13": {
+  "overall": {
+   "primary_accuracy": 0.7202928870292887,
+   "supported_accuracy": 0.7202928870292887,
+   "mean_negative_log_likelihood": 2.433006107958354,
+   "expected_calibration_error": 0.12830197793835313,
+   "coverage": 1,
+   "successful_rows": 23900,
+   "parameter_count": null,
+   "adapter": "jev-openrouter-decisions-v2"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.7189867841409692,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.5,
+    "rows": 100,
+    "nll": 0.7390706257984432,
+    "ece": 0.351
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.94,
+    "rows": 100,
+    "nll": 0.7881967600721167,
+    "ece": 0.03380000000000003
+   },
+   "agent-result-retention": {
+    "acc": 0.52,
+    "rows": 100,
+    "nll": 0.7880807015687723,
+    "ece": 0.2339
+   },
+   "agent-skill-ranking": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 7.903111740667229,
+    "ece": 0.2799575757575758
+   },
+   "bounded_value": {
+    "acc": 0.9563652721547459,
+    "rows": 2223,
+    "nll": 0.70689512382119,
+    "ece": 0.03170126819249648
+   },
+   "browser-action-selection": {
+    "acc": 0.83,
+    "rows": 100,
+    "nll": 2.4077355292500586,
+    "ece": 0.147268686868687
+   },
+   "browser-target-selection": {
+    "acc": 0.5,
+    "rows": 100,
+    "nll": 12.54213698994673,
+    "ece": 0.36522121212121206
+   },
+   "canonical_entity": {
+    "acc": 1.0,
+    "rows": 2222,
+    "nll": 0.000662793842661319,
+    "ece": 0.0006532926019880155
+   },
+   "claim-evidence-verification": {
+    "acc": 0.73,
+    "rows": 100,
+    "nll": 5.461783615713468,
+    "ece": 0.22829999999999975
+   },
+   "code-change-risk": {
+    "acc": 0.62,
+    "rows": 100,
+    "nll": 5.868247138216918,
+    "ece": 0.2578565656565657
+   },
+   "codebase-result-ranking": {
+    "acc": 0.6,
+    "rows": 100,
+    "nll": 7.831928593706891,
+    "ece": 0.2552434343434343
+   },
+   "contains_threat": {
+    "acc": 0.5088967971530249,
+    "rows": 1124,
+    "nll": 0.8400250865109448,
+    "ece": 0.38470640569394965
+   },
+   "database-row-classification": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 11.985247651334989,
+    "ece": 0.4325
+   },
+   "dom-ad-detection": {
+    "acc": 0.45,
+    "rows": 100,
+    "nll": 0.8124054306838968,
+    "ece": 0.42029999999999984
+   },
+   "drone-tactical-action": {
+    "acc": 0.74,
+    "rows": 100,
+    "nll": 0.9854267072281673,
+    "ece": 0.1250121212121212
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.855,
+    "rows": 400,
+    "nll": 0.41066313266051635,
+    "ece": 0.09558964646464661
+   },
+   "folio-logical-inference": {
+    "acc": 0.785,
+    "rows": 200,
+    "nll": 0.8042423719795723,
+    "ece": 0.07455000000000006
+   },
+   "game-goal-selection": {
+    "acc": 0.72,
+    "rows": 100,
+    "nll": 2.4160929086581215,
+    "ece": 0.10669999999999999
+   },
+   "graph-edge-selection": {
+    "acc": 0.72,
+    "rows": 100,
+    "nll": 6.498894922212828,
+    "ece": 0.24098989898989884
+   },
+   "home-alert-triage": {
+    "acc": 0.93,
+    "rows": 100,
+    "nll": 0.5651284112259451,
+    "ece": 0.06083737373737384
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5575,
+    "rows": 400,
+    "nll": 0.7040610959449907,
+    "ece": 0.13032499999999994
+   },
+   "musique-multihop-answer": {
+    "acc": 0.86,
+    "rows": 200,
+    "nll": 0.3889658903510665,
+    "ece": 0.04150303030303018
+   },
+   "patent_section": {
+    "acc": 0.5663517768780927,
+    "rows": 2223,
+    "nll": 5.011538150974196,
+    "ece": 0.1997114191851042
+   },
+   "platformer-control-selection": {
+    "acc": 0.53,
+    "rows": 100,
+    "nll": 2.2710211384278933,
+    "ece": 0.12759797979797982
+   },
+   "relevance": {
+    "acc": 0.527002700270027,
+    "rows": 2222,
+    "nll": 0.5776288116254101,
+    "ece": 0.22346084608461192
+   },
+   "relevance_score": {
+    "acc": 0.5567056705670567,
+    "rows": 2222,
+    "nll": 2.950397397568848,
+    "ece": 0.24739633054214777
+   },
+   "robot-skill-selection": {
+    "acc": 0.62,
+    "rows": 100,
+    "nll": 3.892584759287698,
+    "ece": 0.2390070707070706
+   },
+   "route": {
+    "acc": 0.8478847884788479,
+    "rows": 2222,
+    "nll": 1.8688256873017919,
+    "ece": 0.05859749611325057
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 10.35545747529152,
+    "ece": 0.42569999999999986
+   },
+   "search-plan-routing": {
+    "acc": 0.9,
+    "rows": 100,
+    "nll": 0.9051617310070982,
+    "ece": 0.052199999999999844
+   },
+   "semantic-line-match": {
+    "acc": 0.54,
+    "rows": 100,
+    "nll": 0.717655528493939,
+    "ece": 0.2805
+   },
+   "social-post-filtering": {
+    "acc": 0.81,
+    "rows": 100,
+    "nll": 5.602612905927167,
+    "ece": 0.17589999999999972
+   },
+   "strategy-command-selection": {
+    "acc": 0.46,
+    "rows": 100,
+    "nll": 9.855037039327353,
+    "ece": 0.3210101010101011
+   },
+   "tax-document-page-classification": {
+    "acc": 0.39,
+    "rows": 100,
+    "nll": 18.314601775352173,
+    "ece": 0.5627797979797978
+   },
+   "tool-action-impact": {
+    "acc": 0.66,
+    "rows": 100,
+    "nll": 6.358905255600885,
+    "ece": 0.24089999999999998
+   },
+   "tool-call-routing": {
+    "acc": 0.72,
+    "rows": 100,
+    "nll": 4.995073282830229,
+    "ece": 0.22135050505050488
+   },
+   "tool-safety-gate": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 0.7611021108229171,
+    "ece": 0.3152
+   },
+   "tool_route": {
+    "acc": 0.9900990099009901,
+    "rows": 2222,
+    "nll": 0.05921643844396844,
+    "ece": 0.0042865195610457835
+   },
+   "toxicity_severity": {
+    "acc": 0.26958105646630237,
+    "rows": 1098,
+    "nll": 15.547323247931674,
+    "ece": 0.5378107118544283
+   },
+   "trading-action-selection": {
+    "acc": 0.67,
+    "rows": 100,
+    "nll": 1.1172656393071518,
+    "ece": 0.09023333333333332
+   },
+   "workflow_decision": {
+    "acc": 0.729072907290729,
+    "rows": 2222,
+    "nll": 0.6022660387073538,
+    "ece": 0.11459127730955067
+   }
+  }
+ },
+ "z-ai/glm-5.3-flash": {
+  "overall": {
+   "primary_accuracy": 0.7409205020920502,
+   "supported_accuracy": 0.7436274303951623,
+   "mean_negative_log_likelihood": 3.0002686975870048,
+   "expected_calibration_error": 0.12747311435370648,
+   "coverage": 0.9963598326359833,
+   "successful_rows": 23813,
+   "parameter_count": 320000000000,
+   "adapter": "openrouter-chat-completions-json-schema-reasoning-aware-v1"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.7368677042801557,
+    "successful_rows": 22616
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.8383838383838383,
+    "rows": 99,
+    "nll": 0.3982369777336985,
+    "ece": 0.08262626262626278
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.9278350515463918,
+    "rows": 97,
+    "nll": 0.3904054766477515,
+    "ece": 0.14468125394487677
+   },
+   "agent-result-retention": {
+    "acc": 0.96,
+    "rows": 100,
+    "nll": 0.7986752936980557,
+    "ece": 0.035099999999999916
+   },
+   "agent-skill-ranking": {
+    "acc": 0.6868686868686869,
+    "rows": 99,
+    "nll": 3.215852260512395,
+    "ece": 0.14402638025497386
+   },
+   "bounded_value": {
+    "acc": 0.9522952295229523,
+    "rows": 2222,
+    "nll": 0.6757889852512868,
+    "ece": 0.020462538108281508
+   },
+   "browser-action-selection": {
+    "acc": 0.8080808080808081,
+    "rows": 99,
+    "nll": 0.6789339274164273,
+    "ece": 0.10369262599735841
+   },
+   "browser-target-selection": {
+    "acc": 0.45,
+    "rows": 100,
+    "nll": 10.997994140329395,
+    "ece": 0.3637928163624664
+   },
+   "canonical_entity": {
+    "acc": 0.7821380243572396,
+    "rows": 2217,
+    "nll": 6.437705011048722,
+    "ece": 0.19114288631258292
+   },
+   "claim-evidence-verification": {
+    "acc": 0.73,
+    "rows": 100,
+    "nll": 1.462130225704158,
+    "ece": 0.20629999999999987
+   },
+   "code-change-risk": {
+    "acc": 0.59,
+    "rows": 100,
+    "nll": 1.187811398648143,
+    "ece": 0.12499999999999999
+   },
+   "codebase-result-ranking": {
+    "acc": 0.55,
+    "rows": 100,
+    "nll": 3.391956858076155,
+    "ece": 0.1174230723173714
+   },
+   "contains_threat": {
+    "acc": 0.9911032028469751,
+    "rows": 1124,
+    "nll": 0.08082941440766295,
+    "ece": 0.025769572953726137
+   },
+   "database-row-classification": {
+    "acc": 0.4489795918367347,
+    "rows": 98,
+    "nll": 12.461564447392837,
+    "ece": 0.5153273622608627
+   },
+   "dom-ad-detection": {
+    "acc": 1.0,
+    "rows": 100,
+    "nll": 0.03733728344278466,
+    "ece": 0.03500000000000007
+   },
+   "drone-tactical-action": {
+    "acc": 0.72,
+    "rows": 100,
+    "nll": 0.8621991205657925,
+    "ece": 0.1164383856913553
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.95,
+    "rows": 400,
+    "nll": 0.3823378947480326,
+    "ece": 0.04007175000000028
+   },
+   "folio-logical-inference": {
+    "acc": 0.868020304568528,
+    "rows": 197,
+    "nll": 0.7894632120821719,
+    "ece": 0.0936548223350247
+   },
+   "game-goal-selection": {
+    "acc": 0.6767676767676768,
+    "rows": 99,
+    "nll": 1.0991757304555585,
+    "ece": 0.14168406701720979
+   },
+   "graph-edge-selection": {
+    "acc": 0.7272727272727273,
+    "rows": 99,
+    "nll": 2.7233280920315246,
+    "ece": 0.16988759597628234
+   },
+   "home-alert-triage": {
+    "acc": 0.8686868686868687,
+    "rows": 99,
+    "nll": 1.0584863335153316,
+    "ece": 0.12398711299701391
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.735,
+    "rows": 400,
+    "nll": 1.1784352315290307,
+    "ece": 0.20212499999999878
+   },
+   "musique-multihop-answer": {
+    "acc": 0.99,
+    "rows": 200,
+    "nll": 0.10285395355194589,
+    "ece": 0.0443750000000003
+   },
+   "patent_section": {
+    "acc": 0.5982905982905983,
+    "rows": 2223,
+    "nll": 2.0764385427393277,
+    "ece": 0.1442146395982933
+   },
+   "platformer-control-selection": {
+    "acc": 0.47474747474747475,
+    "rows": 99,
+    "nll": 2.0244523807047794,
+    "ece": 0.2321918643357642
+   },
+   "relevance": {
+    "acc": 0.8834383438343835,
+    "rows": 2222,
+    "nll": 0.3712425034314795,
+    "ece": 0.02920283528353967
+   },
+   "relevance_score": {
+    "acc": 0.5808790212958768,
+    "rows": 2207,
+    "nll": 1.9126337274746046,
+    "ece": 0.1943483936392872
+   },
+   "robot-skill-selection": {
+    "acc": 0.62,
+    "rows": 100,
+    "nll": 2.356098605498408,
+    "ece": 0.1640826040076997
+   },
+   "route": {
+    "acc": 0.5475216007276035,
+    "rows": 2199,
+    "nll": 9.465199384757655,
+    "ece": 0.30750853426122354
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.5252525252525253,
+    "rows": 99,
+    "nll": 3.319138493438372,
+    "ece": 0.34333333333333327
+   },
+   "search-plan-routing": {
+    "acc": 0.8686868686868687,
+    "rows": 99,
+    "nll": 0.6493903362446712,
+    "ece": 0.21428959104831874
+   },
+   "semantic-line-match": {
+    "acc": 0.9,
+    "rows": 100,
+    "nll": 1.9222296021723941,
+    "ece": 0.09210000000000018
+   },
+   "social-post-filtering": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 0.8844315247598825,
+    "ece": 0.11399999999999992
+   },
+   "strategy-command-selection": {
+    "acc": 0.4,
+    "rows": 100,
+    "nll": 2.0163739556868583,
+    "ece": 0.18726776517761737
+   },
+   "tax-document-page-classification": {
+    "acc": 0.35,
+    "rows": 100,
+    "nll": 16.46891263681012,
+    "ece": 0.5352901376364854
+   },
+   "tool-action-impact": {
+    "acc": 0.6632653061224489,
+    "rows": 98,
+    "nll": 2.3207116122675826,
+    "ece": 0.12469387755102032
+   },
+   "tool-call-routing": {
+    "acc": 0.7346938775510204,
+    "rows": 98,
+    "nll": 4.2169579730761395,
+    "ece": 0.18129602234786976
+   },
+   "tool-safety-gate": {
+    "acc": 0.9494949494949495,
+    "rows": 99,
+    "nll": 0.7510705831453599,
+    "ece": 0.028979797979797828
+   },
+   "tool_route": {
+    "acc": 0.831981981981982,
+    "rows": 2220,
+    "nll": 4.665904905770046,
+    "ece": 0.1375866712320597
+   },
+   "toxicity_severity": {
+    "acc": 0.2814207650273224,
+    "rows": 1098,
+    "nll": 4.528675771194135,
+    "ece": 0.5211935336976319
+   },
+   "trading-action-selection": {
+    "acc": 0.58,
+    "rows": 100,
+    "nll": 1.7108681306307687,
+    "ece": 0.15949999999999992
+   },
+   "workflow_decision": {
+    "acc": 0.8601906491148434,
+    "rows": 2203,
+    "nll": 0.4938663278878623,
+    "ece": 0.04118078243117801
+   }
+  }
+ },
+ "Hanno-Labs/bosun-v3.1-1.7b": {
+  "overall": {
+   "primary_accuracy": 0.8489958158995816,
+   "supported_accuracy": 0.8489958158995816,
+   "mean_negative_log_likelihood": 0.47756288460166263,
+   "expected_calibration_error": 0.04968231987803497,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": 2031739904,
+   "adapter": "hf-decision-tokens"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.8729074889867842,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.92,
+    "rows": 100,
+    "nll": 0.21340474054728575,
+    "ece": 0.0542686046488791
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.96,
+    "rows": 100,
+    "nll": 0.16881666315175503,
+    "ece": 0.028641193319316288
+   },
+   "agent-result-retention": {
+    "acc": 1.0,
+    "rows": 100,
+    "nll": 2.2153794170523816e-06,
+    "ece": 2.21523183130401e-06
+   },
+   "agent-skill-ranking": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 1.0811064762129634,
+    "ece": 0.08068347611058371
+   },
+   "bounded_value": {
+    "acc": 0.9631129104813315,
+    "rows": 2223,
+    "nll": 0.12536066837723361,
+    "ece": 0.016482234016067826
+   },
+   "browser-action-selection": {
+    "acc": 0.84,
+    "rows": 100,
+    "nll": 0.6688549294299925,
+    "ece": 0.11790404015168196
+   },
+   "browser-target-selection": {
+    "acc": 0.42,
+    "rows": 100,
+    "nll": 2.411557953279111,
+    "ece": 0.16201846641530554
+   },
+   "canonical_entity": {
+    "acc": 0.9990999099909991,
+    "rows": 2222,
+    "nll": 0.01344714014036156,
+    "ece": 0.0008702662512536374
+   },
+   "claim-evidence-verification": {
+    "acc": 0.71,
+    "rows": 100,
+    "nll": 0.7126494311862065,
+    "ece": 0.1369051121802837
+   },
+   "code-change-risk": {
+    "acc": 0.7,
+    "rows": 100,
+    "nll": 0.6797834032751296,
+    "ece": 0.07583709565909762
+   },
+   "codebase-result-ranking": {
+    "acc": 0.6,
+    "rows": 100,
+    "nll": 1.7966637757050896,
+    "ece": 0.11738670910032262
+   },
+   "contains_threat": {
+    "acc": 0.998220640569395,
+    "rows": 1124,
+    "nll": 0.04429574661492275,
+    "ece": 0.004119373351345091
+   },
+   "database-row-classification": {
+    "acc": 0.48,
+    "rows": 100,
+    "nll": 1.8030922573334545,
+    "ece": 0.19033097334157914
+   },
+   "dom-ad-detection": {
+    "acc": 0.99,
+    "rows": 100,
+    "nll": 0.013862412957767158,
+    "ece": 0.010493683801575619
+   },
+   "drone-tactical-action": {
+    "acc": 0.84,
+    "rows": 100,
+    "nll": 0.4453666808138398,
+    "ece": 0.08990541998182294
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.14,
+    "rows": 400,
+    "nll": 1.810848004743899,
+    "ece": 0.4023371867398604
+   },
+   "folio-logical-inference": {
+    "acc": 0.515,
+    "rows": 200,
+    "nll": 1.0031177941366811,
+    "ece": 0.09415848739268753
+   },
+   "game-goal-selection": {
+    "acc": 0.75,
+    "rows": 100,
+    "nll": 0.8151571191968676,
+    "ece": 0.08823539256160368
+   },
+   "graph-edge-selection": {
+    "acc": 0.75,
+    "rows": 100,
+    "nll": 0.9150843400765529,
+    "ece": 0.09683613305595418
+   },
+   "home-alert-triage": {
+    "acc": 0.93,
+    "rows": 100,
+    "nll": 0.2544348936681639,
+    "ece": 0.05209092374627419
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.56,
+    "rows": 400,
+    "nll": 0.7509755098856822,
+    "ece": 0.13499124297094228
+   },
+   "musique-multihop-answer": {
+    "acc": 0.465,
+    "rows": 200,
+    "nll": 1.8136615316723834,
+    "ece": 0.3147021920041746
+   },
+   "patent_section": {
+    "acc": 0.6842105263157895,
+    "rows": 2223,
+    "nll": 0.9649527746481101,
+    "ece": 0.058301079758949305
+   },
+   "platformer-control-selection": {
+    "acc": 0.59,
+    "rows": 100,
+    "nll": 1.308903369087856,
+    "ece": 0.14089187104157863
+   },
+   "relevance": {
+    "acc": 0.9212421242124212,
+    "rows": 2222,
+    "nll": 0.26922770649253225,
+    "ece": 0.047011942439544374
+   },
+   "relevance_score": {
+    "acc": 0.7277227722772277,
+    "rows": 2222,
+    "nll": 0.8133256670832594,
+    "ece": 0.1133016355611173
+   },
+   "robot-skill-selection": {
+    "acc": 0.64,
+    "rows": 100,
+    "nll": 1.2298543034422653,
+    "ece": 0.12365116877603038
+   },
+   "route": {
+    "acc": 0.9086408640864087,
+    "rows": 2222,
+    "nll": 0.5304017642820018,
+    "ece": 0.04467921095824562
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 0.9324677115332229,
+    "ece": 0.10947962869524133
+   },
+   "search-plan-routing": {
+    "acc": 0.9,
+    "rows": 100,
+    "nll": 0.41140499118872514,
+    "ece": 0.06840993759164243
+   },
+   "semantic-line-match": {
+    "acc": 0.88,
+    "rows": 100,
+    "nll": 0.366215007732449,
+    "ece": 0.08868765608599084
+   },
+   "social-post-filtering": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 0.8030932889451072,
+    "ece": 0.11960473541583434
+   },
+   "strategy-command-selection": {
+    "acc": 0.52,
+    "rows": 100,
+    "nll": 1.5814337811194303,
+    "ece": 0.13282186577813043
+   },
+   "tax-document-page-classification": {
+    "acc": 0.32,
+    "rows": 100,
+    "nll": 3.5707641831462396,
+    "ece": 0.11862200435780314
+   },
+   "tool-action-impact": {
+    "acc": 0.75,
+    "rows": 100,
+    "nll": 0.6979606086891494,
+    "ece": 0.09666968474829869
+   },
+   "tool-call-routing": {
+    "acc": 0.61,
+    "rows": 100,
+    "nll": 1.179519548890419,
+    "ece": 0.16068234297548267
+   },
+   "tool-safety-gate": {
+    "acc": 0.96,
+    "rows": 100,
+    "nll": 0.1569994057335078,
+    "ece": 0.022963108104709976
+   },
+   "tool_route": {
+    "acc": 0.9806480648064807,
+    "rows": 2222,
+    "nll": 0.12457561666710279,
+    "ece": 0.014010104904916495
+   },
+   "toxicity_severity": {
+    "acc": 0.8041894353369763,
+    "rows": 1098,
+    "nll": 0.4619639412570835,
+    "ece": 0.08524865140463561
+   },
+   "trading-action-selection": {
+    "acc": 0.71,
+    "rows": 100,
+    "nll": 0.7484084525664604,
+    "ece": 0.09693832871911288
+   },
+   "workflow_decision": {
+    "acc": 0.9374437443744374,
+    "rows": 2222,
+    "nll": 0.20590323314592987,
+    "ece": 0.03424618020541858
+   }
+  }
+ },
+ "ZefanCai/Open-Jev-2B": {
+  "overall": {
+   "primary_accuracy": 0.6118828451882845,
+   "supported_accuracy": 0.6118828451882845,
+   "mean_negative_log_likelihood": 1.4130746681037172,
+   "expected_calibration_error": 0.21129598869516308,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": null,
+   "adapter": "jev-compatible-server-v1-overlong-input-truncation"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.6231718061674009,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.67,
+    "rows": 100,
+    "nll": 0.6278311890963635,
+    "ece": 0.13074017824906203
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.45184194191361976,
+    "ece": 0.0758981975098336
+   },
+   "agent-result-retention": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 0.8323926842852615,
+    "ece": 0.28446646654061963
+   },
+   "agent-skill-ranking": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 1.72174280543256,
+    "ece": 0.18185624093974628
+   },
+   "bounded_value": {
+    "acc": 0.8870895186684661,
+    "rows": 2223,
+    "nll": 0.42393643194940267,
+    "ece": 0.108085776242491
+   },
+   "browser-action-selection": {
+    "acc": 0.73,
+    "rows": 100,
+    "nll": 0.839487513433341,
+    "ece": 0.15039403495476583
+   },
+   "browser-target-selection": {
+    "acc": 0.38,
+    "rows": 100,
+    "nll": 2.7056755971284976,
+    "ece": 0.19561203938299954
+   },
+   "canonical_entity": {
+    "acc": 0.9756975697569757,
+    "rows": 2222,
+    "nll": 1.5322980319340123,
+    "ece": 0.5663720193847138
+   },
+   "claim-evidence-verification": {
+    "acc": 0.68,
+    "rows": 100,
+    "nll": 0.7109985868815428,
+    "ece": 0.09231231526834968
+   },
+   "code-change-risk": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 1.187466951057253,
+    "ece": 0.11638316384098393
+   },
+   "codebase-result-ranking": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 2.0904863265762477,
+    "ece": 0.15156335248347094
+   },
+   "contains_threat": {
+    "acc": 0.5044483985765125,
+    "rows": 1124,
+    "nll": 1.9445832424052658,
+    "ece": 0.45278804037048237
+   },
+   "database-row-classification": {
+    "acc": 0.41,
+    "rows": 100,
+    "nll": 2.2824431809672485,
+    "ece": 0.29696474675897977
+   },
+   "dom-ad-detection": {
+    "acc": 0.81,
+    "rows": 100,
+    "nll": 0.6026352951404836,
+    "ece": 0.13962186709143498
+   },
+   "drone-tactical-action": {
+    "acc": 0.41,
+    "rows": 100,
+    "nll": 1.4485587289117057,
+    "ece": 0.15926796981306937
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.2925,
+    "rows": 400,
+    "nll": 1.2882698710539173,
+    "ece": 0.13324351144310587
+   },
+   "folio-logical-inference": {
+    "acc": 0.45,
+    "rows": 200,
+    "nll": 1.3021249702078685,
+    "ece": 0.272356261678683
+   },
+   "game-goal-selection": {
+    "acc": 0.48,
+    "rows": 100,
+    "nll": 1.4677101243763033,
+    "ece": 0.12799317772222474
+   },
+   "graph-edge-selection": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 1.4106418821603404,
+    "ece": 0.21442765259779925
+   },
+   "home-alert-triage": {
+    "acc": 0.59,
+    "rows": 100,
+    "nll": 1.1857407542759975,
+    "ece": 0.12366411783744068
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.4975,
+    "rows": 400,
+    "nll": 1.1002866502338233,
+    "ece": 0.3633762894494579
+   },
+   "musique-multihop-answer": {
+    "acc": 0.36,
+    "rows": 200,
+    "nll": 1.3909209189838467,
+    "ece": 0.12528668544898278
+   },
+   "patent_section": {
+    "acc": 0.4381466486729645,
+    "rows": 2223,
+    "nll": 1.5684396835037377,
+    "ece": 0.024507192293120116
+   },
+   "platformer-control-selection": {
+    "acc": 0.35,
+    "rows": 100,
+    "nll": 1.7274793459684283,
+    "ece": 0.13410164196262514
+   },
+   "relevance": {
+    "acc": 0.5117011701170117,
+    "rows": 2222,
+    "nll": 1.2144703907282726,
+    "ece": 0.34276949804575346
+   },
+   "relevance_score": {
+    "acc": 0.38343834383438347,
+    "rows": 2222,
+    "nll": 1.5120930054871988,
+    "ece": 0.2081903155823447
+   },
+   "robot-skill-selection": {
+    "acc": 0.34,
+    "rows": 100,
+    "nll": 1.9694578909954612,
+    "ece": 0.09803115174522159
+   },
+   "route": {
+    "acc": 0.6048604860486049,
+    "rows": 2222,
+    "nll": 2.5644503645374166,
+    "ece": 0.4616865756083634
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.38,
+    "rows": 100,
+    "nll": 1.906150548755209,
+    "ece": 0.4601730663514787
+   },
+   "search-plan-routing": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.8207298672775153,
+    "ece": 0.2171896658030335
+   },
+   "semantic-line-match": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 1.0281938365253298,
+    "ece": 0.2767728707966982
+   },
+   "social-post-filtering": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 1.0863822287329807,
+    "ece": 0.1670485691496525
+   },
+   "strategy-command-selection": {
+    "acc": 0.32,
+    "rows": 100,
+    "nll": 2.1664233689083146,
+    "ece": 0.10003447576798744
+   },
+   "tax-document-page-classification": {
+    "acc": 0.35,
+    "rows": 100,
+    "nll": 3.6312625914052234,
+    "ece": 0.17830250382583115
+   },
+   "tool-action-impact": {
+    "acc": 0.64,
+    "rows": 100,
+    "nll": 1.2867084215656468,
+    "ece": 0.12450353633836772
+   },
+   "tool-call-routing": {
+    "acc": 0.59,
+    "rows": 100,
+    "nll": 1.3979477302224768,
+    "ece": 0.13016263632186845
+   },
+   "tool-safety-gate": {
+    "acc": 0.58,
+    "rows": 100,
+    "nll": 1.3652727173576806,
+    "ece": 0.3642909459323787
+   },
+   "tool_route": {
+    "acc": 0.9441944194419442,
+    "rows": 2222,
+    "nll": 0.6135067492226219,
+    "ece": 0.2821750124636129
+   },
+   "toxicity_severity": {
+    "acc": 0.25956284153005466,
+    "rows": 1098,
+    "nll": 2.1915313085178445,
+    "ece": 0.45649897072078394
+   },
+   "trading-action-selection": {
+    "acc": 0.33,
+    "rows": 100,
+    "nll": 1.4451076848081104,
+    "ece": 0.24210268715553873
+   },
+   "workflow_decision": {
+    "acc": 0.5702070207020702,
+    "rows": 2222,
+    "nll": 1.2570206822313612,
+    "ece": 0.28839605547802605
+   }
+  }
+ },
+ "Mapika/decider-2b": {
+  "overall": {
+   "primary_accuracy": 0.6135983263598327,
+   "supported_accuracy": 0.713903222665758,
+   "mean_negative_log_likelihood": 0.898499751630399,
+   "expected_calibration_error": 0.11062882647213469,
+   "coverage": 0.8594979079497908,
+   "successful_rows": 20542,
+   "parameter_count": 1881825088,
+   "adapter": "jev-compatible-server-v1"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.731775411022645,
+    "successful_rows": 19342
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.5244715211432038,
+    "ece": 0.14117536579052248
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.92,
+    "rows": 100,
+    "nll": 0.29016275846671236,
+    "ece": 0.040007177136092406
+   },
+   "agent-result-retention": {
+    "acc": 0.99,
+    "rows": 100,
+    "nll": 0.045780774758877305,
+    "ece": 0.04128677487498768
+   },
+   "agent-skill-ranking": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 2.4277978730883216,
+    "ece": 0.2601923234554607
+   },
+   "bounded_value": {
+    "acc": 0.9361223571749887,
+    "rows": 2223,
+    "nll": 0.2590513372378689,
+    "ece": 0.02864052266033832
+   },
+   "browser-action-selection": {
+    "acc": 0.73,
+    "rows": 100,
+    "nll": 1.0469682486647,
+    "ece": 0.19631824528441882
+   },
+   "browser-target-selection": {
+    "acc": 0.45,
+    "rows": 100,
+    "nll": 3.687479540671474,
+    "ece": 0.35446761862075554
+   },
+   "canonical_entity": {
+    "acc": 0.9964768056371109,
+    "rows": 1703,
+    "nll": 0.027655675497572516,
+    "ece": 0.017079354905190643
+   },
+   "claim-evidence-verification": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 0.699909987248918,
+    "ece": 0.15170061139307042
+   },
+   "code-change-risk": {
+    "acc": 0.51,
+    "rows": 100,
+    "nll": 1.0718658992002268,
+    "ece": 0.14885222705539303
+   },
+   "codebase-result-ranking": {
+    "acc": 0.61,
+    "rows": 100,
+    "nll": 2.4818468309050625,
+    "ece": 0.22467339141333226
+   },
+   "contains_threat": {
+    "acc": 0.9911032028469751,
+    "rows": 1124,
+    "nll": 0.06668625138093226,
+    "ece": 0.01368590735490649
+   },
+   "database-row-classification": {
+    "acc": 0.38,
+    "rows": 100,
+    "nll": 2.842099459580439,
+    "ece": 0.416357251440277
+   },
+   "dom-ad-detection": {
+    "acc": 1.0,
+    "rows": 100,
+    "nll": 0.011720834597863104,
+    "ece": 0.0107785827173915
+   },
+   "drone-tactical-action": {
+    "acc": 0.61,
+    "rows": 100,
+    "nll": 1.137294153587194,
+    "ece": 0.2316203445766166
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.265,
+    "rows": 400,
+    "nll": 1.5261444006913731,
+    "ece": 0.24149704896964802
+   },
+   "folio-logical-inference": {
+    "acc": 0.505,
+    "rows": 200,
+    "nll": 1.2125247278732747,
+    "ece": 0.2675146176071994
+   },
+   "game-goal-selection": {
+    "acc": 0.5,
+    "rows": 100,
+    "nll": 1.5488203624457122,
+    "ece": 0.24043619043682346
+   },
+   "graph-edge-selection": {
+    "acc": 0.65,
+    "rows": 100,
+    "nll": 1.8258952201820156,
+    "ece": 0.23288387491841217
+   },
+   "home-alert-triage": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.7202754858513267,
+    "ece": 0.1344394538075565
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5275,
+    "rows": 400,
+    "nll": 0.7939935343538825,
+    "ece": 0.1900187608828909
+   },
+   "musique-multihop-answer": {
+    "acc": 0.465,
+    "rows": 200,
+    "nll": 1.3934729269901445,
+    "ece": 0.2983571646832115
+   },
+   "patent_section": {
+    "acc": 0.4538911381016644,
+    "rows": 2223,
+    "nll": 1.67186468886461,
+    "ece": 0.12746459112364977
+   },
+   "platformer-control-selection": {
+    "acc": 0.29,
+    "rows": 100,
+    "nll": 2.21292896119825,
+    "ece": 0.3678953480464173
+   },
+   "relevance": {
+    "acc": 0.8573357335733574,
+    "rows": 2222,
+    "nll": 0.34149076615776325,
+    "ece": 0.04300560026741234
+   },
+   "relevance_score": {
+    "acc": 0.4513951395139514,
+    "rows": 2222,
+    "nll": 1.5328206178755985,
+    "ece": 0.2558023852334584
+   },
+   "robot-skill-selection": {
+    "acc": 0.44,
+    "rows": 100,
+    "nll": 2.201471106063893,
+    "ece": 0.256607193662642
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.45,
+    "rows": 100,
+    "nll": 1.9402983711696342,
+    "ece": 0.405419206493227
+   },
+   "search-plan-routing": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.5576343234130982,
+    "ece": 0.08557760495307758
+   },
+   "semantic-line-match": {
+    "acc": 0.81,
+    "rows": 100,
+    "nll": 0.464252833476124,
+    "ece": 0.09616919079323355
+   },
+   "social-post-filtering": {
+    "acc": 0.78,
+    "rows": 100,
+    "nll": 1.2604427192668382,
+    "ece": 0.15549116767729226
+   },
+   "strategy-command-selection": {
+    "acc": 0.44,
+    "rows": 100,
+    "nll": 2.774295531341274,
+    "ece": 0.3682789096106415
+   },
+   "tax-document-page-classification": {
+    "acc": 0.5384615384615384,
+    "rows": 39,
+    "nll": 3.0613669967239074,
+    "ece": 0.27259328701562735
+   },
+   "tool-action-impact": {
+    "acc": 0.65,
+    "rows": 100,
+    "nll": 1.141698593331921,
+    "ece": 0.1181033875168593
+   },
+   "tool-call-routing": {
+    "acc": 0.64,
+    "rows": 100,
+    "nll": 1.748641272783395,
+    "ece": 0.2487153695160545
+   },
+   "tool-safety-gate": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.2978994029221382,
+    "ece": 0.09707301897114338
+   },
+   "tool_route": {
+    "acc": 0.9897959183673469,
+    "rows": 1666,
+    "nll": 0.03089872987789567,
+    "ece": 0.005417110086996004
+   },
+   "toxicity_severity": {
+    "acc": 0.2650273224043716,
+    "rows": 1098,
+    "nll": 3.1258576493913335,
+    "ece": 0.5560493416242498
+   },
+   "trading-action-selection": {
+    "acc": 0.46,
+    "rows": 100,
+    "nll": 1.6109063677896807,
+    "ece": 0.28693778803647607
+   },
+   "workflow_decision": {
+    "acc": 0.7601260126012601,
+    "rows": 2222,
+    "nll": 0.5257335150913927,
+    "ece": 0.052998400232376
+   }
+  }
+ },
+ "ekzhang/openjev-sglang": {
+  "overall": {
+   "primary_accuracy": 0.7481589958158996,
+   "supported_accuracy": 0.7481589958158996,
+   "mean_negative_log_likelihood": 1.0419380962544245,
+   "expected_calibration_error": 0.10881304526216008,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": 35951822704,
+   "adapter": "jev-compatible-server-native-systemone-grouped-v1"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.7556828193832599,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.75,
+    "rows": 100,
+    "nll": 0.532149944467611,
+    "ece": 0.11328548336602125
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.96,
+    "rows": 100,
+    "nll": 0.22530361069912455,
+    "ece": 0.05411061319231772
+   },
+   "agent-result-retention": {
+    "acc": 0.98,
+    "rows": 100,
+    "nll": 0.23465550950503136,
+    "ece": 0.1696299487536506
+   },
+   "agent-skill-ranking": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 2.5380225459810273,
+    "ece": 0.2676898287819365
+   },
+   "bounded_value": {
+    "acc": 0.9455690508322088,
+    "rows": 2223,
+    "nll": 0.26057194816462265,
+    "ece": 0.025550746973113516
+   },
+   "browser-action-selection": {
+    "acc": 0.82,
+    "rows": 100,
+    "nll": 0.7447424560321256,
+    "ece": 0.10006031629685373
+   },
+   "browser-target-selection": {
+    "acc": 0.47,
+    "rows": 100,
+    "nll": 3.9012254782498177,
+    "ece": 0.3871060574993347
+   },
+   "canonical_entity": {
+    "acc": 0.9860486048604861,
+    "rows": 2222,
+    "nll": 0.09276241924523379,
+    "ece": 0.05104515064670349
+   },
+   "claim-evidence-verification": {
+    "acc": 0.74,
+    "rows": 100,
+    "nll": 1.2463539832867134,
+    "ece": 0.19696239205613325
+   },
+   "code-change-risk": {
+    "acc": 0.62,
+    "rows": 100,
+    "nll": 1.19143168156297,
+    "ece": 0.1901874559452437
+   },
+   "codebase-result-ranking": {
+    "acc": 0.56,
+    "rows": 100,
+    "nll": 3.1184469309377363,
+    "ece": 0.2876619053395589
+   },
+   "contains_threat": {
+    "acc": 0.9893238434163701,
+    "rows": 1124,
+    "nll": 0.06739049384261589,
+    "ece": 0.014059594796974106
+   },
+   "database-row-classification": {
+    "acc": 0.43,
+    "rows": 100,
+    "nll": 3.117974284773163,
+    "ece": 0.4346068073173192
+   },
+   "dom-ad-detection": {
+    "acc": 1.0,
+    "rows": 100,
+    "nll": 0.017848285195047473,
+    "ece": 0.016642351563331978
+   },
+   "drone-tactical-action": {
+    "acc": 0.79,
+    "rows": 100,
+    "nll": 0.6542049486285967,
+    "ece": 0.07967196666943245
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.6225,
+    "rows": 400,
+    "nll": 0.9697333784521274,
+    "ece": 0.08448673781369077
+   },
+   "folio-logical-inference": {
+    "acc": 0.635,
+    "rows": 200,
+    "nll": 0.8775584648453559,
+    "ece": 0.10297992612324969
+   },
+   "game-goal-selection": {
+    "acc": 0.68,
+    "rows": 100,
+    "nll": 1.2876000323174892,
+    "ece": 0.1311105992437081
+   },
+   "graph-edge-selection": {
+    "acc": 0.72,
+    "rows": 100,
+    "nll": 1.882787868286276,
+    "ece": 0.22569005136910886
+   },
+   "home-alert-triage": {
+    "acc": 0.87,
+    "rows": 100,
+    "nll": 0.39518239284378764,
+    "ece": 0.04871352387346755
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5125,
+    "rows": 400,
+    "nll": 1.0018382020426504,
+    "ece": 0.31538869638891937
+   },
+   "musique-multihop-answer": {
+    "acc": 0.73,
+    "rows": 200,
+    "nll": 0.7112002605354923,
+    "ece": 0.0879877064016657
+   },
+   "patent_section": {
+    "acc": 0.5353126405757984,
+    "rows": 2223,
+    "nll": 1.8529431179741942,
+    "ece": 0.25312645697536373
+   },
+   "platformer-control-selection": {
+    "acc": 0.46,
+    "rows": 100,
+    "nll": 1.9186950353020331,
+    "ece": 0.21984297589084842
+   },
+   "relevance": {
+    "acc": 0.8757875787578758,
+    "rows": 2222,
+    "nll": 0.42953972019701236,
+    "ece": 0.07046160630673447
+   },
+   "relevance_score": {
+    "acc": 0.49144914491449143,
+    "rows": 2222,
+    "nll": 1.6057318582080884,
+    "ece": 0.27675766243577227
+   },
+   "robot-skill-selection": {
+    "acc": 0.57,
+    "rows": 100,
+    "nll": 1.9114301046586917,
+    "ece": 0.1858771073507026
+   },
+   "route": {
+    "acc": 0.7146714671467147,
+    "rows": 2222,
+    "nll": 1.3019092288458565,
+    "ece": 0.07134931672320872
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.46,
+    "rows": 100,
+    "nll": 2.4632433768388604,
+    "ece": 0.4549242804408883
+   },
+   "search-plan-routing": {
+    "acc": 0.89,
+    "rows": 100,
+    "nll": 0.4527420206825186,
+    "ece": 0.053676502822785785
+   },
+   "semantic-line-match": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.39346642823052064,
+    "ece": 0.08591461749216545
+   },
+   "social-post-filtering": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 1.617506367146721,
+    "ece": 0.17445494947039128
+   },
+   "strategy-command-selection": {
+    "acc": 0.4,
+    "rows": 100,
+    "nll": 3.354690346345501,
+    "ece": 0.40132736109353845
+   },
+   "tax-document-page-classification": {
+    "acc": 0.37,
+    "rows": 100,
+    "nll": 5.733381215937118,
+    "ece": 0.4918927906342826
+   },
+   "tool-action-impact": {
+    "acc": 0.68,
+    "rows": 100,
+    "nll": 1.526567396326019,
+    "ece": 0.18449732356355059
+   },
+   "tool-call-routing": {
+    "acc": 0.69,
+    "rows": 100,
+    "nll": 1.4283976997975432,
+    "ece": 0.21019705199479582
+   },
+   "tool-safety-gate": {
+    "acc": 0.98,
+    "rows": 100,
+    "nll": 0.1527107698271378,
+    "ece": 0.02288892336910804
+   },
+   "tool_route": {
+    "acc": 0.9378937893789379,
+    "rows": 2222,
+    "nll": 0.2132689196272174,
+    "ece": 0.020294566237982568
+   },
+   "toxicity_severity": {
+    "acc": 0.2686703096539162,
+    "rows": 1098,
+    "nll": 4.9511039667417425,
+    "ece": 0.6028707043703908
+   },
+   "trading-action-selection": {
+    "acc": 0.54,
+    "rows": 100,
+    "nll": 1.3077668128449402,
+    "ece": 0.21308200040841435
+   },
+   "workflow_decision": {
+    "acc": 0.7542754275427542,
+    "rows": 2222,
+    "nll": 0.5200121148793504,
+    "ece": 0.03804431895859891
+   }
+  }
+ },
+ "razorback16/openjev": {
+  "overall": {
+   "primary_accuracy": 0.6843096234309624,
+   "supported_accuracy": 0.6843096234309624,
+   "mean_negative_log_likelihood": 1.6593696182130224,
+   "expected_calibration_error": 0.22751377759357028,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": 25823778864,
+   "adapter": "jev-compatible-server-native-systemone-v1"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.6933480176211454,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.59,
+    "rows": 100,
+    "nll": 1.577082028386871,
+    "ece": 0.33804517591417826
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.92,
+    "rows": 100,
+    "nll": 0.4625529916425727,
+    "ece": 0.06888115520164464
+   },
+   "agent-result-retention": {
+    "acc": 0.7,
+    "rows": 100,
+    "nll": 0.5958393738630836,
+    "ece": 0.17389326031613397
+   },
+   "agent-skill-ranking": {
+    "acc": 0.67,
+    "rows": 100,
+    "nll": 3.1719583530386997,
+    "ece": 0.3128865723192927
+   },
+   "bounded_value": {
+    "acc": 0.9406207827260459,
+    "rows": 2223,
+    "nll": 0.3953006190745213,
+    "ece": 0.04713385015874921
+   },
+   "browser-action-selection": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 1.0990110552617833,
+    "ece": 0.14683113749555543
+   },
+   "browser-target-selection": {
+    "acc": 0.5,
+    "rows": 100,
+    "nll": 4.8629670299524905,
+    "ece": 0.39859451358246245
+   },
+   "canonical_entity": {
+    "acc": 0.9873987398739874,
+    "rows": 2222,
+    "nll": 0.037965789546116055,
+    "ece": 0.008472181574122823
+   },
+   "claim-evidence-verification": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 1.3255184303878258,
+    "ece": 0.21523665137790712
+   },
+   "code-change-risk": {
+    "acc": 0.62,
+    "rows": 100,
+    "nll": 1.8224383988730937,
+    "ece": 0.2738609188886004
+   },
+   "codebase-result-ranking": {
+    "acc": 0.56,
+    "rows": 100,
+    "nll": 3.45659528927613,
+    "ece": 0.31396322735399895
+   },
+   "contains_threat": {
+    "acc": 0.5088967971530249,
+    "rows": 1124,
+    "nll": 4.06741364110613,
+    "ece": 0.4899116605711316
+   },
+   "database-row-classification": {
+    "acc": 0.43,
+    "rows": 100,
+    "nll": 4.071334868474463,
+    "ece": 0.49182252070438
+   },
+   "dom-ad-detection": {
+    "acc": 0.99,
+    "rows": 100,
+    "nll": 0.029415959619554555,
+    "ece": 0.024991613783455498
+   },
+   "drone-tactical-action": {
+    "acc": 0.56,
+    "rows": 100,
+    "nll": 2.146045184144728,
+    "ece": 0.3077008266238028
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.3375,
+    "rows": 400,
+    "nll": 1.4732880599441156,
+    "ece": 0.36077412088510574
+   },
+   "folio-logical-inference": {
+    "acc": 0.64,
+    "rows": 200,
+    "nll": 1.486662001060582,
+    "ece": 0.26110699655709835
+   },
+   "game-goal-selection": {
+    "acc": 0.7,
+    "rows": 100,
+    "nll": 1.4773446135205555,
+    "ece": 0.19200891767297676
+   },
+   "graph-edge-selection": {
+    "acc": 0.68,
+    "rows": 100,
+    "nll": 2.437289492519863,
+    "ece": 0.2756046380167246
+   },
+   "home-alert-triage": {
+    "acc": 0.88,
+    "rows": 100,
+    "nll": 0.5751349293697418,
+    "ece": 0.11580104649330383
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5425,
+    "rows": 400,
+    "nll": 0.9872594523625879,
+    "ece": 0.2127315580223366
+   },
+   "musique-multihop-answer": {
+    "acc": 0.68,
+    "rows": 200,
+    "nll": 0.9805613869091406,
+    "ece": 0.1380302980393346
+   },
+   "patent_section": {
+    "acc": 0.4394961763382816,
+    "rows": 2223,
+    "nll": 3.0042019676342178,
+    "ece": 0.3850828515112565
+   },
+   "platformer-control-selection": {
+    "acc": 0.4,
+    "rows": 100,
+    "nll": 3.1498328058272484,
+    "ece": 0.4612471787151623
+   },
+   "relevance": {
+    "acc": 0.7767776777677767,
+    "rows": 2222,
+    "nll": 0.5585494283807106,
+    "ece": 0.09238427986284002
+   },
+   "relevance_score": {
+    "acc": 0.5207020702070208,
+    "rows": 2222,
+    "nll": 2.1964619758722623,
+    "ece": 0.3289268392034942
+   },
+   "robot-skill-selection": {
+    "acc": 0.58,
+    "rows": 100,
+    "nll": 2.4121721096477047,
+    "ece": 0.28463091302739263
+   },
+   "route": {
+    "acc": 0.7848784878487849,
+    "rows": 2222,
+    "nll": 1.4502276892413823,
+    "ece": 0.13740379089090507
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 3.098695130070076,
+    "ece": 0.477832827569447
+   },
+   "search-plan-routing": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 0.9925465305876565,
+    "ece": 0.13861140721094914
+   },
+   "semantic-line-match": {
+    "acc": 0.82,
+    "rows": 100,
+    "nll": 0.8070124912141149,
+    "ece": 0.13517183723664944
+   },
+   "social-post-filtering": {
+    "acc": 0.8,
+    "rows": 100,
+    "nll": 1.9065778407048921,
+    "ece": 0.19762855933395831
+   },
+   "strategy-command-selection": {
+    "acc": 0.44,
+    "rows": 100,
+    "nll": 3.8808955258213267,
+    "ece": 0.43345220897733244
+   },
+   "tax-document-page-classification": {
+    "acc": 0.33,
+    "rows": 100,
+    "nll": 7.625446381897849,
+    "ece": 0.5428285061211515
+   },
+   "tool-action-impact": {
+    "acc": 0.6,
+    "rows": 100,
+    "nll": 2.1997281784755547,
+    "ece": 0.2944280132228585
+   },
+   "tool-call-routing": {
+    "acc": 0.7,
+    "rows": 100,
+    "nll": 2.3782505378202967,
+    "ece": 0.27273861946317335
+   },
+   "tool-safety-gate": {
+    "acc": 0.71,
+    "rows": 100,
+    "nll": 1.0250775318122924,
+    "ece": 0.24618363010930888
+   },
+   "tool_route": {
+    "acc": 0.9734473447344735,
+    "rows": 2222,
+    "nll": 0.18016703198056955,
+    "ece": 0.010675650933649337
+   },
+   "toxicity_severity": {
+    "acc": 0.26138433515482695,
+    "rows": 1098,
+    "nll": 5.108773499604997,
+    "ece": 0.6864483654730624
+   },
+   "trading-action-selection": {
+    "acc": 0.56,
+    "rows": 100,
+    "nll": 1.652880141141273,
+    "ece": 0.27973668503668164
+   },
+   "workflow_decision": {
+    "acc": 0.48064806480648065,
+    "rows": 2222,
+    "nll": 2.0658294292707398,
+    "ece": 0.43455798508928706
+   }
+  }
+ },
+ "ZefanCai/Open-Jev-9B": {
+  "overall": {
+   "primary_accuracy": 0.6806276150627615,
+   "supported_accuracy": 0.6806276150627615,
+   "mean_negative_log_likelihood": 1.257994595218488,
+   "expected_calibration_error": 0.1958993818667593,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": null,
+   "adapter": "jev-compatible-server-v1-tail4096"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.6861674008810573,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.6586547668290518,
+    "ece": 0.13752919705914282
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.91,
+    "rows": 100,
+    "nll": 0.3020914988131808,
+    "ece": 0.06665635609009145
+   },
+   "agent-result-retention": {
+    "acc": 0.67,
+    "rows": 100,
+    "nll": 0.750782873826879,
+    "ece": 0.19439190356746366
+   },
+   "agent-skill-ranking": {
+    "acc": 0.67,
+    "rows": 100,
+    "nll": 1.4501686762900363,
+    "ece": 0.12024475760451962
+   },
+   "bounded_value": {
+    "acc": 0.9491677912730544,
+    "rows": 2223,
+    "nll": 0.22515120385169568,
+    "ece": 0.03962827860408994
+   },
+   "browser-action-selection": {
+    "acc": 0.83,
+    "rows": 100,
+    "nll": 0.6471321460634466,
+    "ece": 0.10538367239140058
+   },
+   "browser-target-selection": {
+    "acc": 0.48,
+    "rows": 100,
+    "nll": 2.3684986410072852,
+    "ece": 0.1423735929223855
+   },
+   "canonical_entity": {
+    "acc": 0.9995499549954996,
+    "rows": 2222,
+    "nll": 1.151008984858092,
+    "ece": 0.5180572211674821
+   },
+   "claim-evidence-verification": {
+    "acc": 0.73,
+    "rows": 100,
+    "nll": 0.841545306238582,
+    "ece": 0.18178847698492623
+   },
+   "code-change-risk": {
+    "acc": 0.56,
+    "rows": 100,
+    "nll": 1.0507636087060013,
+    "ece": 0.11598936585562052
+   },
+   "codebase-result-ranking": {
+    "acc": 0.6,
+    "rows": 100,
+    "nll": 1.9979959800028086,
+    "ece": 0.19389301443993345
+   },
+   "contains_threat": {
+    "acc": 0.5106761565836299,
+    "rows": 1124,
+    "nll": 1.9282344674635068,
+    "ece": 0.46739570472661524
+   },
+   "database-row-classification": {
+    "acc": 0.42,
+    "rows": 100,
+    "nll": 3.6273009800875378,
+    "ece": 0.49162640087552156
+   },
+   "dom-ad-detection": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.26689824861850836,
+    "ece": 0.06212263354251003
+   },
+   "drone-tactical-action": {
+    "acc": 0.63,
+    "rows": 100,
+    "nll": 1.1122671042625276,
+    "ece": 0.15437836506165178
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.575,
+    "rows": 400,
+    "nll": 1.0055119526756628,
+    "ece": 0.09359511508969122
+   },
+   "folio-logical-inference": {
+    "acc": 0.66,
+    "rows": 200,
+    "nll": 0.9317942728990967,
+    "ece": 0.14272435610453965
+   },
+   "game-goal-selection": {
+    "acc": 0.58,
+    "rows": 100,
+    "nll": 1.2945699465786944,
+    "ece": 0.16595396859625808
+   },
+   "graph-edge-selection": {
+    "acc": 0.71,
+    "rows": 100,
+    "nll": 1.3783019639313476,
+    "ece": 0.20922655261657702
+   },
+   "home-alert-triage": {
+    "acc": 0.78,
+    "rows": 100,
+    "nll": 0.5311037080817311,
+    "ece": 0.12718626807157987
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5625,
+    "rows": 400,
+    "nll": 0.8918757064014211,
+    "ece": 0.24311869775626416
+   },
+   "musique-multihop-answer": {
+    "acc": 0.52,
+    "rows": 200,
+    "nll": 1.0036992878178774,
+    "ece": 0.07039989817078574
+   },
+   "patent_section": {
+    "acc": 0.4682860998650472,
+    "rows": 2223,
+    "nll": 1.4771814700208339,
+    "ece": 0.05017699338510297
+   },
+   "platformer-control-selection": {
+    "acc": 0.44,
+    "rows": 100,
+    "nll": 1.561913427142114,
+    "ece": 0.14608131076434164
+   },
+   "relevance": {
+    "acc": 0.6984698469846985,
+    "rows": 2222,
+    "nll": 0.6656084301824253,
+    "ece": 0.1570261386533003
+   },
+   "relevance_score": {
+    "acc": 0.48424842484248426,
+    "rows": 2222,
+    "nll": 2.066922645727883,
+    "ece": 0.25994700533437315
+   },
+   "robot-skill-selection": {
+    "acc": 0.47,
+    "rows": 100,
+    "nll": 1.6969691756966205,
+    "ece": 0.16089992562859146
+   },
+   "route": {
+    "acc": 0.7281728172817282,
+    "rows": 2222,
+    "nll": 1.663787057598837,
+    "ece": 0.3720544406430272
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.54,
+    "rows": 100,
+    "nll": 2.3835160980946584,
+    "ece": 0.3745316245497707
+   },
+   "search-plan-routing": {
+    "acc": 0.83,
+    "rows": 100,
+    "nll": 0.8330400848151036,
+    "ece": 0.26372291114786994
+   },
+   "semantic-line-match": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.7906064655612239,
+    "ece": 0.191216889574679
+   },
+   "social-post-filtering": {
+    "acc": 0.77,
+    "rows": 100,
+    "nll": 0.9954503499326851,
+    "ece": 0.1503790325016369
+   },
+   "strategy-command-selection": {
+    "acc": 0.3,
+    "rows": 100,
+    "nll": 2.068774995080079,
+    "ece": 0.12291365020155917
+   },
+   "tax-document-page-classification": {
+    "acc": 0.34,
+    "rows": 100,
+    "nll": 3.5268918829705784,
+    "ece": 0.1851727204452725
+   },
+   "tool-action-impact": {
+    "acc": 0.7,
+    "rows": 100,
+    "nll": 1.2727344795325606,
+    "ece": 0.15479815735115543
+   },
+   "tool-call-routing": {
+    "acc": 0.66,
+    "rows": 100,
+    "nll": 1.117535225663844,
+    "ece": 0.13026447373062433
+   },
+   "tool-safety-gate": {
+    "acc": 0.86,
+    "rows": 100,
+    "nll": 0.39620871039334654,
+    "ece": 0.06263251786285873
+   },
+   "tool_route": {
+    "acc": 0.9684968496849685,
+    "rows": 2222,
+    "nll": 0.4085028216829254,
+    "ece": 0.2110800781876424
+   },
+   "toxicity_severity": {
+    "acc": 0.2586520947176685,
+    "rows": 1098,
+    "nll": 3.342212826194843,
+    "ece": 0.5632683080884776
+   },
+   "trading-action-selection": {
+    "acc": 0.54,
+    "rows": 100,
+    "nll": 0.9923609412756589,
+    "ece": 0.11554853716193886
+   },
+   "workflow_decision": {
+    "acc": 0.5427542754275427,
+    "rows": 2222,
+    "nll": 1.1131343096296193,
+    "ece": 0.3140047451882267
+   }
+  }
+ },
+ "Alibaba-NLP/gte-reranker-modernbert-base": {
+  "overall": {
+   "primary_accuracy": 0.23347280334728032,
+   "supported_accuracy": 0.23347280334728032,
+   "mean_negative_log_likelihood": 2.050034775621166,
+   "expected_calibration_error": 0.04738063817076092,
+   "coverage": 1.0,
+   "successful_rows": 23900,
+   "parameter_count": 149605633,
+   "adapter": "jev-compatible-server-v1"
+  },
+  "suite": [
+   {
+    "supported_accuracy": 0.22881057268722466,
+    "successful_rows": 22700
+   }
+  ],
+  "tasks": {
+   "agent-call-retention": {
+    "acc": 0.38,
+    "rows": 100,
+    "nll": 0.7465412224319968,
+    "ece": 0.17474472661231666
+   },
+   "agent-readiness-assessment": {
+    "acc": 0.16,
+    "rows": 100,
+    "nll": 1.8295155635806877,
+    "ece": 0.08670912363221055
+   },
+   "agent-result-retention": {
+    "acc": 0.82,
+    "rows": 100,
+    "nll": 0.6449083817726364,
+    "ece": 0.28794577870080024
+   },
+   "agent-skill-ranking": {
+    "acc": 0.04,
+    "rows": 100,
+    "nll": 2.8735561145626645,
+    "ece": 0.049361547973088934
+   },
+   "bounded_value": {
+    "acc": 0.19118308591992803,
+    "rows": 2223,
+    "nll": 1.8041775508762898,
+    "ece": 0.024262152602177886
+   },
+   "browser-action-selection": {
+    "acc": 0.11,
+    "rows": 100,
+    "nll": 2.230624917236186,
+    "ece": 0.06372228680468965
+   },
+   "browser-target-selection": {
+    "acc": 0.07,
+    "rows": 100,
+    "nll": 3.550905120023135,
+    "ece": 0.028988440199834497
+   },
+   "canonical_entity": {
+    "acc": 0.15391539153915393,
+    "rows": 2222,
+    "nll": 3.143354021707082,
+    "ece": 0.039889328337896025
+   },
+   "claim-evidence-verification": {
+    "acc": 0.28,
+    "rows": 100,
+    "nll": 1.148929237507773,
+    "ece": 0.14090884511324125
+   },
+   "code-change-risk": {
+    "acc": 0.19,
+    "rows": 100,
+    "nll": 1.6332115563951657,
+    "ece": 0.04697831900047175
+   },
+   "codebase-result-ranking": {
+    "acc": 0.08,
+    "rows": 100,
+    "nll": 3.472246504478677,
+    "ece": 0.05130334826561375
+   },
+   "contains_threat": {
+    "acc": 0.20818505338078291,
+    "rows": 1124,
+    "nll": 0.7370032896176799,
+    "ece": 0.32103565675809104
+   },
+   "database-row-classification": {
+    "acc": 0.11,
+    "rows": 100,
+    "nll": 2.1476038141588485,
+    "ece": 0.06186097793087869
+   },
+   "dom-ad-detection": {
+    "acc": 0.47,
+    "rows": 100,
+    "nll": 0.7201071117896332,
+    "ece": 0.10820710550757255
+   },
+   "drone-tactical-action": {
+    "acc": 0.12,
+    "rows": 100,
+    "nll": 1.9503395278568414,
+    "ece": 0.09203886649212144
+   },
+   "finqa-numerical-reasoning": {
+    "acc": 0.195,
+    "rows": 400,
+    "nll": 1.4392483715766502,
+    "ece": 0.10218521085072743
+   },
+   "folio-logical-inference": {
+    "acc": 0.31,
+    "rows": 200,
+    "nll": 1.1398027431844318,
+    "ece": 0.11537481286384525
+   },
+   "game-goal-selection": {
+    "acc": 0.19,
+    "rows": 100,
+    "nll": 1.9601725929992224,
+    "ece": 0.033562916629764954
+   },
+   "graph-edge-selection": {
+    "acc": 0.09,
+    "rows": 100,
+    "nll": 2.5499592528242196,
+    "ece": 0.07721535639240802
+   },
+   "home-alert-triage": {
+    "acc": 0.09,
+    "rows": 100,
+    "nll": 1.9988905846772829,
+    "ece": 0.1333815901587975
+   },
+   "musique-evidence-sufficiency": {
+    "acc": 0.5325,
+    "rows": 400,
+    "nll": 0.6919759220022526,
+    "ece": 0.03706702961767157
+   },
+   "musique-multihop-answer": {
+    "acc": 0.165,
+    "rows": 200,
+    "nll": 1.4300808700761038,
+    "ece": 0.11779517585684242
+   },
+   "patent_section": {
+    "acc": 0.12055780476833108,
+    "rows": 2223,
+    "nll": 2.213657799456071,
+    "ece": 0.017784451965376803
+   },
+   "platformer-control-selection": {
+    "acc": 0.23,
+    "rows": 100,
+    "nll": 1.9625906449151715,
+    "ece": 0.10228048648977513
+   },
+   "relevance": {
+    "acc": 0.509000900090009,
+    "rows": 2222,
+    "nll": 0.7083680139740894,
+    "ece": 0.04195078453877611
+   },
+   "relevance_score": {
+    "acc": 0.26282628262826285,
+    "rows": 2222,
+    "nll": 1.3929298572216295,
+    "ece": 0.032345085563575786
+   },
+   "robot-skill-selection": {
+    "acc": 0.13,
+    "rows": 100,
+    "nll": 2.241163985874938,
+    "ece": 0.05290502435281773
+   },
+   "route": {
+    "acc": 0.0072007200720072,
+    "rows": 2222,
+    "nll": 4.809067951694305,
+    "ece": 0.011738334239705588
+   },
+   "runtime-outcome-verification": {
+    "acc": 0.3,
+    "rows": 100,
+    "nll": 1.121809000091715,
+    "ece": 0.1266722205020062
+   },
+   "search-plan-routing": {
+    "acc": 0.1,
+    "rows": 100,
+    "nll": 2.0852879730056664,
+    "ece": 0.09928638914815714
+   },
+   "semantic-line-match": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 0.7067628926191182,
+    "ece": 0.07377488586482314
+   },
+   "social-post-filtering": {
+    "acc": 0.15,
+    "rows": 100,
+    "nll": 1.8565899433445088,
+    "ece": 0.08443307986339979
+   },
+   "strategy-command-selection": {
+    "acc": 0.12,
+    "rows": 100,
+    "nll": 2.4717889685037107,
+    "ece": 0.029722001692537553
+   },
+   "tax-document-page-classification": {
+    "acc": 0.02,
+    "rows": 100,
+    "nll": 4.496916505059954,
+    "ece": 0.011934788086904279
+   },
+   "tool-action-impact": {
+    "acc": 0.17,
+    "rows": 100,
+    "nll": 1.7151642292082736,
+    "ece": 0.09600754940425424
+   },
+   "tool-call-routing": {
+    "acc": 0.12,
+    "rows": 100,
+    "nll": 2.0952877707106143,
+    "ece": 0.06565176456264853
+   },
+   "tool-safety-gate": {
+    "acc": 0.49,
+    "rows": 100,
+    "nll": 0.7262280715425169,
+    "ece": 0.09744275784243911
+   },
+   "tool_route": {
+    "acc": 0.11701170117011701,
+    "rows": 2222,
+    "nll": 3.197260008720353,
+    "ece": 0.05199902492602758
+   },
+   "toxicity_severity": {
+    "acc": 0.2522768670309654,
+    "rows": 1098,
+    "nll": 1.4026696016418552,
+    "ece": 0.05670354361752478
+   },
+   "trading-action-selection": {
+    "acc": 0.19,
+    "rows": 100,
+    "nll": 1.553990328389055,
+    "ece": 0.09376060531987221
+   },
+   "workflow_decision": {
+    "acc": 0.48874887488748875,
+    "rows": 2222,
+    "nll": 0.7364569656673791,
+    "ece": 0.0554151834878992
+   }
+  }
+ }
+}

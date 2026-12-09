@@ -1,8 +1,15 @@
 # OpenJev run registry: one entry per training run (scheme: docs/VERSIONING.md).
 # Read and written by tools/registry.py (list, show, resolve, build, verify-build, reproduce, record);
 # checked by tests/test_registry.py. `record` rewrites this file, so keep notes in `notes:` fields, not in comments.
+# Owners. Entries below are history and keep the literal owners they ran under (Kaggle piyushsar, Hugging Face psar).
+# tools/registry.py substitutes the placeholders {hf_owner} (env HF_OWNER), {kaggle_owner} (env KAGGLE_OWNER) and
+# {hf_data_owner} (env HF_DATA_OWNER, else defaults.hf_data_owner) in every string when it reads this file, so a fork can
+# write new entries with placeholders instead of its own names. Literal values keep working unchanged.
+# defaults.hf_data_owner = owner of the PUBLIC upstream data repos that every checkout only reads; set HF_DATA_OWNER to
+# read your own copy. Your outputs (Kaggle kernels, HF checkpoints, bucket) always go to KAGGLE_OWNER / HF_OWNER.
 schema: 1
 id_format: <stage>-d<data>-<NN>
+defaults: {hf_data_owner: psar}
 datasets:
   d1:
     desc: 8 public decision sources (banking77, clinc150, diplomacy, helpsteer3, lichess puzzles, pokerbench, prm800k, support
@@ -291,15 +298,15 @@ runs:
   stage: sft
   data: d2
   parent: sft-d2-01
-  status: running
+  status: complete   # 3000 steps, 2 sessions; session 2 = kernel v3 (resume 1800-3000)
   profile: sft-d2-02
   kernel: piyushsar/openjev-sft-d2-02
-  running_kernel: contributor-account/openjev-sft-d2-02   # account contributor-account (KAGGLE_CONFIG_DIR=~/.kaggle-contributor), 2 x T4; v2 pushed 2026-12-04 with TOKEN_BUDGET=2048, BACKEND_IMPL=unsloth, INIT_FROM_DATASET=openjev-sft-d2-01-ckpt, DATA_SOURCE=kaggle
+  running_kernel: '{alt_kaggle_owner}/openjev-sft-d2-02'   # contributor account (KAGGLE_CONFIG_DIR=$ALT_KAGGLE_CONFIG_DIR), 2 x T4; v2 pushed 2026-12-04 with TOKEN_BUDGET=2048, BACKEND_IMPL=unsloth, INIT_FROM_DATASET=openjev-sft-d2-01-ckpt, DATA_SOURCE=kaggle
   issue: 16
-  accounts_alt: contributor-account
-  alt_datasets: [contributor-account/openjev-prism-data, contributor-account/openjev-data-v2, contributor-account/openjev-data-d2-02, contributor-account/openjev-sft-d2-01-ckpt]
-  alt_sha256_table: docs/kaggle_mirror_contributor-account.sha256
-  alt_build: 'KAGGLE_OWNER=contributor-account INIT_FROM_DATASET=openjev-sft-d2-01-ckpt tools/registry.py build sft-d2-02; push with KAGGLE_CONFIG_DIR=~/.kaggle-contributor (OWNER=contributor-account kaggle/prism/push.sh); staged, not pushed: build/repro/sft-d2-02/train-contributor'
+  accounts_alt: '{alt_kaggle_owner}'
+  alt_datasets: ['{alt_kaggle_owner}/openjev-prism-data', '{alt_kaggle_owner}/openjev-data-v2', '{alt_kaggle_owner}/openjev-data-d2-02', '{alt_kaggle_owner}/openjev-sft-d2-01-ckpt']
+  alt_sha256_table: docs/kaggle_mirror_alt.sha256
+  alt_build: 'KAGGLE_OWNER={alt_kaggle_owner} INIT_FROM_DATASET=openjev-sft-d2-01-ckpt tools/registry.py build sft-d2-02; push with KAGGLE_CONFIG_DIR=$ALT_KAGGLE_CONFIG_DIR (OWNER={alt_kaggle_owner} kaggle/prism/push.sh); staged, not pushed: build/repro/sft-d2-02/train-alt'
   out_dir: out/sft-d2-02
   build_env: {DDP: '1', EXTRA_DATASET_SOURCES: '', BACKEND_IMPL: unsloth}
   code_commit: null
@@ -325,12 +332,19 @@ runs:
     eval_max: 2001
     backend: unsloth
     init: sft-d2-01 best (kernel output piyushsar/openjev-prism-sft-v2 v3, out/sft_v2/best)
-  checkpoints: {}
+  best_step: 1800   # selected by val NLL
+  checkpoints: {best: 'psar/openjev-ckpts sft-d2-02/best (step 1800) - NOT YET UPLOADED/HASHED'}
   hf_inputs:   # DATA_SOURCE=hf: tools/registry.py hf-manifest sft-d2-02 (data pins of datasets.d2 + extra_hf_pins, init from sft-d2-01 hf_bucket)
     extra_data: true
     init: sft-d2-01
     resume: {bucket: psar/openjev-ckpts, prefix: sft-d2-02/, interval: 120}   # periodic upload of out/sft-d2-02/{resume,best,DONE.json,logs}
-  evals: []
+  evals:
+    - {set: valmix_d2_02, step: 1800, acc: 0.8529, nll: 0.355, ece: 0.0128}
+    - {set: valmix_d2_02, step: 3000, acc: 0.8646, nll: 0.370, ece: 0.020}
+    - {set: db_heldout_v2, step: 1800, acc: 0.7705, se: 0.0088, no_contam: 0.7573}
+    - {set: w2c_test, step: 1800, acc: 0.5901, macro: 0.608, ece: 0.30, recall: {call_tool: 0.171, ask: 0.894, cannot: 0.761}}
+  logs: docs/runs/sft-d2-02/   # session1_steps0-1500.log, session2_steps1800-3000.log, per_source_val.md
+  repro_gaps: 'code_commit unknown (doc cites e3e935f); seed not passed (train_prism default 0); base model revision unpinned; best ckpt not hashed'
   notes: 'Tool-calling SFT. Mix by sampling weight: tool-call sets 60% (tool_calling_cf, tool_calling_extra, when2call.train,
     toolace_select.train; n**0.5 split), replay 40% (d2 groups without tool_calling at 34% + DecisionBench train rows of the 4
     weak tasks toxicity_severity, patent_section, relevance_score, musique-evidence-sufficiency at 6%). Extra data is the Kaggle
@@ -340,7 +354,7 @@ runs:
     piyushsar/openjev-data-d2-02 v1, HF psar/openjev-data-v2 folder d2_02/): d2_02_cf_train 65c95449, d2_02_extra_train dd67cb59,
     d2_02_dbweak_train 0888062a, d2_02_valmix 4c498c09, weights_d2_02.json 77ec69eb. Smoke (50 steps, SMOKE_STEPS=50, kernel
     piyushsar/openjev-sft-d2-02-smoke v1, code f329f94) pushed 2026-12-03, queued on Kaggle; the full run is pushed only after
-    it is clean. Full run pushed 2026-12-04 on contributor-account/openjev-sft-d2-02 (Unsloth backend, --token-budget 2048 instead of
+    it is clean. Full run pushed 2026-12-04 on {alt_kaggle_owner}/openjev-sft-d2-02 (Unsloth backend, --token-budget 2048 instead of
     --max-tokens-per-micro 12288; gradient identical across budgets, 2048 fastest in r11). The 8192 version (v1) started and was replaced
     by v2 after a few minutes, no steps kept.'
 - id: probe-d2-01

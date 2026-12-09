@@ -24,6 +24,21 @@ REG = R.load()
 RUNS = REG["runs"]
 BUILDABLE = [r for r in RUNS if r.get("profile")]
 ID_RE = re.compile(r"^(sft|rl|probe)-d(\d+)-(\d{2})$")
+OWN, HFO = "forker", "forker-hf"   # the owners every test runs as; nothing here depends on who ran the registry's history
+REG_OWNER = RUNS[0]["kernel"].split("/")[0]   # literal Kaggle owner recorded in the registry's history entries
+
+
+def own(ref):
+    """A registry reference ("<recorded owner>/<slug>" or "{owner}/..") as build.sh stages it for OWN."""
+    return ref.replace("{owner}", OWN).replace("{kaggle_owner}", OWN).replace(REG_OWNER + "/", OWN + "/")
+
+
+@pytest.fixture(autouse=True)
+def owners(monkeypatch):
+    monkeypatch.setenv("KAGGLE_OWNER", OWN)
+    monkeypatch.setenv("HF_OWNER", HFO)
+    for k in ("OWNER", "KAGGLE_USERNAME", "HF_DATA_OWNER"):
+        monkeypatch.delenv(k, raising=False)
 
 
 def entry_literal(name):
@@ -102,7 +117,7 @@ def stub_data(tmp_path_factory):
 
 
 def stage(tmp, data, profile, extra=None):
-    env = {**os.environ, "PROFILE": profile, "BUILD_OUT": str(tmp), "DATA_DIR": str(data), "KAGGLE_OWNER": "piyushsar",
+    env = {**os.environ, "PROFILE": profile, "BUILD_OUT": str(tmp), "DATA_DIR": str(data), "KAGGLE_OWNER": OWN,
            "DATA_SOURCE": "kaggle"}   # hf is the default; these runs have no hf_inputs
     env.pop("EXTRA_DATASET_SOURCES", None)
     env.pop("EXTRA_KERNEL_SOURCES", None)
@@ -115,26 +130,26 @@ def stage(tmp, data, profile, extra=None):
 @pytest.mark.skipif(not shutil.which("zip"), reason="zip not installed")
 @pytest.mark.parametrize("run", BUILDABLE, ids=[r["id"] for r in BUILDABLE])
 def test_build_sh_stages_every_run(run, stub_data, tmp_path):
-    env = {k: str(v).replace("{owner}", "piyushsar") for k, v in (run.get("build_env") or {}).items()}
+    env = {k: own(str(v)) for k, v in (run.get("build_env") or {}).items()}
     meta, baked = stage(tmp_path / "id", stub_data, run["id"], env)
-    assert meta["id"] == run["kernel"], (meta["id"], run["kernel"])
+    assert meta["id"] == own(run["kernel"]), (meta["id"], run["kernel"])
     assert baked["env"]["PROFILE"] == run["id"]
     assert baked["env"]["DDP"] == "1"
     for ds in REG["datasets"][run["data"]]["kaggle"]:
-        assert ds in meta["dataset_sources"], (run["id"], ds)
+        assert own(ds) in meta["dataset_sources"], (run["id"], ds)
     parent = R.runs_by_id(REG).get(run.get("parent"))
     ck = (parent or {}).get("checkpoints", {})
     # the parent checkpoint is attached: as a checkpoint dataset or as the parent kernel's output
     if parent and run["stage"] != "probe":
         attached = set(meta["dataset_sources"]) | set(meta["kernel_sources"])
-        assert ck.get("kaggle_dataset") in attached or parent["kernel"] in attached, (run["id"], attached)
+        assert own(ck.get("kaggle_dataset") or "") in attached or own(parent["kernel"]) in attached, (run["id"], attached)
 
 
 @pytest.mark.skipif(not shutil.which("zip"), reason="zip not installed")
 def test_build_sh_owner_and_init_dataset(stub_data, tmp_path):
     """OWNER= rewrites every owner; INIT_FROM_DATASET= swaps the sft-d2-01 kernel output for a dataset; the default is unchanged."""
     dflt, _ = stage(tmp_path / "d", stub_data, "sft-d2-02", {"EXTRA_DATASET_SOURCES": ""})
-    assert dflt["kernel_sources"] == ["piyushsar/openjev-prism-sft-v2"] and dflt["id"] == "piyushsar/openjev-sft-d2-02"
+    assert dflt["kernel_sources"] == [f"{OWN}/openjev-prism-sft-v2"] and dflt["id"] == f"{OWN}/openjev-sft-d2-02"
     env = {"KAGGLE_OWNER": "", "OWNER": "someone", "INIT_FROM_DATASET": "openjev-sft-d2-01-ckpt"}
     alt, _ = stage(tmp_path / "a", stub_data, "sft-d2-02", env)
     assert alt["id"] == "someone/openjev-sft-d2-02" and alt["kernel_sources"] == []
@@ -147,7 +162,7 @@ def test_build_sh_owner_and_init_dataset(stub_data, tmp_path):
 def test_build_sh_legacy_profile_names(legacy, stub_data, tmp_path):
     """PROFILE=<old name> stages exactly what PROFILE=<run id> stages (same kernel, sources, baked env)."""
     run = R.runs_by_id(REG)[ALIASES[legacy]]
-    env = {k: str(v).replace("{owner}", "piyushsar") for k, v in (run.get("build_env") or {}).items()}
+    env = {k: own(str(v)) for k, v in (run.get("build_env") or {}).items()}
     assert stage(tmp_path / "legacy", stub_data, legacy, env) == stage(tmp_path / "id", stub_data, run["id"], env)
 
 
@@ -230,8 +245,8 @@ def test_collect_and_upload_artifacts(tmp_path):
     assert "hf_commit" not in run["checkpoints"]
     api = Api()
     R.upload_artifacts(reg, run, out, api, dry=False)
-    assert ("psar/openjev-ckpts", "sft-x/out/sft-x/best/heads.pt") in api.added
-    assert api.branches == [("psar/openjev-gemma4-e2b-prism", "sft-x")] and api.folders[0][2] == "sft-x"
+    assert (f"{HFO}/openjev-ckpts", "sft-x/out/sft-x/best/heads.pt") in api.added
+    assert api.branches == [(f"{HFO}/openjev-gemma4-e2b-prism", "sft-x")] and api.folders[0][2] == "sft-x"
     ck = run["checkpoints"]
     assert ck["hf_commit"] == "a" * 40 and ck["hf_bucket"]["prefix"] == "sft-x/out/sft-x/best/"
     assert ck["hf_bucket"]["sha256"]["heads.pt"] == R.sha(sd / "best" / "heads.pt")
@@ -241,4 +256,22 @@ def test_collect_and_upload_artifacts(tmp_path):
 def test_push_sh_checks_hf_pins_before_pushing():
     src = (ROOT / "kaggle/prism/push.sh").read_text()
     assert src.index("hf_preflight.py") < src.index("datasets version") and "python -I" in src
-    assert "cat \"${HF_TOKEN_FILE" in src and "echo \"$HF_TOKEN" not in src
+    assert "HF_TOKEN_FILE" not in src and ".hf-buddha" not in src and "cat " not in src and "echo \"$HF_TOKEN" not in src
+
+
+def test_owner_placeholders_and_literals(monkeypatch):
+    """expand() fills {hf_owner} / {kaggle_owner} / {hf_data_owner}, leaves literal history values alone, and stops with a
+    clear message when a stage needs an owner that is not set."""
+    reg = {"defaults": {"hf_data_owner": "upstream"},
+           "x": ["{hf_owner}/a", "{kaggle_owner}/b", "{hf_data_owner}/c", "literal/d"]}
+    assert R.expand(reg)["x"] == [f"{HFO}/a", f"{OWN}/b", "upstream/c", "literal/d"]
+    monkeypatch.setenv("HF_DATA_OWNER", "mine")
+    assert R.expand(reg)["x"][2] == "mine/c"
+    for k in ("HF_OWNER", "KAGGLE_OWNER"):
+        monkeypatch.delenv(k)
+    assert R.expand(reg)["x"][:2] == ["{hf_owner}/a", "{kaggle_owner}/b"]
+    with pytest.raises(SystemExit, match="set HF_OWNER=<your HF user>"):
+        R.hf_owner()
+    with pytest.raises(SystemExit, match="set KAGGLE_OWNER=<your Kaggle user>"):
+        R.kaggle_owner()
+    assert R.hf_data_owner() == "mine" and R.load()["defaults"]["hf_data_owner"]

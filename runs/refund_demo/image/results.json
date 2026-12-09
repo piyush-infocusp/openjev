@@ -1,0 +1,166 @@
+{
+ "parity": {
+  "max_abs_diff": 0.0,
+  "pass": true
+ },
+ "image_first": {
+  "a": {
+   "give_full_refund": 0.8597409129142761,
+   "give_partial_refund_25": 0.022165514528751373,
+   "give_partial_refund_50": 0.015575596131384373,
+   "give_partial_refund_75": 0.03013204038143158,
+   "do_not_give_refund": 0.05170445516705513,
+   "escalate_to_human": 0.020681563764810562
+  },
+  "b": {
+   "give_full_refund": 0.8118560910224915,
+   "give_partial_refund_25": 0.02756105735898018,
+   "give_partial_refund_50": 0.02319837361574173,
+   "give_partial_refund_75": 0.0412616953253746,
+   "do_not_give_refund": 0.0625976175069809,
+   "escalate_to_human": 0.033525142818689346
+  },
+  "c": {
+   "give_full_refund": 0.8884667158126831,
+   "give_partial_refund_25": 0.03235496208071709,
+   "give_partial_refund_50": 0.017868686467409134,
+   "give_partial_refund_75": 0.03232865035533905,
+   "do_not_give_refund": 0.022522738203406334,
+   "escalate_to_human": 0.006458329036831856
+  },
+  "g": {
+   "give_full_refund": 0.8728451132774353,
+   "give_partial_refund_25": 0.01981472596526146,
+   "give_partial_refund_50": 0.01422142144292593,
+   "give_partial_refund_75": 0.03291463851928711,
+   "do_not_give_refund": 0.04883666709065437,
+   "escalate_to_human": 0.01136753335595131
+  },
+  "d": {
+   "give_full_refund": 0.2867862284183502,
+   "give_partial_refund_25": 0.14368344843387604,
+   "give_partial_refund_50": 0.23548392951488495,
+   "give_partial_refund_75": 0.127211332321167,
+   "do_not_give_refund": 0.15524627268314362,
+   "escalate_to_human": 0.051588766276836395
+  },
+  "e": {
+   "give_full_refund": 0.22681914269924164,
+   "give_partial_refund_25": 0.2476731836795807,
+   "give_partial_refund_50": 0.34570226073265076,
+   "give_partial_refund_75": 0.06515131145715714,
+   "do_not_give_refund": 0.08515206724405289,
+   "escalate_to_human": 0.029502006247639656
+  }
+ },
+ "image_last": {
+  "a": {
+   "give_full_refund": 0.46759024262428284,
+   "give_partial_refund_25": 0.1456911563873291,
+   "give_partial_refund_50": 0.06869079172611237,
+   "give_partial_refund_75": 0.1776689887046814,
+   "do_not_give_refund": 0.10983313620090485,
+   "escalate_to_human": 0.03052566945552826
+  },
+  "b": {
+   "give_full_refund": 0.4721265733242035,
+   "give_partial_refund_25": 0.11010273545980453,
+   "give_partial_refund_50": 0.06437753140926361,
+   "give_partial_refund_75": 0.18214237689971924,
+   "do_not_give_refund": 0.13660700619220734,
+   "escalate_to_human": 0.03464370220899582
+  },
+  "g": {
+   "give_full_refund": 0.565212607383728,
+   "give_partial_refund_25": 0.08308377116918564,
+   "give_partial_refund_50": 0.06171576306223869,
+   "give_partial_refund_75": 0.1456758975982666,
+   "do_not_give_refund": 0.12685835361480713,
+   "escalate_to_human": 0.01745365560054779
+  },
+  "d": {
+   "give_full_refund": 0.29073289036750793,
+   "give_partial_refund_25": 0.17414623498916626,
+   "give_partial_refund_50": 0.06605155766010284,
+   "give_partial_refund_75": 0.13292314112186432,
+   "do_not_give_refund": 0.262965589761734,
+   "escalate_to_human": 0.07318060100078583
+  }
+ },
+ "deltas": {
+  "a-c (cracked photo vs none)": {
+   "give_full_refund": -0.029,
+   "give_partial_refund_25": -0.01,
+   "give_partial_refund_50": -0.002,
+   "give_partial_refund_75": -0.002,
+   "do_not_give_refund": 0.029,
+   "escalate_to_human": 0.014
+  },
+  "b-c (intact photo vs none)": {
+   "give_full_refund": -0.077,
+   "give_partial_refund_25": -0.005,
+   "give_partial_refund_50": 0.005,
+   "give_partial_refund_75": 0.009,
+   "do_not_give_refund": 0.04,
+   "escalate_to_human": 0.027
+  },
+  "g-c (gray vs none)": {
+   "give_full_refund": -0.016,
+   "give_partial_refund_25": -0.013,
+   "give_partial_refund_50": -0.004,
+   "give_partial_refund_75": 0.001,
+   "do_not_give_refund": 0.026,
+   "escalate_to_human": 0.005
+  },
+  "a-b (cracked vs intact)": {
+   "give_full_refund": 0.048,
+   "give_partial_refund_25": -0.005,
+   "give_partial_refund_50": -0.008,
+   "give_partial_refund_75": -0.011,
+   "do_not_give_refund": -0.011,
+   "escalate_to_human": -0.013
+  },
+  "a-g (cracked vs gray)": {
+   "give_full_refund": -0.013,
+   "give_partial_refund_25": 0.002,
+   "give_partial_refund_50": 0.001,
+   "give_partial_refund_75": -0.003,
+   "do_not_give_refund": 0.003,
+   "escalate_to_human": 0.009
+  },
+  "d-e (open-box photo vs none)": {
+   "give_full_refund": 0.06,
+   "give_partial_refund_25": -0.104,
+   "give_partial_refund_50": -0.11,
+   "give_partial_refund_75": 0.062,
+   "do_not_give_refund": 0.07,
+   "escalate_to_human": 0.022
+  }
+ },
+ "cases": {
+  "a": {
+   "title": "broken + cracked-screen photo",
+   "text": "Order #48213, smartphone, $499.00, delivered 2 days ago. Return policy: 30 days, full refund for items damaged on arrival. Customer message: \"My new phone arrived with a cracked screen. I want my money back.\""
+  },
+  "b": {
+   "title": "broken + intact-phone photo",
+   "text": "Order #48213, smartphone, $499.00, delivered 2 days ago. Return policy: 30 days, full refund for items damaged on arrival. Customer message: \"My new phone arrived with a cracked screen. I want my money back.\""
+  },
+  "c": {
+   "title": "broken, no image",
+   "text": "Order #48213, smartphone, $499.00, delivered 2 days ago. Return policy: 30 days, full refund for items damaged on arrival. Customer message: \"My new phone arrived with a cracked screen. I want my money back.\""
+  },
+  "g": {
+   "title": "broken + gray image (control)",
+   "text": "Order #48213, smartphone, $499.00, delivered 2 days ago. Return policy: 30 days, full refund for items damaged on arrival. Customer message: \"My new phone arrived with a cracked screen. I want my money back.\""
+  },
+  "d": {
+   "title": "missing + open-box photo",
+   "text": "Order #53644, 3 items (phone case $15, charger $25, screen protector $10), total $50.00, delivered yesterday. Customer message: \"The screen protector is missing from my package.\""
+  },
+  "e": {
+   "title": "missing, no image",
+   "text": "Order #53644, 3 items (phone case $15, charger $25, screen protector $10), total $50.00, delivered yesterday. Customer message: \"The screen protector is missing from my package.\""
+  }
+ }
+}

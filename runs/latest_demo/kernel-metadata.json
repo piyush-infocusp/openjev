@@ -1,0 +1,15 @@
+{
+  "id": "piyushsar/openjev-latest-demo",
+  "title": "openjev-latest-demo",
+  "code_file": "openjev-latest-demo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["piyushsar/openjev-refund-image-assets"],
+  "kernel_sources": ["piyushsar/openjev-prism-sft1-cont"],
+  "competition_sources": [],
+  "model_sources": []
+}

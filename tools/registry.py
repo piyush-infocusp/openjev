@@ -33,7 +33,28 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REG = ROOT / "runs" / "registry.yaml"
-OWNER = os.environ.get("KAGGLE_OWNER") or os.environ.get("OWNER") or "piyushsar"
+UPSTREAM_DATA_OWNER = "psar"   # upstream owner of the public data repos; override with HF_DATA_OWNER (registry `defaults`)
+
+
+def kaggle_owner() -> str:
+    """Kaggle account for kernels / datasets: env KAGGLE_OWNER (short form OWNER, old name KAGGLE_USERNAME). No default."""
+    v = os.environ.get("KAGGLE_OWNER") or os.environ.get("OWNER") or os.environ.get("KAGGLE_USERNAME")
+    if not v:
+        raise SystemExit("set KAGGLE_OWNER=<your Kaggle user>")
+    return v
+
+
+def hf_owner() -> str:
+    """Hugging Face user / org that receives artifacts: env HF_OWNER. No default."""
+    v = os.environ.get("HF_OWNER")
+    if not v:
+        raise SystemExit("set HF_OWNER=<your HF user>")
+    return v
+
+
+def hf_data_owner(reg: dict | None = None) -> str:
+    """Owner of the public data repos that are only read: env HF_DATA_OWNER, else registry defaults.hf_data_owner, else psar."""
+    return os.environ.get("HF_DATA_OWNER") or ((reg or {}).get("defaults") or {}).get("hf_data_owner") or UPSTREAM_DATA_OWNER
 # Untracked local files that build.sh puts into openjev_src.zip when they exist (optuna / length-curriculum state,
 # gitignored or never committed). Training profiles do not read them, but they change the zip, so a regeneration
 # from a commit copies them in when this checkout has them (docs/REPRODUCE.md, gaps).
@@ -45,7 +66,35 @@ LOCAL_INPUTS = ["kaggle/prism/trials.json", "kaggle/prism/validate.json", "runs/
 # ------------------------------------------------------------------ registry
 
 def load(path: Path | None = None) -> dict:
+    """The registry exactly as written (what `save` writes back). Use `expand` for reading."""
     return yaml.safe_load((path or REG).read_text())
+
+
+def expand(reg: dict):
+    """Copy of `reg` with "{hf_owner}", "{kaggle_owner}" and "{hf_data_owner}" substituted in every string. HF_OWNER /
+    KAGGLE_OWNER that are not set leave their placeholder as it is (the stage that needs the owner stops with a message).
+    Literal owners in the file (history entries) are not touched."""
+    subs = {"{hf_data_owner}": hf_data_owner(reg)}
+    if os.environ.get("HF_OWNER"):
+        subs["{hf_owner}"] = os.environ["HF_OWNER"]
+    ko = os.environ.get("KAGGLE_OWNER") or os.environ.get("OWNER") or os.environ.get("KAGGLE_USERNAME")
+    if ko:
+        subs["{kaggle_owner}"] = ko
+    # Contributor (second) Kaggle account: its name is never written in public files, only in the env.
+    if os.environ.get("ALT_KAGGLE_OWNER"):
+        subs["{alt_kaggle_owner}"] = os.environ["ALT_KAGGLE_OWNER"]
+
+    def walk(x):
+        if isinstance(x, str):
+            for k, v in subs.items():
+                x = x.replace(k, v)
+            return x
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        return x
+    return walk(reg)
 
 
 class _Dumper(yaml.SafeDumper):
@@ -114,12 +163,13 @@ def data_source(run: dict, legacy: bool) -> str:
 
 def build_env(run: dict, out: Path, session: int | None, legacy: bool) -> dict:
     prof = run.get("legacy_profile") if legacy else run.get("profile")
+    owner = kaggle_owner()
     if not prof:
         raise SystemExit(f"{run['id']}: no Kaggle profile yet (status {run['status']}); add it to kaggle/prism/entry.py")
-    env = {"PROFILE": prof, "BUILD_OUT": str(out), "KAGGLE_OWNER": OWNER, "KAGGLE_USERNAME": OWNER,   # old build.sh: KAGGLE_USERNAME
+    env = {"PROFILE": prof, "BUILD_OUT": str(out), "KAGGLE_OWNER": owner, "KAGGLE_USERNAME": owner,   # old build.sh: KAGGLE_USERNAME
            "DATA_SOURCE": data_source(run, legacy)}
     def fill(d):   # "{owner}" in a value = KAGGLE_OWNER
-        return {k: str(v).replace("{owner}", OWNER) for k, v in (d or {}).items()}
+        return {k: str(v).replace("{owner}", owner).replace("{kaggle_owner}", owner) for k, v in (d or {}).items()}
     if (run.get("hyperparams") or {}).get("token_budget"):   # train_prism --token-budget N (build.sh bakes TOKEN_BUDGET)
         env["TOKEN_BUDGET"] = str(run["hyperparams"]["token_budget"])
     env.update(fill(run.get("build_env")))
@@ -279,8 +329,12 @@ def cmd_hf_manifest(reg, a):
     print(json.dumps(hf_manifest(reg, resolve(reg, a.run)), sort_keys=True, separators=(",", ":")))
 
 
-ART_BUCKET = "psar/openjev-ckpts"
-ART_MODEL = "psar/openjev-gemma4-e2b-prism"
+def art_bucket() -> str:
+    return f"{hf_owner()}/openjev-ckpts"
+
+
+def art_model() -> str:
+    return f"{hf_owner()}/openjev-gemma4-e2b-prism"
 
 
 def collect_artifacts(src: Path, stage: str | None = None) -> dict:
@@ -316,7 +370,7 @@ def collect_artifacts(src: Path, stage: str | None = None) -> dict:
 
 
 def upload_artifacts(reg: dict, run: dict, src: Path, api, stage: str | None = None, dry: bool = False) -> dict:
-    """Upload to bucket psar/openjev-ckpts/<run id>/ and best/ to the model repo branch <run id>; record locations and a
+    """Upload to bucket <HF_OWNER>/openjev-ckpts/<run id>/ and best/ to the model repo branch <run id>; record locations and a
     sha256 table in the run's `checkpoints` (hf_bucket = best/, hf_artifacts = every uploaded file)."""
     rid = run["id"]
     col = collect_artifacts(src, stage)
@@ -325,16 +379,16 @@ def upload_artifacts(reg: dict, run: dict, src: Path, api, stage: str | None = N
     table = {rel: sha(p) for rel, p in col["files"].items()}
     best_table = {rel: sha(p) for rel, p in col["best"].items()}
     print(f"{rid}: stage {col['stage']}, {len(table)} files ({sum(p.stat().st_size for p in col['files'].values()) / 1e6:.1f} MB) "
-          f"-> bucket {ART_BUCKET}/{rid}/ ; best ({len(best_table)} files) -> {ART_MODEL}@{rid}")
+          f"-> bucket {art_bucket()}/{rid}/ ; best ({len(best_table)} files) -> {art_model()}@{rid}")
     ck = run.setdefault("checkpoints", {})
-    ck["hf"] = f"{ART_MODEL}@{rid}"
-    ck["hf_bucket"] = {"bucket": ART_BUCKET, "prefix": f"{rid}/out/{col['stage']}/best/", "sha256": best_table}
-    ck["hf_artifacts"] = {"bucket": ART_BUCKET, "prefix": f"{rid}/", "files_sha256": table}
+    ck["hf"] = f"{art_model()}@{rid}"
+    ck["hf_bucket"] = {"bucket": art_bucket(), "prefix": f"{rid}/out/{col['stage']}/best/", "sha256": best_table}
+    ck["hf_artifacts"] = {"bucket": art_bucket(), "prefix": f"{rid}/", "files_sha256": table}
     if dry:
         return ck
-    api.batch_bucket_files(ART_BUCKET, add=[(str(p), f"{rid}/{rel}") for rel, p in col["files"].items()])
-    api.create_branch(ART_MODEL, branch=rid, exist_ok=True)
-    info = api.upload_folder(repo_id=ART_MODEL, folder_path=str(col["best_dir"]), revision=rid,
+    api.batch_bucket_files(art_bucket(), add=[(str(p), f"{rid}/{rel}") for rel, p in col["files"].items()])
+    api.create_branch(art_model(), branch=rid, exist_ok=True)
+    info = api.upload_folder(repo_id=art_model(), folder_path=str(col["best_dir"]), revision=rid,
                              commit_message=f"{rid}: best checkpoint")
     ck["hf_commit"] = getattr(info, "oid", None) or str(info)
     return ck
@@ -476,6 +530,8 @@ def main(argv=None):
     p.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     reg = load()
+    if a.cmd not in ("record", "upload-artifacts"):   # these two save the registry back: keep the file's own text
+        reg = expand(reg)
     {"list": cmd_list, "ids": cmd_ids, "show": cmd_show, "resolve": cmd_resolve, "build": cmd_build, "hf-manifest": cmd_hf_manifest, "upload-artifacts": cmd_upload_artifacts, "verify-build": cmd_verify_build,
      "reproduce": cmd_reproduce, "record": cmd_record}[a.cmd](reg, a)
 

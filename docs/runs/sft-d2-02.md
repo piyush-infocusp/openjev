@@ -21,7 +21,7 @@ The d2-02 mix weights: `data_v2/d2_02/weights_d2_02.json` (60% tool calling, 40%
 | data d1 | [`psar/openjev-data-v1`](https://huggingface.co/datasets/psar/openjev-data-v1/tree/d1) | tag `d1` = `c7fbec5a5625b5248f43d3481674ab8dad1e6d86` |
 | data d2 | [`psar/openjev-data-v2`](https://huggingface.co/datasets/psar/openjev-data-v2/tree/d2) | tag `d2` = `dea555c7243e62961d27838eefb329a3ee9a76eb` |
 | data d2-02 | [`psar/openjev-data-d2-02`](https://huggingface.co/datasets/psar/openjev-data-d2-02/tree/d2-02) | tag `d2-02` = `7af77aeb1613150d493d643e7b2c8454785e70f1` |
-| init ckpt | HF bucket [`psar/openjev-ckpts`](https://huggingface.co/buckets/psar/openjev-ckpts), `sft-d2-01/out/sft_v2/best/` | sha256 table `docs/kaggle_mirror_contributor-account.sha256` |
+| init ckpt | HF bucket [`psar/openjev-ckpts`](https://huggingface.co/buckets/psar/openjev-ckpts), `sft-d2-01/out/sft_v2/best/` | sha256 table `docs/kaggle_mirror_{alt_kaggle_owner}.sha256` |
 | base model | [`google/gemma-4-E2B-it`](https://huggingface.co/google/gemma-4-E2B-it) | — |
 
 Print the full manifest: `.venv/bin/python tools/registry.py hf-manifest sft-d2-02`.
@@ -47,7 +47,7 @@ KAGGLE_CONFIG_DIR=<config dir of that account> kaggle kernels push -p build/repr
 B. Inputs as private Kaggle copies under the account (used for the current run; same sha256 as HF):
 ```bash
 KAGGLE_OWNER=<account> INIT_FROM_DATASET=openjev-sft-d2-01-ckpt BACKEND_IMPL=unsloth TOKEN_BUDGET=2048 .venv/bin/python tools/registry.py build sft-d2-02
-KAGGLE_CONFIG_DIR=<config dir of that account> kaggle kernels push -p build/repro/sft-d2-02/train-contributor --accelerator NvidiaTeslaT4
+KAGGLE_CONFIG_DIR=<config dir of that account> kaggle kernels push -p build/repro/sft-d2-02/train-alt --accelerator NvidiaTeslaT4
 ```
 Session 2: push the same dir again; `--resume auto` continues from the last resume checkpoint.
 
@@ -60,3 +60,5 @@ Session 2: push the same dir again; `--resume auto` continues from the last resu
 - 2026-12-04: kernel v1 (budget 8192) started and was replaced after about 5 min by v2 (budget 2048 + Unsloth, code commit e3e935f); no v1 steps kept. Expected about 9.4 h (2 Kaggle sessions). First samples/s comes when the session log is readable.
 - 2026-12-04: the live run reads private Kaggle copies of the HF inputs (same sha256), because the Kaggle account had no `HF_TOKEN` secret. User decision: keep this run; push all artifacts to HF at the end; HF is the default source for every later run.
 - 2026-12-04: pushed with budget 8192 + Unsloth; replaced after a few minutes by budget 2048 + Unsloth (no steps kept).
+- 2026-12-04: session 1 stopped at max_minutes, step 1,608 of 3,000 (median 2.014 samples/s). Evals: step 0 acc 0.8479 nll 0.3797; 1200 acc 0.8573 nll 0.3698 (best); 1500 acc 0.8539 nll 0.3823 ece 0.0308.
+- 2026-12-07: session 2 = kernel v3, same dir with `kernel_sources: [<owner>/openjev-sft-d2-02]` so restore() copies the session-1 output and `--resume auto` continues from step 1,608.

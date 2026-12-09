@@ -49,7 +49,7 @@ Never rename an existing output dir, kernel slug, Kaggle dataset or HF repo; add
 that account: kernel id `<user>/<slug>` and every dataset source rewritten. The account needs private copies of
 `openjev-prism-data`, `openjev-data-v2`, `openjev-data-d2-02` (same slugs). `INIT_FROM_DATASET=openjev-sft-d2-01-ckpt` (sft-d2-02,
 rl-d2-01) attaches the sft-d2-01 `best/` as a dataset holding `out/sft_v2/best/` instead of the kernel output; entry.py is
-unchanged. `contributor-account` has all four (sha256: `docs/kaggle_mirror_contributor-account.sha256`; sft-d2-02 `accounts_alt`).
+unchanged. The contributor account (`ALT_KAGGLE_OWNER`) has all four (sha256: `docs/kaggle_mirror_alt.sha256`; sft-d2-02 `accounts_alt`).
 Default (no OWNER) output is byte-identical. Credentials stay with the user's `KAGGLE_CONFIG_DIR`; push the GPU bench with
 `kaggle kernels push --accelerator NvidiaTeslaT4` (2 x T4). A dataset upload of a single folder drops that folder name
 (keep a sibling file next to `out/`).

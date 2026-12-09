@@ -1,0 +1,4 @@
+{
+ "missing": "Order #53644, 3 items (phone case $15, charger $25, screen protector $10), total $50.00, delivered yesterday. Customer message: \"The screen protector is missing from my package.\"",
+ "verdict": "The text decisions are the main result of this checkpoint (tables above). Images are **zero-shot**: no checkpoint was trained on images, so compare the image rows with the no-image rows and the gray control before reading anything into an image effect. See the refund-image notebook for the earlier SFT-1 analysis, which found the image only perturbs the output."
+}

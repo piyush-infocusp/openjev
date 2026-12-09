@@ -27,7 +27,7 @@
 # TOKEN_BUDGET=N (sft-d2-02; registry hyperparams.token_budget): train_prism --token-budget N instead of --max-tokens-per-micro 12288.
 # PROFILE=sft_v2_probe DDP=1 KAGGLE_OWNER=u ./build.sh  memory probe (kernel openjev-sft-v2-probe; PROBE_BS=2 for mb 2;
 #   PROBE_MAX_TOKENS=N for another --max-tokens-per-micro).
-# KAGGLE_OWNER (default piyushsar; OWNER=<user> is the short form) = the Kaggle account that owns the kernels and datasets:
+# KAGGLE_OWNER (required, no default; OWNER=<user> is the short form) = the Kaggle account that owns the kernels and datasets:
 #   kernel id <owner>/<slug> and every attached dataset / kernel source is rewritten to that owner. The owner needs its own
 #   private copies of openjev-prism-data, openjev-data-v2, openjev-data-d2-02 (same slugs) and, for INIT_FROM_DATASET, of the
 #   checkpoint dataset (runs/registry.yaml, sft-d2-02 accounts_alt; .claude/skills/reproduce/SKILL.md).
@@ -43,7 +43,7 @@
 #   repos and the parent checkpoint into the /kaggle/input-like layout entry.py globs; no EDA kernel is staged.
 #   Needs PROFILE (a run id with hf_inputs in the registry). The kernel stops at start, with a clear message, when the
 #   Kaggle secret HF_TOKEN is missing (no fallback to Kaggle inputs). push.sh checks the pins on HF before it pushes.
-#   Example: OWNER=contributor-account DATA_SOURCE=hf PROFILE=sft-d2-02 ./build.sh
+#   Example: OWNER=<your Kaggle user> DATA_SOURCE=hf PROFILE=sft-d2-02 ./build.sh
 # PROFILE=sft-d2-01 DDP=1 ./build.sh   (legacy sft_v2) SFT-2 on dataset v2 (kernel openjev-prism-sft-v2): attaches
 #   openjev-data-v2 + openjev-sft1cont-ckpts, bakes train_prism.py and tools/eval_v2.py into entry.py
 #   (so SKIP_DATASET=1 ./push.sh is enough when openjev/ in the dataset zip is unchanged).
@@ -55,8 +55,9 @@
 # so the dataset must be pushed again after a freeze (and after any code change).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-: "${KAGGLE_OWNER:=${OWNER:-${KAGGLE_USERNAME:-piyushsar}}}"   # kernel / dataset owner (default piyushsar; OWNER= is the short form, KAGGLE_USERNAME the old name)
-DS=openjev-prism-data
+: "${KAGGLE_OWNER:=${OWNER:-${KAGGLE_USERNAME:-}}}"   # kernel / dataset owner (no default; OWNER= is the short form, KAGGLE_USERNAME the old name)
+[ -n "$KAGGLE_OWNER" ] || { echo "set KAGGLE_OWNER=<your Kaggle user>" >&2; exit 1; }
+DS=${DS_SLUG:-openjev-prism-data}   # DS_SLUG=<slug>: stage the code+data dataset under another slug (Optuna r12: never version the one a live run attaches)
 DATA_SOURCE=${DATA_SOURCE:-hf}   # Hugging Face is the default source of training inputs; DATA_SOURCE=kaggle opts back in
 case "$DATA_SOURCE" in kaggle|hf) ;; *) echo "DATA_SOURCE=$DATA_SOURCE: use kaggle or hf" >&2; exit 1;; esac
 if [ "$DATA_SOURCE" = hf ]; then
@@ -192,7 +193,7 @@ case "${PROFILE:-}" in sft-d2-02) EXTRA_DATASET_SOURCES="$KAGGLE_OWNER/openjev-d
 # INIT_FROM_DATASET: the sft-d2-01 best/ comes as a dataset (out/sft_v2/best/...) instead of a kernel output
 case "${PROFILE:-}" in rl-d2-01|sft-d2-02) [ -n "$INIT_FROM_DATASET" ] && EXTRA_DATASET_SOURCES="${EXTRA_DATASET_SOURCES:+$EXTRA_DATASET_SOURCES,}$KAGGLE_OWNER/$INIT_FROM_DATASET" ;; esac
 if [ "$DATA_SOURCE" = hf ]; then EXTRA_DATASET_SOURCES=; fi   # code only; data and checkpoint come from Hugging Face
-DSRC=$(printf '%s\n' "$KAGGLE_OWNER/$DS" ${EXTRA_DATASET_SOURCES//,/ } | python3 -c 'import json,sys; print(json.dumps(list(dict.fromkeys(l.strip() for l in sys.stdin if l.strip()))))')   # EXTRA_DATASET_SOURCES=u/ds1,u/ds2 (sft_cont: piyushsar/openjev-sft1-ckpts)
+DSRC=$(printf '%s\n' "$KAGGLE_OWNER/$DS" ${EXTRA_DATASET_SOURCES//,/ } | python3 -c 'import json,sys; print(json.dumps(list(dict.fromkeys(l.strip() for l in sys.stdin if l.strip()))))')   # EXTRA_DATASET_SOURCES=u/ds1,u/ds2 (sft_cont: <owner>/openjev-sft1-ckpts)
 cat > "$OUT/train/kernel-metadata.json" <<JSON
 {"id": "$KAGGLE_OWNER/$KERNEL", "title": "$KERNEL",
  "code_file": "entry.py", "language": "python", "kernel_type": "script",

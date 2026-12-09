@@ -1,7 +1,7 @@
 """DATA_SOURCE=hf: kaggle/prism/hf_inputs.py lays the Hugging Face inputs out the way entry.py globs them.
 
-The download functions are fakes fed with tests/fixtures/hf_listing.json (the real file lists of psar/openjev-data-v1,
--v2, -d2-02 and the bucket psar/openjev-ckpts, README.md / .gitattributes / eval_only/ / d2_02/ included), so the
+The download functions are fakes fed with tests/fixtures/hf_listing.json (the real file lists of the upstream openjev-data-v1,
+-v2, -d2-02 repos and the openjev-ckpts bucket, README.md / .gitattributes / eval_only/ / d2_02/ included), so the
 layout test is meaningful on CPU without network or token.
 """
 import fnmatch
@@ -32,13 +32,23 @@ R = load("oj_registry2", "tools/registry.py")
 REG = R.load()
 RUN = R.resolve(REG, "sft-d2-02")
 LISTING = json.loads((ROOT / "tests/fixtures/hf_listing.json").read_text())
+UP = REG["datasets"]["d2"]["hf"].split("/")[0]   # owner of the repos hf_listing.json was captured from (the registry's data owner)
+BUCKET = f"{UP}/openjev-ckpts"
+
+
+@pytest.fixture(autouse=True)
+def owners(monkeypatch):
+    monkeypatch.setenv("KAGGLE_OWNER", "someone")
+    monkeypatch.setenv("HF_OWNER", "someone-hf")
+    for k in ("OWNER", "KAGGLE_USERNAME", "HF_DATA_OWNER"):
+        monkeypatch.delenv(k, raising=False)
 
 
 class FakeApi:
     """snapshot_download / bucket calls writing dummy files named after the real listing."""
 
     def __init__(self):
-        self.bucket_files = {p: b"x" for p in LISTING["bucket:psar/openjev-ckpts"]}
+        self.bucket_files = {p: b"x" for p in LISTING[f"bucket:{BUCKET}"]}
         self.calls, self.deleted = [], []
 
     def snapshot_download(self, repo_id, repo_type, revision, local_dir, ignore_patterns=None, token=None):
@@ -118,7 +128,7 @@ def test_flat_layout_of_the_kaggle_datasets(staged):
     # --train links *train.jsonl of both dirs: the file names enter the resume config hash, so they must be Kaggle's
     names = sorted(os.path.basename(p) for p in glob.glob(f"{dv2}/*train.jsonl") + glob.glob(f"{d202}/*train.jsonl"))
     kaggle, sec = [], None
-    for line in (ROOT / "docs/kaggle_mirror_contributor-account.sha256").read_text().splitlines():
+    for line in (ROOT / "docs/kaggle_mirror_alt.sha256").read_text().splitlines():
         if line.startswith("## "):
             sec = line[3:]
         elif sec in ("openjev-data-v2", "openjev-data-d2-02") and line.endswith("train.jsonl"):
@@ -130,12 +140,12 @@ def test_flat_layout_of_the_kaggle_datasets(staged):
 
 def test_pins_are_commit_shas_and_checkpoint_has_a_sha_table():
     m = R.hf_manifest(REG, RUN)
-    assert [d["repo"] for d in m["datasets"]] == ["psar/openjev-data-v2", "psar/openjev-data-v1", "psar/openjev-data-d2-02"]
+    assert [d["repo"] for d in m["datasets"]] == [f"{UP}/openjev-data-v2", f"{UP}/openjev-data-v1", f"{UP}/openjev-data-d2-02"]
     assert all(re.fullmatch(r"[0-9a-f]{40}", d["revision"]) for d in m["datasets"])
     ck = m["buckets"][0]
     assert ck["prefix"] == "sft-d2-01/out/sft_v2/best/" and len(ck["sha256"]) == 11 and not ck["optional"]
     assert m["resume"]["prefix"] == "sft-d2-02/" and m["buckets"][1]["optional"]
-    assert set(ck["sha256"]) == set(LISTING["bucket:psar/openjev-ckpts"])
+    assert set(ck["sha256"]) == set(LISTING[f"bucket:{BUCKET}"])
 
 
 def test_sha_mismatch_and_missing_file_fail(tmp_path):
@@ -151,9 +161,9 @@ def test_sha_mismatch_and_missing_file_fail(tmp_path):
 
 def test_resume_bucket_prefix_missing_is_a_fresh_start(tmp_path):
     api = FakeApi()
-    H.fetch_bucket({"bucket": "psar/openjev-ckpts", "prefix": "sft-d2-02/", "optional": True}, str(tmp_path), "tok", api)
+    H.fetch_bucket({"bucket": BUCKET, "prefix": "sft-d2-02/", "optional": True}, str(tmp_path), "tok", api)
     with pytest.raises(SystemExit):
-        H.fetch_bucket({"bucket": "psar/openjev-ckpts", "prefix": "nope/", "optional": False}, str(tmp_path), "tok", api)
+        H.fetch_bucket({"bucket": BUCKET, "prefix": "nope/", "optional": False}, str(tmp_path), "tok", api)
 
 
 def test_resume_sync_uploads_newest_complete_step_only(tmp_path):
@@ -171,7 +181,7 @@ def test_resume_sync_uploads_newest_complete_step_only(tmp_path):
     (sd / "train_log.jsonl").write_text("{}\n")
     api = FakeApi()
     api.bucket_files = {}
-    s = H.ResumeSync(api, "psar/openjev-ckpts", "sft-d2-02/", str(out))
+    s = H.ResumeSync(api, BUCKET, "sft-d2-02/", str(out))
     assert s.once() == 5 and s.once() == 0                    # idempotent
     assert sorted(api.bucket_files) == sorted(f"sft-d2-02/out/sft-d2-02/{p}" for p in (
         "resume/step_0000200/state.pt", "resume/step_0000200/meta.json", "best/heads.pt", "DONE.json", "train_log.jsonl"))
@@ -182,7 +192,7 @@ def test_resume_sync_uploads_newest_complete_step_only(tmp_path):
                                    "sft-d2-02/out/sft-d2-02/resume/step_0000200/state.pt"]
     # a new session sees it where entry.py restore() looks: <root>/<bucket>/<prefix>out/<stage>/resume/step_*
     root = tmp_path / "root"
-    H.fetch_bucket({"bucket": "psar/openjev-ckpts", "prefix": "sft-d2-02/", "optional": True}, str(root), "tok", api)
+    H.fetch_bucket({"bucket": BUCKET, "prefix": "sft-d2-02/", "optional": True}, str(root), "tok", api)
     assert (root / "openjev-ckpts/sft-d2-02/out/sft-d2-02/resume/step_0000300/state.pt").is_file()
 
 
@@ -194,7 +204,7 @@ def test_build_sh_hf_stages_code_only_and_default_is_untouched(tmp_path):
         (data / f).write_text("{}\n")
 
     def stage(out, **extra):
-        env = {**os.environ, "PROFILE": "sft-d2-02", "BUILD_OUT": str(out), "DATA_DIR": str(data), "KAGGLE_OWNER": "someone",
+        env = {**os.environ, "PROFILE": "sft-d2-02", "BUILD_OUT": str(out), "DATA_DIR": str(data), "KAGGLE_OWNER": os.environ["KAGGLE_OWNER"],
                "EXTRA_DATASET_SOURCES": "", "DATA_SOURCE": "kaggle", **extra}
         env.pop("EXTRA_KERNEL_SOURCES", None)
         subprocess.run(["bash", "kaggle/prism/build.sh"], cwd=ROOT, env=env, check=True, capture_output=True)
@@ -245,7 +255,7 @@ def test_data_source_defaults_to_hf():
             return types.SimpleNamespace(sha=revision)
 
         def list_bucket_tree(self, bucket, prefix, recursive):
-            return [types.SimpleNamespace(type="file", path=p) for p in LISTING["bucket:psar/openjev-ckpts"] if p.startswith(prefix)]
+            return [types.SimpleNamespace(type="file", path=p) for p in LISTING[f"bucket:{BUCKET}"] if p.startswith(prefix)]
 
     assert P.check(m, Api()) == []
     gone = json.loads(json.dumps(m))
